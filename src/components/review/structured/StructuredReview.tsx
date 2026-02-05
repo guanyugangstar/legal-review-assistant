@@ -1,8 +1,8 @@
 import React, { useMemo } from 'react';
-import { 
-  extractJsonFromMarkdown, 
-  isInitialReviewData, 
-  isFinalReviewData 
+import {
+  extractJsonFromMarkdown,
+  isInitialReviewData,
+  isFinalReviewData,
 } from '@/utils/resultParser';
 import { InitialReviewView } from './InitialReviewView';
 import { FinalReviewView } from './FinalReviewView';
@@ -22,33 +22,27 @@ export const StructuredReview: React.FC<StructuredReviewProps> = ({ content, onE
     }
   }, [content]);
 
-  // If parsing failed or data is invalid, trigger fallback to markdown view
+  const isValidInitial = data && isInitialReviewData(data);
+  const isValidFinal = data && isFinalReviewData(data);
+  const isValid = isValidInitial || isValidFinal;
+
+  React.useEffect(() => {
+    if (!data || !isValid) {
+      onError();
+    }
+  }, [data, isValid, onError]);
+
   if (!data) {
-    // We defer the onError call to avoid render-time side effects if possible, 
-    // or just render nothing and let the parent handle the fallback via a separate check?
-    // A better pattern: Render a "Parse Error" state or call onError in useEffect.
-    // For simplicity, let's just render a hidden div that triggers the effect.
-    // However, the cleanest way is to return null and let parent handle it if data is null.
-    // But parent expects us to render something.
-    // Let's call onError in an effect.
-    React.useEffect(() => {
-        onError();
-    }, [onError]);
     return null;
   }
 
-  if (isInitialReviewData(data)) {
+  if (isValidInitial) {
     return <InitialReviewView data={data} />;
   }
 
-  if (isFinalReviewData(data)) {
+  if (isValidFinal) {
     return <FinalReviewView data={data} />;
   }
 
-  // If data structure matches neither (e.g. unknown JSON), fallback
-  React.useEffect(() => {
-      onError();
-  }, [onError]);
-  
   return null;
 };

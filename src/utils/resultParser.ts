@@ -61,6 +61,7 @@ export type ReviewData = InitialReviewData | FinalReviewData;
  * Extracts JSON from a markdown string.
  * Handles markdown code blocks (```json ... ```) and raw JSON strings.
  */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function extractJsonFromMarkdown(content: string): any {
   if (!content) return null;
 
@@ -76,11 +77,11 @@ export function extractJsonFromMarkdown(content: string): any {
   // Clean up any potential leading/trailing non-JSON characters if not in a block
   // This is a simple heuristic; might need more robust parsing for complex cases
   jsonString = jsonString.trim();
-  
+
   // Sometimes LLMs put text before the JSON block even without markdown tags
   const firstBrace = jsonString.indexOf('{');
   const lastBrace = jsonString.lastIndexOf('}');
-  
+
   if (firstBrace !== -1 && lastBrace !== -1) {
     jsonString = jsonString.substring(firstBrace, lastBrace + 1);
   }
@@ -96,6 +97,7 @@ export function extractJsonFromMarkdown(content: string): any {
 /**
  * Type guard for InitialReviewData
  */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function isInitialReviewData(data: any): data is InitialReviewData {
   return (
     data &&
@@ -108,6 +110,7 @@ export function isInitialReviewData(data: any): data is InitialReviewData {
 /**
  * Type guard for FinalReviewData
  */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function isFinalReviewData(data: any): data is FinalReviewData {
   return (
     data &&

@@ -10,6 +10,7 @@ export const Home: React.FC = () => {
   const [file, setFile] = useState<File | null>(null);
   const [reviewType, setReviewType] = useState<ReviewType>('contract');
   const [userRole, setUserRole] = useState<UserRole | undefined>();
+  const [enableLocalSearch, setEnableLocalSearch] = useState(false);
 
   const { startReview, parseMutation, initialMutation, finalMutation } = useReviewFlow();
 
@@ -39,12 +40,25 @@ export const Home: React.FC = () => {
         onReviewTypeChange={setReviewType}
         onUserRoleChange={setUserRole}
       />
-      
+
+      <div className="flex items-center mb-6 px-1">
+        <input
+          id="local-search"
+          type="checkbox"
+          checked={enableLocalSearch}
+          onChange={(e) => setEnableLocalSearch(e.target.checked)}
+          className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+        />
+        <label htmlFor="local-search" className="ml-2 block text-sm text-gray-700">
+          本地资料智能搜索 (v2功能预留)
+        </label>
+      </div>
+
       <div className="flex justify-end">
-        <Button 
-          size="lg" 
-          onClick={handleStartReview} 
-          loading={isLoading} 
+        <Button
+          size="lg"
+          onClick={handleStartReview}
+          loading={isLoading}
           disabled={isLoading || !file}
         >
           {isLoading ? '审查中...' : '开始审查'}

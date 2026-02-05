@@ -30,19 +30,19 @@ export const UploadConfig: React.FC<UploadConfigProps> = ({
 
   const applyGlobalPreset = (presetKey: ParameterPresetType) => {
     const preset = PARAMETER_PRESETS[presetKey];
-    
+
     // Apply to initial config
     setInitialConfig({
       ...initialConfig,
       temperature: preset.temperature,
-      topP: preset.topP
+      topP: preset.topP,
     });
 
     // Apply to final config
     setFinalConfig({
       ...finalConfig,
       temperature: preset.temperature,
-      topP: preset.topP
+      topP: preset.topP,
     });
   };
 
@@ -58,9 +58,9 @@ export const UploadConfig: React.FC<UploadConfigProps> = ({
     <div className="flex gap-2 mb-6">
       <span className="text-sm font-medium text-gray-700 self-center mr-2">全局预设:</span>
       {Object.entries(PARAMETER_PRESETS).map(([key, preset]) => (
-        <Button 
-          key={key} 
-          variant="secondary" 
+        <Button
+          key={key}
+          variant="secondary"
           onClick={() => applyGlobalPreset(key as ParameterPresetType)}
           size="sm"
           className="text-xs"

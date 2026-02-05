@@ -13,7 +13,7 @@ import { generateMarkdownReport } from '@/utils/reportGenerator';
 export const ReviewResult: React.FC = () => {
   const { currentRecord, reset } = useReviewStore();
   const { getRecord } = useHistoryStore();
-  
+
   if (!currentRecord) return null;
 
   const record = getRecord(currentRecord.id);
@@ -36,19 +36,9 @@ export const ReviewResult: React.FC = () => {
         </div>
       </div>
 
-      {record.initialResult && (
-        <ReviewSection 
-          title="初审意见" 
-          content={record.initialResult} 
-        />
-      )}
+      {record.initialResult && <ReviewSection title="初审意见" content={record.initialResult} />}
 
-      {record.finalResult && (
-        <ReviewSection 
-          title="复审意见" 
-          content={record.finalResult} 
-        />
-      )}
+      {record.finalResult && <ReviewSection title="复审意见" content={record.finalResult} />}
     </div>
   );
 };
@@ -64,7 +54,7 @@ const ReviewSection: React.FC<{ title: string; content: string }> = ({ title, co
     const thinkMatch = content.match(/<think>([\s\S]*?)(?:<\/think>|$)/);
     return {
       thinkingContent: thinkMatch ? thinkMatch[1] : null,
-      cleanContent: content.replace(/<think>[\s\S]*?(?:<\/think>|$)/, '').trim()
+      cleanContent: content.replace(/<think>[\s\S]*?(?:<\/think>|$)/, '').trim(),
     };
   }, [content]);
 
@@ -94,10 +84,12 @@ const ReviewSection: React.FC<{ title: string; content: string }> = ({ title, co
       <div className="flex items-center justify-between mb-4">
         <h3 className="text-lg font-semibold text-gray-900">{title}</h3>
         <div className="flex items-center gap-4">
-          <ReviewActions 
+          <ReviewActions
             onShowThinking={() => setIsThinkingOpen(true)}
             onCopyReport={handleCopyReport}
-            onToggleView={() => setViewMode(prev => prev === 'structured' ? 'markdown' : 'structured')}
+            onToggleView={() =>
+              setViewMode((prev) => (prev === 'structured' ? 'markdown' : 'structured'))
+            }
             isStructuredMode={viewMode === 'structured'}
             hasThinking={!!thinkingContent}
             isCopied={isCopied}
@@ -107,14 +99,11 @@ const ReviewSection: React.FC<{ title: string; content: string }> = ({ title, co
           </Button>
         </div>
       </div>
-      
+
       {isExpanded && (
         <div className="animate-fadeIn">
           {viewMode === 'structured' ? (
-            <StructuredReview 
-              content={cleanContent} 
-              onError={() => setViewMode('markdown')} 
-            />
+            <StructuredReview content={cleanContent} onError={() => setViewMode('markdown')} />
           ) : (
             <MarkdownRenderer content={cleanContent} />
           )}
@@ -122,10 +111,10 @@ const ReviewSection: React.FC<{ title: string; content: string }> = ({ title, co
       )}
 
       {thinkingContent && (
-        <ThinkingModal 
-          isOpen={isThinkingOpen} 
-          onClose={() => setIsThinkingOpen(false)} 
-          content={thinkingContent} 
+        <ThinkingModal
+          isOpen={isThinkingOpen}
+          onClose={() => setIsThinkingOpen(false)}
+          content={thinkingContent}
         />
       )}
     </Card>

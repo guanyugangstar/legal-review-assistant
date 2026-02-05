@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" style="background-color: #f3f4f6; font-family: sans-serif;">
+  <!-- Header -->
+  <rect width="800" height="60" fill="#ffffff" />
+  <text x="20" y="38" font-size="20" font-weight="bold" fill="#111827">审查结果可视化方案 (UI Mockup)</text>
+
+  <!-- 场景 1: 初审结果 (Initial Review) -->
+  <text x="20" y="100" font-size="16" font-weight="bold" fill="#4b5563">场景 A: 初审结果展示 (风险发现)</text>
+  
+  <!-- 摘要卡片 -->
+  <g transform="translate(20, 120)">
+    <rect width="760" height="80" rx="8" fill="#ffffff" stroke="#e5e7eb" />
+    <text x="20" y="30" font-size="14" font-weight="bold" fill="#1f2937">审查摘要</text>
+    <text x="20" y="55" font-size="13" fill="#6b7280">本合同整体风险可控，但在违约责任和争议解决条款上存在 3 处高风险问题，建议重点修改...</text>
+  </g>
+
+  <!-- 问题列表 -->
+  <g transform="translate(20, 220)">
+    <!-- High Risk Item -->
+    <rect width="760" height="120" rx="8" fill="#ffffff" stroke="#fee2e2" stroke-width="2" />
+    <path d="M0 8 a8 8 0 0 0 8 -8 h-8 v120 h8 a8 8 0 0 0 -8 -8 z" fill="#ef4444" /> <!-- Red Left Border -->
+    
+    <!-- Header Row -->
+    <rect x="20" y="15" width="60" height="24" rx="4" fill="#fee2e2" />
+    <text x="32" y="31" font-size="12" font-weight="bold" fill="#b91c1c">高风险</text>
+    <text x="90" y="32" font-size="15" font-weight="bold" fill="#1f2937">违约金条款缺失</text>
+    <text x="650" y="32" font-size="13" fill="#6b7280">条款位置: 第 12.3 条</text>
+
+    <!-- Content -->
+    <text x="20" y="65" font-size="13" fill="#374151">原合同未明确约定违约金计算方式，可能导致后续维权困难。</text>
+    
+    <!-- Suggestion Box -->
+    <rect x="20" y="78" width="720" height="30" rx="4" fill="#f9fafb" />
+    <text x="30" y="98" font-size="12" fill="#059669">💡 建议增加：若甲方逾期付款，应按日万分之五支付违约金。</text>
+  </g>
+
+  <g transform="translate(20, 355)">
+    <!-- Medium Risk Item -->
+    <rect width="760" height="50" rx="8" fill="#ffffff" stroke="#e5e7eb" />
+    <path d="M0 8 a8 8 0 0 0 8 -8 h-8 v50 h8 a8 8 0 0 0 -8 -8 z" fill="#f59e0b" /> <!-- Yellow Left Border -->
+    <rect x="20" y="13" width="60" height="24" rx="4" fill="#fef3c7" />
+    <text x="32" y="29" font-size="12" font-weight="bold" fill="#b45309">中风险</text>
+    <text x="90" y="30" font-size="15" font-weight="bold" fill="#1f2937">管辖法院约定不明</text>
+    <text x="700" y="30" font-size="20" fill="#9ca3af">⌄</text> <!-- Expand Icon -->
+  </g>
+
+  <!-- 场景 2: 复审结果 (Final Review) -->
+  <text x="20" y="460" font-size="16" font-weight="bold" fill="#4b5563">场景 B: 复审结果展示 (质量评估)</text>
+
+  <!-- 评分卡片 -->
+  <g transform="translate(20, 480)">
+    <rect width="760" height="100" rx="8" fill="#ffffff" stroke="#e5e7eb" />
+    <text x="20" y="30" font-size="14" font-weight="bold" fill="#1f2937">初审质量评估</text>
+    
+    <!-- Score Bars -->
+    <g transform="translate(20, 50)">
+      <text x="0" y="10" font-size="12" fill="#6b7280">准确性 (92%)</text>
+      <rect x="0" y="20" width="160" height="6" rx="3" fill="#e5e7eb" />
+      <rect x="0" y="20" width="147" height="6" rx="3" fill="#3b82f6" />
+    </g>
+    <g transform="translate(200, 50)">
+      <text x="0" y="10" font-size="12" fill="#6b7280">完整性 (85%)</text>
+      <rect x="0" y="20" width="160" height="6" rx="3" fill="#e5e7eb" />
+      <rect x="0" y="20" width="136" height="6" rx="3" fill="#3b82f6" />
+    </g>
+    <g transform="translate(380, 50)">
+      <text x="0" y="10" font-size="12" fill="#6b7280">合规性 (98%)</text>
+      <rect x="0" y="20" width="160" height="6" rx="3" fill="#e5e7eb" />
+      <rect x="0" y="20" width="156" height="6" rx="3" fill="#3b82f6" />
+    </g>
+  </g>
+
+  <!-- 对比列表 -->
+  <g transform="translate(20, 600)">
+    <!-- Confirmed -->
+    <g transform="translate(0, 0)">
+      <rect width="240" height="150" rx="8" fill="#ffffff" stroke="#e5e7eb" />
+      <text x="15" y="30" font-size="13" font-weight="bold" fill="#059669">✅ 已确认问题 (2)</text>
+      <line x1="15" y1="45" x2="225" y2="45" stroke="#f3f4f6" />
+      <text x="15" y="70" font-size="12" fill="#374151">• 违约金条款缺失</text>
+      <text x="15" y="95" font-size="12" fill="#374151">• 争议解决方式不明</text>
+    </g>
+
+    <!-- Corrected -->
+    <g transform="translate(260, 0)">
+      <rect width="240" height="150" rx="8" fill="#ffffff" stroke="#e5e7eb" />
+      <text x="15" y="30" font-size="13" font-weight="bold" fill="#d97706">🛠 已修正问题 (1)</text>
+      <line x1="15" y1="45" x2="225" y2="45" stroke="#f3f4f6" />
+      <text x="15" y="70" font-size="12" fill="#374151">• 税费承担条款</text>
+      <text x="15" y="90" font-size="11" fill="#9ca3af">初审认为缺失，实际在附件三</text>
+    </g>
+
+    <!-- Missed -->
+    <g transform="translate(520, 0)">
+      <rect width="240" height="150" rx="8" fill="#ffffff" stroke="#e5e7eb" />
+      <text x="15" y="30" font-size="13" font-weight="bold" fill="#dc2626">⚠️ 遗漏风险 (1)</text>
+      <line x1="15" y1="45" x2="225" y2="45" stroke="#f3f4f6" />
+      <text x="15" y="70" font-size="12" fill="#374151">• 知识产权归属</text>
+      <text x="15" y="90" font-size="11" fill="#9ca3af">未约定研发成果归属权</text>
+    </g>
+  </g>
+</svg>
