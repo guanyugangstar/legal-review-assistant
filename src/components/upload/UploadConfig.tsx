@@ -1,4 +1,5 @@
 import React from 'react';
+import { Button } from '@/components/common/Button';
 import { Card } from '@/components/common/Card';
 import { Select } from '@/components/common/Select';
 import { ParameterSlider } from '@/components/settings/ParameterSlider';
@@ -18,7 +19,8 @@ export const UploadConfig: React.FC<UploadConfigProps> = ({
   onReviewTypeChange,
   onUserRoleChange,
 }) => {
-  const { initialConfig, finalConfig, setInitialConfig, setFinalConfig } = useConfigStore();
+  const { initialConfig, finalConfig, setInitialConfig, setFinalConfig, resetConfig } =
+    useConfigStore();
 
   const modelOptions = [
     { value: 'deepseek', label: 'DeepSeek（推理能力强）' },
@@ -27,7 +29,12 @@ export const UploadConfig: React.FC<UploadConfigProps> = ({
 
   return (
     <Card className="mb-6">
-      <h2 className="text-lg font-semibold text-gray-900 mb-4">审查配置</h2>
+      <div className="flex items-center justify-between gap-4 mb-4">
+        <h2 className="text-lg font-semibold text-gray-900">审查配置</h2>
+        <Button variant="secondary" size="sm" onClick={resetConfig}>
+          重置配置
+        </Button>
+      </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
         <Select

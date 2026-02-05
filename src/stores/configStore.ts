@@ -29,6 +29,21 @@ export const useConfigStore = create<ConfigState>()(
     }),
     {
       name: 'app-config',
+      merge: (persistedState, currentState) => {
+        const persisted = persistedState as Partial<ConfigState> | undefined;
+        return {
+          ...currentState,
+          ...persisted,
+          initialConfig: {
+            ...currentState.initialConfig,
+            ...(persisted?.initialConfig ?? {}),
+          },
+          finalConfig: {
+            ...currentState.finalConfig,
+            ...(persisted?.finalConfig ?? {}),
+          },
+        };
+      },
     },
   ),
 );

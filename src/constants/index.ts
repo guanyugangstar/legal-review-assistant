@@ -30,6 +30,7 @@ export const DEFAULT_FINAL_CONFIG: ModelConfig = {
   temperature: 0.2,
   topP: 0.7,
   maxTokens: 8192,
+  enableThinking: true,
 };
 
 // 文件限制

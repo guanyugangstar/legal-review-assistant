@@ -8,6 +8,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - **首选终端**: PowerShell 7+ / Git Bash
 
 ## Git 用户信息
+
 ```
 user.email: guanyugangstar@outlook.com
 user.name: guanyugangstar
@@ -20,23 +21,24 @@ user.name: guanyugangstar
 **法律审查智能助手** (Legal Review AI Assistant) is an AI-powered legal document review system that helps users quickly identify legal risks in contracts and policy documents.
 
 ### Core Value Propositions
+
 - **Professional & Reliable**: Review logic designed by senior lawyers
 - **Efficient & Convenient**: Automated review process
 - **Comprehensive Coverage**: Supports contracts and policy documents
 
 ### Technology Stack
 
-| Layer | Technology |
-|-------|------------|
-| **Frontend Framework** | React 18 + TypeScript |
-| **Build Tool** | Vite 5 |
-| **Styling** | Tailwind CSS 3.4 |
-| **UI Components** | Headless UI + Radix UI |
-| **State Management** | React Query (TanStack Query) + Zustand |
-| **Document Parsing** | mammoth.js + pdf.js |
-| **Markdown Rendering** | react-markdown + remark-gfm |
-| **LLM Services** | DeepSeek API / Qwen 3-Max API |
-| **Package Manager** | pnpm |
+| Layer                  | Technology                             |
+| ---------------------- | -------------------------------------- |
+| **Frontend Framework** | React 18 + TypeScript                  |
+| **Build Tool**         | Vite 5                                 |
+| **Styling**            | Tailwind CSS 3.4                       |
+| **UI Components**      | Headless UI + Radix UI                 |
+| **State Management**   | React Query (TanStack Query) + Zustand |
+| **Document Parsing**   | mammoth.js + pdf.js                    |
+| **Markdown Rendering** | react-markdown + remark-gfm            |
+| **LLM Services**       | DeepSeek API / Qwen 3-Max API          |
+| **Package Manager**    | pnpm                                   |
 
 ---
 
@@ -50,6 +52,7 @@ user.name: guanyugangstar
 ## Build, Test & Development Commands
 
 ### Development
+
 ```bash
 pnpm install                   # Install dependencies
 pnpm dev                       # Start Vite dev server
@@ -58,6 +61,7 @@ pnpm preview                   # Preview production build
 ```
 
 ### Testing
+
 ```bash
 pnpm test                      # Run all tests
 pnpm test:watch                # Run tests in watch mode
@@ -66,6 +70,7 @@ pnpm test -- -t "should render" # Run tests matching pattern
 ```
 
 ### Code Quality
+
 ```bash
 pnpm lint                      # Run ESLint
 pnpm lint:fix                  # Auto-fix ESLint issues
@@ -80,13 +85,13 @@ pnpm check                     # Run lint + typecheck + test
 
 ### 分层架构原则 (Layered Architecture)
 
-| 层级 (Layer) | 职责 (Responsibility) | 技术 (Technology) |
-|--------------|----------------------|-------------------|
-| **组件层** | UI 渲染，用户交互 | React Components |
-| **业务逻辑层** | 组合数据操作，实现完整业务流程 | Custom Hooks |
-| **状态管理层** | UI 状态、流程状态机、临时数据 | Zustand |
-| **数据获取层** | 异步操作状态管理、缓存、重试 | React Query |
-| **基础服务层** | 纯技术能力，调用外部 API | Services |
+| 层级 (Layer)   | 职责 (Responsibility)          | 技术 (Technology) |
+| -------------- | ------------------------------ | ----------------- |
+| **组件层**     | UI 渲染，用户交互              | React Components  |
+| **业务逻辑层** | 组合数据操作，实现完整业务流程 | Custom Hooks      |
+| **状态管理层** | UI 状态、流程状态机、临时数据  | Zustand           |
+| **数据获取层** | 异步操作状态管理、缓存、重试   | React Query       |
+| **基础服务层** | 纯技术能力，调用外部 API       | Services          |
 
 ### Key Principles
 
@@ -156,16 +161,17 @@ src/
 ### Key Architectural Patterns
 
 #### 1. Review Flow State Machine
+
 The review process follows a strict state machine managed by `reviewStore.ts`:
 
 ```typescript
 type ReviewStatus =
-  | 'idle'         // Initial state, waiting for user action
-  | 'parsing'      // Document parsing in progress
-  | 'initial'      // Initial review in progress
-  | 'final'        // Final review in progress
-  | 'completed'    // All reviews completed
-  | 'error';       // Error occurred
+  | 'idle' // Initial state, waiting for user action
+  | 'parsing' // Document parsing in progress
+  | 'initial' // Initial review in progress
+  | 'final' // Final review in progress
+  | 'completed' // All reviews completed
+  | 'error'; // Error occurred
 ```
 
 **Important**: The review flow is sequential: idle → parsing → initial → final → completed. Each stage must complete before the next begins.
@@ -173,6 +179,7 @@ type ReviewStatus =
 **中文说明**: 审查流程遵循严格的状态机，状态依次为：空闲 → 解析中 → 初审中 → 复审中 → 完成。每个阶段必须完成后才能进入下一阶段。
 
 #### 2. Dual-Model Review Strategy
+
 The system uses different LLM models for initial and final reviews:
 
 - **Initial Review**: DeepSeek (default) - Strong reasoning for complex legal logic
@@ -181,6 +188,7 @@ The system uses different LLM models for initial and final reviews:
 **Rationale**: Different models catch different types of issues, similar to having two different lawyers review the same document.
 
 #### 3. Prompt Template System
+
 Prompts are stored as Markdown files in `src/templates/prompts/` with the following structure:
 
 - `contract-initial.md` - Contract initial review prompts
@@ -191,7 +199,9 @@ Prompts are stored as Markdown files in `src/templates/prompts/` with the follow
 Each prompt uses `{{variableName}}` syntax for dynamic variable injection.
 
 #### 4. Document Parsing Architecture
+
 Documents are parsed client-side using:
+
 - **Word (.docx)**: mammoth.js - Converts to HTML then extracts text
 - **PDF**: pdf.js - Renders to canvas then extracts text
 - **Text/Markdown**: Native FileReader API
@@ -229,11 +239,13 @@ VITE_MOCK_LLM_RESPONSE=false
 ### Getting API Keys
 
 **DeepSeek:**
+
 1. Visit https://platform.deepseek.com/
 2. Register/login
 3. Go to "API Keys" page to create a new key
 
 **Qwen (Alibaba Cloud):**
+
 1. Visit https://dashscope.aliyun.com/
 2. Login with Alibaba Cloud account
 3. Go to "API Key Management" to create a new key
@@ -244,11 +256,11 @@ VITE_MOCK_LLM_RESPONSE=false
 
 ### Available Models
 
-| Model | Provider | Context Length | Use Case |
-|-------|----------|----------------|----------|
-| `deepseek-chat` | DeepSeek | 64K | General conversation |
-| `deepseek-reasoner` | DeepSeek | 64K | Complex reasoning |
-| `qwen3-max-2026-01-23` | Alibaba | 262K | Qwen3 Max snapshot |
+| Model                  | Provider | Context Length | Use Case             |
+| ---------------------- | -------- | -------------- | -------------------- |
+| `deepseek-chat`        | DeepSeek | 64K            | General conversation |
+| `deepseek-reasoner`    | DeepSeek | 64K            | Complex reasoning    |
+| `qwen3-max-2026-01-23` | Alibaba  | 262K           | Qwen3 Max snapshot   |
 
 ### Default Configuration
 
@@ -257,7 +269,7 @@ VITE_MOCK_LLM_RESPONSE=false
 const DEFAULT_INITIAL_CONFIG = {
   provider: 'deepseek',
   modelId: 'deepseek-chat',
-  temperature: 0.3,  // Lower = more deterministic
+  temperature: 0.3, // Lower = more deterministic
   topP: 0.8,
   maxTokens: 8192,
   enableThinking: false,
@@ -267,7 +279,7 @@ const DEFAULT_INITIAL_CONFIG = {
 const DEFAULT_FINAL_CONFIG = {
   provider: 'qwen',
   modelId: 'qwen3-max-2026-01-23',
-  temperature: 0.2,  // Even lower for strict review
+  temperature: 0.2, // Even lower for strict review
   topP: 0.7,
   maxTokens: 16384,
   enableThinking: false,
@@ -275,9 +287,9 @@ const DEFAULT_FINAL_CONFIG = {
 
 // Parameter presets
 const PARAMETER_PRESETS = {
-  strict:   { temperature: 0.1, topP: 0.5 },
+  strict: { temperature: 0.1, topP: 0.5 },
   standard: { temperature: 0.3, topP: 0.8 },
-  relaxed:  { temperature: 0.7, topP: 0.9 },
+  relaxed: { temperature: 0.7, topP: 0.9 },
 };
 ```
 
@@ -286,6 +298,7 @@ const PARAMETER_PRESETS = {
 ## Code Style Guidelines
 
 ### TypeScript & Types
+
 - Use strict TypeScript configuration
 - Define interfaces for all component props and API responses
 - Prefer `interface` over `type` for object shapes
@@ -293,16 +306,18 @@ const PARAMETER_PRESETS = {
 - Avoid `any`; use `unknown` when type is uncertain
 
 ### Naming Conventions
-| Type | Convention | Example |
-|------|------------|---------|
-| Components | PascalCase | `DocumentUploader.tsx` |
-| Hooks | camelCase + use prefix | `useDocumentParser.ts` |
-| Services | camelCase | `llmService.ts` |
-| Types/Interfaces | PascalCase | `ReviewResult` |
-| Utilities | camelCase | `formatFileSize.ts` |
-| Constants | SCREAMING_SNAKE_CASE | `MAX_FILE_SIZE` |
+
+| Type             | Convention             | Example                |
+| ---------------- | ---------------------- | ---------------------- |
+| Components       | PascalCase             | `DocumentUploader.tsx` |
+| Hooks            | camelCase + use prefix | `useDocumentParser.ts` |
+| Services         | camelCase              | `llmService.ts`        |
+| Types/Interfaces | PascalCase             | `ReviewResult`         |
+| Utilities        | camelCase              | `formatFileSize.ts`    |
+| Constants        | SCREAMING_SNAKE_CASE   | `MAX_FILE_SIZE`        |
 
 ### Import Ordering
+
 1. React/Third-party libraries
 2. Absolute imports (`@/components`, `@/utils`)
 3. Relative imports (`./`, `../`)
@@ -311,17 +326,19 @@ const PARAMETER_PRESETS = {
 Use `@` alias pointing to `src/` directory.
 
 ### Error Handling
+
 ```typescript
 try {
-  const result = await riskyOperation()
-  return result
+  const result = await riskyOperation();
+  return result;
 } catch (error) {
-  console.error('操作失败:', error)
-  throw new Error('用户友好的错误信息')
+  console.error('操作失败:', error);
+  throw new Error('用户友好的错误信息');
 }
 ```
 
 ### Component Patterns
+
 - Use function components and Hooks
 - Keep components under 150 lines, split into smaller ones
 - Extract complex logic into custom Hooks
@@ -329,11 +346,12 @@ try {
 - Use React Query for server state management
 
 ### State Management
-| Type | Solution |
-|------|----------|
-| Local State | `useState`, `useReducer` |
+
+| Type         | Solution                     |
+| ------------ | ---------------------------- |
+| Local State  | `useState`, `useReducer`     |
 | Server State | React Query (TanStack Query) |
-| Global State | Zustand store |
+| Global State | Zustand store                |
 
 ---
 
@@ -361,6 +379,7 @@ try {
 ### 代码可读性优化 (Code Readability)
 
 #### 1. 命名约定 (Naming Conventions)
+
 - 使用有意义、描述性的名称
 - 遵循项目或语言的命名规范
 - 避免缩写和单字母变量（除非是约定俗成的，如循环中的i）
@@ -369,6 +388,7 @@ try {
 - Avoid abbreviations and single-letter variables (except common ones like `i` in loops)
 
 #### 2. 代码组织 (Code Organization)
+
 - 相关代码应该放在一起
 - 保持适当的代码层次
 - 保持适当的抽象层次
@@ -377,6 +397,7 @@ try {
 - Keep appropriate abstraction levels
 
 #### 3. 注释与文档 (Comments & Documentation)
+
 - 注释应该解释为什么，而不是做什么
 - 为公共API提供清晰的文档
 - 更新注释以反映代码变化
@@ -387,6 +408,7 @@ try {
 - Use Chinese comments for business logic
 
 ### Comments
+
 - Use JSDoc for public functions and complex logic
 - Explain **WHY** not **WHAT** (code should be self-explanatory)
 - Use Chinese comments for business logic (per CLAUDE.md requirement)
@@ -397,19 +419,32 @@ try {
 ## Important Constraints & Limitations
 
 ### Technical Constraints
+
 1. **Pure Frontend Solution**: No backend service required, all logic runs in browser
 2. **LocalStorage Persistence**: Single-user tool scenario, LocalStorage sufficient for data persistence
 3. **Document Size Limit**: Maximum 15MB file support
 4. **File Formats**: Supports .txt, .docx, .md, .pdf formats
 
 ### API Constraints
+
 1. **Streaming Output**: Qwen3-Max-Thinking only supports `stream: true`
 2. **Context Limits**:
    - DeepSeek: 64K
    - Qwen3-Max: 262K (thinking mode input limit 32K)
 3. **Thinking Chain Length**: Qwen3-Max thinking chain max 81,920 tokens
 
+### 常见坑 (Gotchas)
+
+#### Qwen 复审思考链不显示
+
+- **现象**：`test/` 脚本可拿到 `delta.reasoning_content`，但页面 UI 复审只输出最终结果、没有思考链。
+- **根因**：复审配置由 Zustand persist 到 localStorage（`app-config`）。旧缓存里缺少 `enableThinking` 字段时，UI 侧会以 `undefined/false` 发起请求，导致 Qwen 不返回 `reasoning_content`。
+- **要点**：
+  - 启用思考：请求体需携带 `enable_thinking: true`，并使用支持思考的模型（如 `qwen3-max-2026-01-23`）。
+  - 兼容旧缓存：持久化状态需要与最新默认值 merge（避免新字段丢失），并提供“重置配置”以清理旧 localStorage。
+
 ### Data Security
+
 1. **Key Boundary**: In a pure frontend app, API keys are visible to end users; env injection avoids committing keys, not secrecy
 2. **Storage Policy**: Use keys in-memory by default; if “remember key” exists, disclose risks and allow clearing
 3. **User Privacy**: Documents parsed locally; only necessary text is sent to LLM APIs
@@ -418,12 +453,12 @@ try {
 
 ## Key Documentation References
 
-| Document | Path | Description |
-|----------|------|-------------|
-| **PRD** | `/d/code/censor-assistant/prd.md` | Product Requirements Document (Chinese) |
-| **Tech Design** | `/d/code/censor-assistant/TECH-DESIGN.md` | Technical Architecture Document |
-| **Agents Guide** | `/d/code/censor-assistant/agents.md` | Development Guidelines for AI Agents |
-| **Prompt Templates** | `/d/code/censor-assistant/src/templates/prompts/` | LLM prompt templates |
+| Document             | Path                                              | Description                             |
+| -------------------- | ------------------------------------------------- | --------------------------------------- |
+| **PRD**              | `/d/code/censor-assistant/prd.md`                 | Product Requirements Document (Chinese) |
+| **Tech Design**      | `/d/code/censor-assistant/TECH-DESIGN.md`         | Technical Architecture Document         |
+| **Agents Guide**     | `/d/code/censor-assistant/agents.md`              | Development Guidelines for AI Agents    |
+| **Prompt Templates** | `/d/code/censor-assistant/src/templates/prompts/` | LLM prompt templates                    |
 
 ---
 

@@ -52,11 +52,19 @@ export const generateStream = async function* (
   const reader = response.body.getReader();
   const decoder = new TextDecoder();
   let buffer = '';
+  let isThinking = false;
 
   try {
     while (true) {
       const { done, value } = await reader.read();
-      if (done) break;
+      if (done) {
+        if (isThinking) {
+          const chunk = '\n</think>\n\n';
+          onChunk?.(chunk);
+          yield chunk;
+        }
+        break;
+      }
 
       buffer += decoder.decode(value, { stream: true });
 
@@ -71,7 +79,15 @@ export const generateStream = async function* (
         if (!line.startsWith('data:')) continue;
 
         const data = line.slice('data:'.length).trimStart();
-        if (data === '[DONE]') return;
+        if (data === '[DONE]') {
+          if (isThinking) {
+            const chunk = '\n</think>\n\n';
+            onChunk?.(chunk);
+            yield chunk;
+            isThinking = false;
+          }
+          return;
+        }
 
         try {
           const parsed = JSON.parse(data);
@@ -79,12 +95,23 @@ export const generateStream = async function* (
           const content = parsed.choices[0]?.delta?.content;
 
           if (reasoningContent) {
-            const chunk = `【思考】${reasoningContent}`;
-            onChunk?.(chunk);
-            yield chunk;
+            if (!isThinking) {
+              const chunk = '<think>\n';
+              onChunk?.(chunk);
+              yield chunk;
+              isThinking = true;
+            }
+            onChunk?.(reasoningContent);
+            yield reasoningContent;
           }
 
           if (content) {
+            if (isThinking) {
+              const chunk = '\n</think>\n\n';
+              onChunk?.(chunk);
+              yield chunk;
+              isThinking = false;
+            }
             onChunk?.(content);
             yield content;
           }

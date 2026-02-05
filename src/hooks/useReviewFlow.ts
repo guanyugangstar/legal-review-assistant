@@ -69,10 +69,12 @@ export function useReviewFlow() {
         clearStreamingContent();
 
         const finalResult = await finalMutation.mutateAsync({
+          parsedContent: parseResult.content,
           initialResult,
           options: {
             config: finalConfig,
             reviewType,
+            userRole,
           },
           onChunk: appendStreamingContent,
         });
