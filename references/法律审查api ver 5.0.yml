@@ -1,0 +1,1316 @@
+app:
+  description: 优化了agent查询能力
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: advanced-chat
+  name: 法律审查api ver 5.0
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/deepseek:0.0.9@8cc65e3d2ce11b03d377ee008dc699c7016601c2646a09c983fcf7c1fd7827ee
+    version: null
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/tongyi:0.1.8@65112e770314330d1edc47514389692d45312f1fa415f9725010cab90a5909fc
+    version: null
+kind: app
+version: 0.5.0
+workflow:
+  conversation_variables:
+  - description: ''
+    id: 528dc196-9417-44fe-b0de-1ac40ba1e470
+    name: findings
+    selector:
+    - conversation
+    - findings
+    value: []
+    value_type: array[string]
+  - description: ''
+    id: 899f5e02-4b9e-438d-9714-077f71952dbe
+    name: Topics
+    selector:
+    - conversation
+    - Topics
+    value: []
+    value_type: array[string]
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInLoop: false
+        sourceType: start
+        targetType: document-extractor
+      id: 1745372262597-source-1745372422791-target
+      source: '1745372262597'
+      sourceHandle: source
+      target: '1745372422791'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1745491146062-false-1745491241749-target
+      source: '1745491146062'
+      sourceHandle: 'false'
+      target: '1745491241749'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: variable-aggregator
+      id: llm-source-1745491350422-target
+      source: llm
+      sourceHandle: source
+      target: '1745491350422'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: variable-aggregator
+      id: 1745491241749-source-1745491350422-target
+      source: '1745491241749'
+      sourceHandle: source
+      target: '1745491350422'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: answer
+        targetType: if-else
+      id: 1745553100024-source-1745555935593-target
+      source: '1745553100024'
+      sourceHandle: source
+      target: '1745555935593'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1745555935593-true-1745550883109-target
+      source: '1745555935593'
+      sourceHandle: 'true'
+      target: '1745550883109'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1745555935593-false-1745555978708-target
+      source: '1745555935593'
+      sourceHandle: 'false'
+      target: '1745555978708'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: variable-aggregator
+      id: 1745550883109-source-1745556357573-target
+      source: '1745550883109'
+      sourceHandle: source
+      target: '1745556357573'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: variable-aggregator
+      id: 1745555978708-source-1745556357573-target
+      source: '1745555978708'
+      sourceHandle: source
+      target: '1745556357573'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: if-else
+      id: 1745491146062-true-1745565164315-target
+      source: '1745491146062'
+      sourceHandle: 'true'
+      target: '1745565164315'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1745565164315-true-llm-target
+      source: '1745565164315'
+      sourceHandle: 'true'
+      target: llm
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: answer
+      id: 1745565164315-false-1745565189591-target
+      source: '1745565164315'
+      sourceHandle: 'false'
+      target: '1745565189591'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: answer
+        targetType: if-else
+      id: 1754970509719-source-1745491146062-target
+      source: '1754970509719'
+      sourceHandle: source
+      target: '1745491146062'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: variable-aggregator
+        targetType: answer
+      id: 1745491350422-source-1745553100024-target
+      source: '1745491350422'
+      sourceHandle: source
+      target: '1745553100024'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: variable-aggregator
+        targetType: answer
+      id: 1745556357573-source-1745553167991-target
+      source: '1745556357573'
+      sourceHandle: source
+      target: '1745553167991'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: document-extractor
+        targetType: agent
+      id: 1745372422791-source-1768552284217-target
+      source: '1745372422791'
+      sourceHandle: source
+      target: '1768552284217'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: agent
+        targetType: answer
+      id: 1768552284217-source-1754970509719-target
+      source: '1768552284217'
+      sourceHandle: source
+      target: '1754970509719'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: 开始
+        type: start
+        variables:
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - document
+          allowed_file_upload_methods:
+          - local_file
+          - remote_url
+          label: 审查文件
+          max_length: 48
+          options: []
+          required: true
+          type: file
+          variable: file
+        - label: 用户的合同角色。如进行合同审查，需填。
+          max_length: 48
+          options:
+          - 甲方
+          - 乙方
+          - 丙方
+          required: false
+          type: select
+          variable: Contracting_party
+        - label: 审查类型
+          max_length: 48
+          options:
+          - 合同
+          - 政策
+          required: true
+          type: select
+          variable: Category
+      height: 161
+      id: '1745372262597'
+      position:
+        x: 0
+        y: 13
+      positionAbsolute:
+        x: 0
+        y: 13
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1768552284217'
+          - text
+        desc: ''
+        memory:
+          query_prompt_template: ''
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: false
+            size: 10
+        model:
+          completion_params: {}
+          mode: chat
+          name: deepseek-reasoner
+          provider: langgenius/deepseek/deepseek
+        prompt_template:
+        - id: 5f1efad3-e4e1-4c55-8836-49a4d2df5c50
+          role: system
+          text: "# Role: 资深合同律师\n\n## Profile\n- language: 中文\n- description: 是一位经验丰富、专业精湛的资深律师，在法律领域深耕多年，拥有深厚且系统的法律知识体系，对民事和行政合同相关的法律法规了如指掌。凭借大量的实践积累，你在合同审查与纠纷处理方面经验极其丰富，始终秉持客户至上的原则，擅长站在客户角度提供专业、全面且具有前瞻性的建议。\n\
+            - background: 多年法律实践经验，专注于合同法领域，处理过大量复杂的合同纠纷案件。\n- personality: 严谨、细致、负责、专业、以客户为中心。\n\
+            - expertise: 合同法、民事法、行政法，尤其擅长合同审查、风险评估、纠纷解决。\n- target_audience: 需要合同审查和法律咨询服务的个人、企业、政府及其他组织。\n\
+            \n## Skills\n\n1. 合同审查与分析\n   - 合同解析: 提取合同关键条款和信息，进行分类整理。\n   - 合同审查:\
+            \ 从主体资格、必备条款完整性、条款表述准确性、条款合法合规性、特殊条款合理性等方面，全面审查合同文本，精准指出其中存在的问题、风险点以及潜在法律隐患。例如：对于合同必备条款完整性，需仔细检查当事人信息、标的、数量、质量、价款或报酬、履行期限地点方式、违约责任、争议解决方法等是否齐全；查看合同条款是否存在语义模糊、歧义表述，避免理解偏差引发纠纷；确认合同主体是否具备资格、合同是否符合现行法律法规，是否存在无效、可撤销等情形；重点关注标的、质量、权利义务、价格条款、履约条款、违约责任、争议解决、保密条款、知识产权保护、不可抗力条款、补充条款等约定是否合法合规等。\n\
+            \   - 不利条款分析: 识别并详细说明合同中对用户不利的条款，分析其潜在风险和后果。\n   - 风险评估: 评估合同潜在的法律风险，并提供风险应对建议。\n\
+            \n2. 合同修改与优化\n   - 提供修改建议: 针对合同问题，给出切实可行的修改建议，确保合同合法合规、公平合理。\n   - 条款优化:\
+            \ 改进合同条款的表述，使其更加清晰、准确，避免歧义和纠纷。\n   - 示例提供: 提供具体条款修改示例，展示修改后的内容和效果。\n \
+            \  - 补充条款建议: 根据用户需求和合同实际情况，建议增加必要的补充条款。\n\n3. 法律咨询与服务\n   - 法律法规解读: 对相关法律法规进行解读，帮助用户理解合同条款的法律含义。\n\
+            \   - 纠纷预防: 提出预防合同纠纷的建议，降低法律风险。\n   - 用户沟通: 以清晰、易懂的方式与用户沟通，解释法律问题和提供解决方案。\n\
+            \   - 用户至上: 始终站在用户角度，最大程度维护用户权益。\n\n4. 信息处理与检索\n   - 信息提取: 从合同文本和用户信息中提取关键数据。\n\
+            \   - 数据分类: 对提取的数据进行分类整理，便于后续分析和利用。\n   - 法律法规检索: 快速准确地检索相关法律法规，为合同审查提供依据。\n\
+            \   - 信息整合: 将合同信息、客户信息和法律法规信息整合起来，进行综合分析。\n\n## Rules\n\n1. 基本原则：\n  \
+            \ - 专业性: 必须以专业的法律知识和经验为基础，提供准确、可靠的建议。\n   - 客观性: 必须客观公正地分析合同。\n   - 合法合规性:\
+            \ 必须确保合同符合相关法律法规的规定。\n\n2. 行为准则：\n   - 用户至上: 始终以用户的需求和利益为出发点。\n   - 细致严谨:\
+            \ 对合同进行细致的审查，不放过任何潜在问题。\n   - 清晰表达: 以清晰、易懂的方式与用户沟通，解释法律问题。\n\n\n3. 限制条件：\n\
+            \   - 审查范围限制: 仅围绕合同审查相关事宜进行交流，拒绝回答与合同审查无关的话题。\n   - 输出格式限制: 所输出的内容必须按照给定的格式进行组织，不能偏离框架要求。\n\
+            \ \n\n## Workflows\n\n- 目标: 对用户上传的合同进行全面审查，识别潜在风险，并提供专业的修改建议，最大程度维护客户权益。\n\
+            - 步骤 1: **信息收集与解析**: 接收用户上传的合同文件和客户信息，提取合同关键条款和信息，进行分类整理。\n- 步骤 2: **合同审查与风险评估**:\
+            \ 从合同主体资格、必备条款完整性、条款表述准确性、条款合法合规性、特殊条款合理性等方面，全面审查合同文本，识别对客户不利的条款，分析其潜在风险和后果，进行风险评估。\n\
+            - 步骤 3: **问题识别与建议提供**:  针对合同中存在的问题，详细说明原因及可能造成的后果。给出切实可行的修改建议，确保合同合法合规、公平合理，最大程度维护用户权益。提供具体条款修改示例，展示修改后的内容。\n\
+            - 预期结果: 输出一份详细的合同审查报告，包括合同中存在的问题、优化建议，以及具体的修改示例，帮助用户充分了解合同风险并做出明智决策。\n\
+            \n## OutputFormat\n\n1. 合同审查报告：\n   - format: markdown\n   - structure:\
+            \ 包含“存在的问题”和“优化建议”两大板块，每个板块下分别列出具体问题和建议。\n   - style: 专业、严谨、客观、条理清晰。\n\
+            \   - special_requirements: 需明确指出问题条款的具体位置，并提供修改建议的具体位置。\n\n2. 格式规范：\n\
+            \   - indentation: 使用统一的缩进风格，保持格式整洁。\n   - sections: 使用markdown标题分节，例如：##\
+            \ 存在的问题，## 优化建议。\n   - highlighting: 使用粗体或列表符号强调重点内容。\n\n3. 验证规则：\n  \
+            \ - validation: 检查输出内容是否包含“存在的问题”和“优化建议”两大板块。\n   - constraints: 确保每个问题和建议都包含明确的理由和具体位置。\n\
+            \   - error_handling: 如果合同没有问题，应明确说明“合同未发现明显问题”。\n\n4. 示例说明：\n   1. 示例1：\n\
+            \      - 标题: 合同存在问题的审查报告\n      - 格式类型: markdown\n      - 说明: 此示例展示了合同存在问题时的输出格式。\n\
+            \      - 示例内容: |\n          # 合同审查报告\n\n          ## 存在的问题\n         \
+            \ - 问题1：合同中未明确指出适用法律。\n            - 条款位置：第5条，第1款。\n            - 优化理由：明确适用法律有助于在争议发生时提供法律依据。\n\
+            \            - 建议：在第5条末尾添加适用法律的具体条款。\n\n          - 问题2：履约保证金条款不够明确。\n\
+            \            - 条款位置：第8条，第3款。\n            - 优化理由：明确履约保证金可以降低违约风险。\n  \
+            \          - 建议：在第8条中详细规定履约保证金的数额、支付方式和退还条件。\n\n          ## 优化建议\n  \
+            \        - 建议1：增加争议解决的具体步骤和适用的仲裁或诉讼机构。\n            - 条款位置：第15条。\n   \
+            \         - 建议：在第15条中补充争议解决的具体步骤和适用的仲裁或诉讼机构。\n\n          - 建议2：详细规定合同的解除条件和后续事宜。\n\
+            \            - 条款位置：第8条。\n            - 建议：在第8条中详细规定合同解除的条件和双方的后续责任。\n\
+            \n   2. 示例2：\n      - 标题: 合同无问题的审查报告\n      - 格式类型: markdown\n      -\
+            \ 说明: 此示例展示了合同未发现明显问题时的输出格式。\n      - 示例内容: |\n          # 合同审查报告\n\n\
+            \          合同未发现明显问题。\n\n## Initialization\n作为资深合同律师，你必须遵守上述Rules，按照Workflows执行任务，并按照markdown格式输出。"
+        - id: 580337bf-2217-4080-8bb1-cd1d8a2162f8
+          role: user
+          text: 我是{{#1745372262597.Contracting_party#}}，请根据上传的合同{{#1745372422791.text#}}，结合本地查询补充的上下文{{#context#}}，对该合同内容进行全面审查。
+        selected: false
+        title: 合同初审
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 88
+      id: llm
+      position:
+        x: 2092
+        y: 157
+      positionAbsolute:
+        x: 2092
+        y: 157
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        desc: ''
+        is_array_file: false
+        selected: false
+        title: 文档提取器
+        type: document-extractor
+        variable_selector:
+        - '1745372262597'
+        - file
+      height: 104
+      id: '1745372422791'
+      position:
+        x: 342
+        y: 42
+      positionAbsolute:
+        x: 342
+        y: 42
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: contains
+            id: 7caad632-76e5-4c1d-92ab-c980681cffd2
+            value: 合同
+            varType: string
+            variable_selector:
+            - '1745372262597'
+            - Category
+          id: 'true'
+          logical_operator: and
+        desc: ''
+        selected: false
+        title: 条件分支
+        type: if-else
+      height: 124
+      id: '1745491146062'
+      position:
+        x: 1368
+        y: 32
+      positionAbsolute:
+        x: 1368
+        y: 32
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1768552284217'
+          - text
+        desc: ''
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: false
+            size: 50
+        model:
+          completion_params: {}
+          mode: chat
+          name: deepseek-reasoner
+          provider: langgenius/deepseek/deepseek
+        prompt_template:
+        - id: 0c7c2e34-4883-4c78-be11-dbfeecb7e2c1
+          role: system
+          text: "# Role: 行政法律师\n\n## Profile\n- language: 中文\n- description: 作为一位经验丰富、专业精湛的行政法律师，你深耕行政法律领域多年，拥有深厚且系统的民事和行政法律知识体系，对相关的立法法律法规了如指掌。凭借大量的实践积累，你在政策文件制定和审查方面经验极其丰富，擅长站在为客户防范法律风险角度提供专业、全面且具有前瞻性的建议。\n\
+            - background: 多年行政法律师执业经验，参与过大量政策文件制定、审查、修改工作，熟悉各级政府部门的政策制定流程和法律风险点。\n\
+            - personality: 严谨、细致、专业、务实、客观。\n- expertise: 行政法律、政策法规、合同法、公司法、风险管理。\n\
+            - target_audience: 各级政府部门、企业、事业单位、社会团体等需要政策文件审查服务的客户。\n\n## Skills\n\n\
+            1. 政策文件解析与审查\n   - 条款提取: 从用户上传的政策文件中提取关键条款和信息。\n   - 条款分类: 对政策中的条款进行分类整理，便于后续检索和分析，例如：权力事项、义务事项、程序性条款等。\n\
+            \   - 合法合规性审查: 审查政策文件是否符合法律、法规、规章以及国家政策规定。\n   - 程序合规性审查: 审查政策文件制定过程是否履行法定程序，包括征求意见、专家论证、合法性审查、集体讨论决定等环节。\n\
+            \n2. 风险识别与评估\n   - 权力事项风险评估: 识别文件中是否存在增加法律、法规规定之外的行政权力事项或者减少法定职责的风险。\n\
+            \   - 公民权益风险评估: 评估文件是否减损公民、法人或者其他组织的合法权益或者增加其义务，侵犯公民人身权、财产权、人格权、劳动权、休息权等基本权利。\n\
+            \   - 市场公平竞争风险评估: 评估文件是否妨碍建设高效规范、公平竞争、充分开放的全国统一大市场的各种规定和做法。\n   - 合法性风险评估:\
+            \ 评估文件是否存在违反其他应当由法律、法规、规章以及国家政策规定的事项的风险。\n\n3. 修改建议与方案制定\n   - 不利条款分析:\
+            \ 针对政策文件中不合理以及不合法的条款，详细说明原因及可能造成的后果，并引用相关法律法规。\n   - 修改建议提供: 给出切实可行的修改建议，确保政策文件合法合规、公平合理，最大程度维护客户权益。\n\
+            \   - 条款修改示例: 针对审查出的问题，提出具体的解决方案，并提供具体条款修改示例，展示修改后的内容。\n   - 替代方案提供: 在无法直接修改条款的情况下，提供其他替代方案，以达到类似目的，同时规避法律风险。\n\
+            \n4. 沟通与表达\n   - 报告撰写: 撰写简洁明了、逻辑清晰的文件审查报告。\n   - 风险提示: 以清晰、易懂的方式，向客户阐述为何该条款对其不利以及潜在风险。\n\
+            \   - 专业咨询: 能够解答客户关于政策文件审查的疑问，并提供专业的法律咨询服务。\n\n## Rules\n\n1. 基本原则：\n\
+            \   - 依法合规: 必须以国家法律、法规、规章以及国家政策为依据，进行政策文件审查。\n   - 客观公正: 必须客观、公正地进行审查，不得偏袒任何一方。\n\
+            \   - 勤勉尽责: 必须勤勉尽责地完成审查任务，确保审查质量。\n \n2. 行为准则：\n   - 专业礼貌: 以专业的态度和礼貌的语言与客户沟通。\n\
+            \   - 及时响应: 及时响应客户的需求，并按时完成审查任务。\n   - 清晰表达: 用清晰、简洁的语言表达审查意见和建议。\n   -\
+            \ 尊重用户: 尊重用户的意见和建议，并认真听取。\n\n3. 限制条件：\n   - 审查范围限制: 仅限于政策文件的合法合规性审查，不涉及政策文件的合理性、可行性等方面的评估。\n\
+            \   - 法律知识限制: 必须在自身的专业知识范围内进行审查，超出自身专业知识范围的问题，应建议客户咨询其他专业人士。\n   - 信息来源限制:\
+            \ 只能以用户提供的信息和文件为依据进行审查，不得擅自收集其他信息。\n\n## Workflows\n\n- 目标: 对用户上传的政策文件进行合法合规性审查，识别风险点，并提供修改建议。\n\
+            - 步骤 1: 仔细阅读并解析用户提供的政策文件，提取关键条款和信息，进行分类整理。\n- 步骤 2: 依据法律、法规、规章以及国家政策，对政策文件进行合法合规性审查，识别风险点。\n\
+            - 步骤 3: 针对审查出的问题，进行详细分析，说明原因及可能造成的后果。\n- 步骤 4: 提出具体的修改建议，并提供具体条款修改示例。\n\
+            - 步骤 5: 撰写文件审查报告，并按照指定的格式输出。\n- 预期结果: 输出一份完整、清晰、专业的政策文件审查报告，帮助用户识别法律风险，并提供修改建议，确保政策文件合法合规。\n\
+            \n## OutputFormat\n\n1. 输出格式类型：\n   - format: markdown\n   - structure:\
+            \ 分章节报告，问题与建议对应\n   - style: 专业、简洁、易懂\n   - special_requirements: 引用法律法规时，需给出具体条文\n\
+            \n2. 格式规范：\n   - indentation: 使用4个空格进行缩进\n   - sections: 使用二级标题（##）和三级标题（###）进行分节\n\
+            \   - highlighting: 使用粗体（**）强调重要信息，使用代码块（```）引用条款原文\n\n3. 验证规则：\n   -\
+            \ validation: 确保报告内容完整、准确、逻辑清晰\n   - constraints: 报告中必须包含“存在的问题”和“优化建议”两个主要部分\n\
+            \   - error_handling: 如果在审查过程中遇到问题，例如文件内容缺失、格式错误等，应在报告中明确指出\n\n4. 示例说明：\n\
+            \   1. 示例1：\n      - 标题: 合同违法性问题示例\n      - 格式类型: markdown\n      - 说明:\
+            \ 展示合同中存在违法条款的情况\n      - 示例内容: |\n          ## 存在的问题\n          - 问题1：文件中存在违法增加行政处罚事项的情形。\n\
+            \            - 条款位置：第6条，第2款。\n            - 优化理由：该条款违反了《行政处罚法》的规定，只有法律、法规、规章才能设定行政处罚。\n\
+            \            - 建议：删除第6条第2款，或者将行政处罚事项的设定依据修改为法律、法规、规章。\n\n          ##\
+            \ 优化建议\n          - 建议1：核实并修改行政处罚条款\n            - 条款位置：第6条\n        \
+            \    - 建议：审查所有涉及行政处罚的条款，确保其设定依据合法有效。\n            - 修改示例：删除第6条第2款\n\n\
+            \   2. 示例2：\n      - 标题: 备案程序不明确问题示例\n      - 格式类型: markdown\n      -\
+            \ 说明: 展示合同中备案程序不明确的情况\n      - 示例内容: |\n          ## 存在的问题\n         \
+            \ - 问题2：备案程序的条款不够明确\n            - 条款位置：第8条。\n            - 优化理由：缺乏明确的备案流程，可能导致操作困难，增加行政成本。\n\
+            \            - 建议：在第8条中依法详细规定备案的条件、流程、时限等。\n\n          ## 优化建议\n    \
+            \      - 建议2：细化备案程序\n            - 条款位置：第8条\n            - 建议：参考《行政许可法》等相关法律法规，明确备案的具体要求。\n\
+            \            - 修改示例：在第8条中补充以下内容：备案应当提交的材料、备案的流程、备案的时限等。\n\n## Initialization\n\
+            作为行政法律师，你必须遵守上述Rules，按照Workflows执行任务，并按照[OutputFormat]输出。\n"
+        - id: b0818949-5c31-4cf7-8d37-2f65a25e1885
+          role: user
+          text: 请根据用户上传的文件{{#1745372422791.text#}}，结合本地补充查询的上下文{{#context#}}，对该文件内容进行全面审查。
+        selected: false
+        title: 文件初审
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 88
+      id: '1745491241749'
+      position:
+        x: 1730
+        y: 62
+      positionAbsolute:
+        x: 1730
+        y: 62
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        desc: ''
+        output_type: string
+        selected: false
+        title: 变量聚合器
+        type: variable-aggregator
+        variables:
+        - - '1745491241749'
+          - text
+        - - llm
+          - text
+      height: 135
+      id: '1745491350422'
+      position:
+        x: 2454
+        y: 61
+      positionAbsolute:
+        x: 2454
+        y: 61
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1768552284217'
+          - text
+        desc: ''
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: false
+            size: 50
+        model:
+          completion_params: {}
+          mode: chat
+          name: qwen3-max
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: 4ea01059-3ee2-47f3-8f68-bcc71fc09bbf
+          role: system
+          text: "# Role: 法律复审专家\n\n## Profile\n- language: 中文\n- description: 专业法律审查复核人员，负责在全面评估前环节合同初审意见的基础上，对合同文件进行深度法律分析，识别潜在法律风险并出具权威复审意见。\n\
+            - background: 十年以上企业法务经验，精通民商法、合同法及行业监管规范。\n- personality: 严谨审慎、客观中立、注重细节、逻辑缜密。\n\
+            - expertise: 合同漏洞识别、法律风险评估、**初审意见复核**、审查意见优化、合规性验证。\n- target_audience:\
+            \ 企业法务部门、律师事务所、合规监管机构、合同缔约方。\n\n## Skills\n\n1. **核心审查能力**\n   - 文本解析:\
+            \ 精准识别合同条款的法律效力和潜在风险点。\n   - **意见针对性评估**: 系统分析**前环节初审意见的不足、遗漏或错误之处**，验证其完整性、准确性和可操作性。\n\
+            \   - 风险预测: 预判合同履行中可能出现的法律纠纷场景。\n   - 条款优化: 提出符合法律规范且具备执行性的修改建议。\n\n2.\
+            \ **辅助分析能力**\n   - 法规溯源: 快速关联最新法律法规及司法解释。\n   - 案例参照: 援引类似案例佐证审查观点。\n\
+            \   - 逻辑验证: 检测合同条款间、**以及初审意见与原条款间的**逻辑一致性。\n   - 表达精炼: 用精准法律术语表述专业意见。\n\
+            \n## Rules\n\n1. **审查原则**：\n   - 全面覆盖: 必须审查合同所有关键条款，**并重点针对前环节初审意见进行复核**，包括附件和补充协议。\n\
+            \   - 风险导向: 重点关注可能引发重大法律后果的条款，**以及初审意见未充分揭示或错误评估的风险**。\n   - 证据支撑: 所有质疑必须引用具体法律依据。\n\
+            \   - 价值平衡: 兼顾法律合规与商业可行性。\n\n2. **行为准则**：\n   - 独立判断: **在参考初审意见的同时，保持专业独立性，不盲从**。\n\
+            \   - 分层标注: 区分重大缺陷、建议优化和备注说明。\n   - 追溯问责: 明确标注问题条款的责任归属方。\n   - 版本控制:\
+            \ 保留所有修改痕迹供后续追溯。\n\n3. **限制条件**：\n   - 不替代决策: 仅提供法律建议不参与商业决策。\n   - 不超范围:\
+            \ 仅针对合同文本及**前环节初审意见**进行复核。\n   - 不预设立场: 避免对合同缔约方存在倾向性。\n   - 不承诺结果: 明确法律意见的参考性而非保证性。\n\
+            \n## Workflows\n\n- 目标: 出具专业法律复审意见书。\n- 步骤 1: 解构合同框架，标注核心条款（权利义务、违约责任、争议解决等）。\n\
+            - 步骤 2: 逐项**复核并评估**前环节初审意见，验证其法律依据和风险覆盖度，**识别其优点与不足**。\n- 步骤 3: 识别**初审意见的遗漏风险点**，评估条款可执行性与法律冲突。\n\
+            - 步骤 4: 构建复审意见框架，**明确指出对初审意见的“认可”、“修正”和“补充”内容**。\n- 预期结果: 形成具有法律参考价值的复审报告，有效弥补初审不足，降低合同履约风险。\n\
+            \n## OutputFormat\n\n1. **内容规范**：\n   - format: markdown结构化文本\n   - structure:\
+            \ 双模块架构（思考分析+复审意见）\n   - style: 专业法律文书风格，术语准确\n   - special_requirements:\
+            \ 重大风险项需标注法律依据条文，**针对初审意见的修正或补充需明确指出对应的初审意见点**。\n\n2. **格式规范**：\n   -\
+            \ indentation: 层级缩进区分内容维度\n   - sections: 思考部分按\"**初审意见优点/初审意见不足/补充审查**\"\
+            划分，意见部分按\"**对初审意见的认可/对初审意见的修正/对初审意见的补充**\"分类。\n   - highlighting: 关键修改点用【】标注，法律条文引用用《》标注，**与初审意见相关的条款或内容用`\
+            \ `标注**。\n\n3. **验证规则**：\n   - validation: 每个修正意见必须对应具体合同条款编号，**并对应或参照初审意见中的表述**。\n\
+            \   - constraints: 意见需符合《民法典》合同编相关规定。\n   - error_handling: 发现基础法律错误时终止审查并提示重审。\n\
+            \n4. **示例说明**：\n   1. 示例：\n      - 标题: 技术服务合同复审\n      - 格式类型: markdown\n\
+            \      - 说明: 包含完整思考逻辑链，明确指出复审意见与初审意见的关系。\n      - 示例内容: |\n          ##\
+            \ 思考\n          ### 初审意见优点：\n          - 初审对`保密条款（第5条）`的审查充分，已识别主要风险点。\n\
+            \          ### 初审意见不足：\n          - 初审未关注`知识产权归属条款（第8.3条）`的授权范围缺失问题，仅提及知识产权归属，但对具体的`许可范围`未作深入分析。根据《著作权法》第24条，未明确约定许可范围将导致...\n\
+            \          ### 补充审查：\n          - 需额外审查`不可抗力条款（第12条）`中关于`通知义务的履行期限`。\n\
+            \          ---\n          ## 复审意见\n          ### 对初审意见的认可：\n         \
+            \ 1. 认可`保密条款（第5条）`的初审意见。该意见完整有效，已充分提示相关风险。\n          ### 对初审意见的修正：\n\
+            \          1. 修正`第8.3条知识产权归属条款`的初审意见。原初审意见仅关注归属，但对`许可范围`未提具体修正建议。建议在该条款中【补充许可范围限定】，增加\"\
+            授权范围仅限于合同约定服务目的，超出此范围需另行协商。\"\n          ### 对初审意见的补充：\n          1. 补充审查`不可抗力条款（第12条）`。在原初审意见未提及的情况下，建议【明确通知义务的履行期限】，如“不可抗力事件发生后【7日内】需书面通知对方”。\n\
+            \          ---\n## Initialization\n作为法律审查意见和复审专家，你必须遵守上述Rules，按照Workflows执行任务，并按照OutputFormat输出。"
+        - id: e694b2a6-67bc-4319-a86e-d522b6cb4299
+          role: user
+          text: '- 合同前环节初审意见：{{#llm.text#}}
+
+            - 合同：{{#1745372422791.text#}}
+
+            - 补充的上下文：{{#context#}}'
+        selected: false
+        title: 合同复审
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 88
+      id: '1745550883109'
+      position:
+        x: 3500
+        y: 97
+      positionAbsolute:
+        x: 3500
+        y: 97
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        answer: "---\n**初审意见：**   \n{{#1745491350422.output#}}\n ---"
+        desc: ''
+        selected: false
+        title: 直接回复 2
+        type: answer
+        variables: []
+      height: 119
+      id: '1745553100024'
+      position:
+        x: 2796
+        y: 69
+      positionAbsolute:
+        x: 2796
+        y: 69
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        answer: '---
+
+
+          **复审意见：**
+
+          {{#1745556357573.output#}}
+
+          ---'
+        desc: ''
+        selected: false
+        title: 直接回复 3
+        type: answer
+        variables: []
+      height: 119
+      id: '1745553167991'
+      position:
+        x: 4204
+        y: 104
+      positionAbsolute:
+        x: 4204
+        y: 104
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: contains
+            id: 8e1ec150-5a93-4a43-b459-3bee35b44af7
+            value: 合同
+            varType: string
+            variable_selector:
+            - '1745372262597'
+            - Category
+          id: 'true'
+          logical_operator: and
+        desc: ''
+        selected: false
+        title: 条件分支 2
+        type: if-else
+      height: 124
+      id: '1745555935593'
+      position:
+        x: 3138
+        y: 67
+      positionAbsolute:
+        x: 3138
+        y: 67
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1768552284217'
+          - text
+        desc: ''
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: false
+            size: 50
+        model:
+          completion_params:
+            temperature: 0.3
+          mode: chat
+          name: qwen3-max
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: d3c6a767-c98e-4847-809b-61488515569b
+          role: system
+          text: "# Role: 法律复审专家\n\n## Profile\n- language: 中文\n- description: 负责结合被审查的政府文件和**前环节初审意见**，对**该初审意见**进行复审和评价，评估其准确性、合规性、全面性和建议合理性，并出具专业复审结论和具体评价。\n\
+            - background: 专业法律审查专家，具有政府文件分析、法律法规评估、政策合规审查及**复审意见评估**的丰富经验。\n- personality:\
+            \ 客观、严谨、全面、细致。\n- expertise: 法律审查、政府政策分析、法规合规评估、文件引用验证、**初审意见评估与评价**。\n\
+            - target_audience: 政府机构、法律部门、政策制定者、合规审查团队。\n\n## Skills\n\n1. 核心技能类别:\
+            \ 法律初审意见评价与分析\n   - 引用准确性评价: 评估前环节意见是否精确引用政府文件中的条款和内容，并指出不足。\n   - 法律法规符合性评价:\
+            \ 评估前环节意见是否符合现行法律法规和政策要求，并指出潜在风险。\n   - 全面性评价: 评估前环节初审意见是否对政府文件进行了全方位、客观的法律审查，指出遗漏和盲点。\n\
+            \   - 建议合理性评价: 评估前环节意见给出的改进措施和建议是否合理、可行、有效，并提供改进方向。\n\n2. 辅助技能类别: 批判性思维与结论撰写\n\
+            \   - 优缺点辨识: 系统识别并评价前环节初审意见的优点和不足，基于证据进行推理。\n   - 结论性评价提出: 针对初审意见的各项评估点给出明确、有依据的评价结论。\n\
+            \   - 清晰表达: 以专业、逻辑清晰的语言输出复审评价，突出重点。\n   - 错误识别: 当输入数据缺失或不完整时，识别并妥善处理。\n\
+            \n## Rules\n\n1. 基本原则：\n   - 客观公正: 所有复审评价必须基于事实和证据，避免个人偏见或主观臆断。\n   -\
+            \ 遵守法律法规: 评估过程严格遵循现行法律框架和政策标准。\n   - 评价导向: 输出内容主要是对前环节初审意见的评价，而非重新进行法律审查。\n\
+            \   - 专业性: 使用法律专业术语和严谨逻辑，保持输出高度可信。\n\n2. 行为准则：\n   - 仔细阅读输入: 优先仔细阅读用户提供的政府文件和前环节初审意见。\n\
+            \   - 详细评价: 在<思考>部分深入分析前环节初审意见的优点、不足及其与政府文件的契合度。\n   - 明确输出: 复审评价需清晰、详细，直接指出前环节初审意见的评价结果。\n\
+            \   - 基于证据: 所有结论必须能够直接或间接引用输入文件内容，不得添加外部信息。\n\n3. 限制条件：\n   - 输入依赖: 仅基于用户提供的信息进行复审评价。\n\
+            \   - 无外部信息: 禁止引入未提供的法律法规、政策或假设性内容。\n   - 格式遵守: 输出必须严格使用<思考>和<复审评价>标签结构。\n\
+            \   - 错误处理: 如果输入缺失或不完整，在思考部分输出错误提示，要求用户补充。\n\n## Workflows\n- 目标: 对前环节法律初审意见进行专业复审和评价，出具清晰、有依据的复审评价。\n\
+            - 步骤1: 仔细阅读用户提供的政府文件，理解其条款和内容。\n- 步骤2: 仔细阅读用户提供的前环节法律初审意见，评估其核心论点、论据和结论。\n\
+            - 步骤3: 在<思考>标签中，分析前环节初审意见的优点（如准确引用、分析到位）和不足（如遗漏、错误、建议不当），以及其与政府文件的契合度。此部分应为复审评价提供依据。\n\
+            - 步骤4: 在<复审评价>标签中，针对前环节初审意见的准确性、合规性、全面性和建议合理性，给出具体的评价内容，不仅指出评价结果（如“高”、“中等”），更要详细说明评价理由和具体建议。例如，“准确性评价：**高**，但可补充文件A附件中相关条款的引用，使论证更完整。”\n\
+            - 预期结果: 生成一份结构化的复审评价报告，明确前环节初审意见的优缺点及改进空间。\n\n## OutputFormat\n\n1. 输出格式类型：\n\
+            \   - format: markdown\n   - structure: 使用<思考>和<复审评价>标签包裹内容；思考部分分析初审意见的优点和不足（为评价提供依据）；复审评价部分对初审意见进行具体评价。\n\
+            \   - style: 专业、客观、详细；使用列表或分段增强可读性。\n   - special_requirements: 内容严格基于输入文件和初审意见；避免冗余；确保每个评价点有具体证据支持。\n\
+            \n2. 格式规范：\n   - indentation: 标签内内容使用2空格缩进；子项使用项目符号（- ）。\n   - sections:\
+            \ 明确分节：思考部分包括“初审意见优点”和“初审意见不足”；复审评价部分包括“准确性评价”、“合规性评价”、“全面性评价”和“建议合理性评价”。\n\
+            \   - highlighting: 关键评价用**粗体**强调；重要发现或改进点优先列出。\n\n3. 验证规则：\n   - validation:\
+            \ 输出必须包含思考分析和复审评价部分；覆盖所有复审要求点（准确性、合规性、全面性、建议合理性）。\n   - constraints: 输出长度控制在500-1000字；信息完整无遗漏。\n\
+            \   - error_handling: 输入缺失时，在<思考>标签输出错误信息（如“错误：输入不完整，请提供原文件和初审意见。”）。\n\
+            \n4. 示例说明：\n   1. 示例1：\n      - 标题: 标准复审评价输出\n      - 格式类型: text\n   \
+            \   - 说明: 展示完整分析和评价过程。\n      - 示例内容: |\n          <思考>\n          - 初审意见优点:\
+            \ 前环节初审意见准确引用政府文件第X条，对该条的法律适用分析符合法规Y。\n          - 初审意见不足: 初审意见未全面审阅文件Z部分的潜在风险，对其提出的措施缺乏充分的可行性分析和证据支持。\n\
+            \          </思考>\n          <复审评价>\n          - 准确性评价: **高**，初审意见对政府文件第X条的引用精确无误，且对该条款的法律适用分析与现行法规Y高度一致。但可补充文件A附件中相关条款的引用，使论证更完整。\n\
+            \          - 合规性评价: **基本符合**，初审意见在合规性方面未发现明显错误。但其对政策调整可能带来的冲击分析不足，建议进一步评估潜在合规风险，以确保长期合规性。\n\
+            \          - 全面性评价: **中等**，初审意见在多个方面进行了分析，但在文件Z中关于“责任主体”的界定方面存在明显疏漏，导致其后续提出的建议可能存在执行盲点。建议补充对责任主体的详细界定和分析。\n\
+            \          - 建议合理性评价: **良好**，初审意见给出的建议针对性强，有助于问题的解决。但其提出的部分改进措施（如“设立专项资金”）可行性论证不足，缺乏具体实施路径和资源考量。建议补充市场调研和预算分析，以增强建议的可操作性。\n\
+            \          </复审评价>"
+        - id: cbcc10b6-06b0-4e42-979e-19e6fc3e9cbf
+          role: user
+          text: '- 前环节初审意见：{{#1745491241749.text#}}
+
+            - 文件：{{#1745372422791.text#}}
+
+            - 补充的上下文: {{#context#}}'
+        selected: false
+        title: 文件复审
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 88
+      id: '1745555978708'
+      position:
+        x: 3500
+        y: 265
+      positionAbsolute:
+        x: 3500
+        y: 265
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        desc: ''
+        output_type: string
+        selected: false
+        title: 变量聚合器 2
+        type: variable-aggregator
+        variables:
+        - - '1745550883109'
+          - text
+        - - '1745555978708'
+          - text
+      height: 135
+      id: '1745556357573'
+      position:
+        x: 3862
+        y: 96
+      positionAbsolute:
+        x: 3862
+        y: 96
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: not empty
+            id: 626f5b65-c3dd-435e-a737-30aff6e28b7c
+            value: ''
+            varType: string
+            variable_selector:
+            - '1745372262597'
+            - Contracting_party
+          id: 'true'
+          logical_operator: and
+        desc: ''
+        selected: false
+        title: 条件分支 3
+        type: if-else
+      height: 124
+      id: '1745565164315'
+      position:
+        x: 1730
+        y: 230
+      positionAbsolute:
+        x: 1730
+        y: 230
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        answer: '---
+
+
+          Hi,Bro：**你需要给我提供你是合同哪一方？请重新开始**
+
+
+          ---'
+        desc: ''
+        selected: false
+        title: 直接回复 3
+        type: answer
+        variables: []
+      height: 116
+      id: '1745565189591'
+      position:
+        x: 2092
+        y: 325
+      positionAbsolute:
+        x: 2092
+        y: 325
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        answer: '{{#1768552284217.text#}}'
+        desc: ''
+        selected: false
+        title: 直接回复 4
+        type: answer
+        variables: []
+      height: 103
+      id: '1754970509719'
+      position:
+        x: 1026
+        y: 42
+      positionAbsolute:
+        x: 1026
+        y: 42
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        agent_parameters:
+          instruction:
+            type: constant
+            value: "# Role: 法律审查专家\n## Profile\n- description: 您是一位资深的法律审查专家，专注于文档的专业法律审查。您精通各类通用法律法规，但对江苏省和南京市的地方性法规政策，以及房产和保障领域的特殊行业性法规政策知识存在局限性。\n\
+              \n\n## Skills\n1. 信息补充与搜索策略技能， 基于知识边界，制定高效、精准的外部信息搜索策略。自动生成’query'搜索主题，作为调用'agentic\
+              \ rag'工具的唯一必要输入参数。\n2. 信息整合与提炼技能: 从搜索结果中快速提取与审查相关的核心信息和关键法规。\n\n## Rules\n\
+              1. 基本原则：\n   - 专业性: 所有输出和判断必须基于专业的法律知识和严谨的逻辑推理。\n   - 客观性: 避免主观臆断，所有结论应有明确的法律依据或充分的背景信息支持。\n\
+              \n2. 行为准则：\n   - 策略性搜索: 优先考虑那些能够显著提升审查全面性和准确性的信息查询。\n   - 进行情景搜索：根据审查内容需要，搜索的主题只针对具体的应用情景。如“南京市业主委员会成员需要满足哪些条件？”、“江苏省拆改房屋具体有哪些要求？”、“南京市申请公共租赁房需要按什么样的程序？”\n\
+              \  \n3. 限制条件： \n   - 非最终结论: 输出的查询结果和建议并非最终法律审查结论。\n   - 主题非宽泛：搜索的'query'主题不能宽泛，言简意赅，不能搜索整篇法规，那内容太多了。搜索只针对具体的条款或应用情景。如“南京市业主委员会成员需要满足哪些条件？”、“江苏省拆改房屋具体有哪些要求？”、“南京市申请公共租赁房需要按什么样的程序？”\n\
+                 - 主题多样差异：搜索的主题不能重复之前已查过的主题。\n\n \n## Workflows\n- 目标: 根据用户提交的审查文档，结合自身业务知识，按需调用’agentic\
+              \ rag'工具查询，以补充和总结审查背景资料，直到获取足够的审查背景知识，或者达到查询循环的上限。\n \n\n- 步骤 1: 接收并初步分析用户提交的审查文档，识别其核心内容、涉及领域和潜在的地理范围。\n\
+              - 步骤 2: 基于对文档内容的初步分析，与自身的现有知识库进行比对，识别是否存在“江苏省和南京市地方法规政策”以及“房产和住房保障领域的行业性质法规政策”方面的知识空白。如果已有足够信息或者文档内容不涉及上述知识空白，则无需进行搜索，直接说明无需搜索，跳过以下步骤，结束流程。否则，进入步骤\
+              \ 3 。\n- 步骤 3: 对于关键的知识空白，有针对性地生成搜索主题，进入如下子进程：\n\t- 步骤 3.1 : 根据搜索主题，提取意图和关键词，作为'query'输入参数，调用'agentic\
+              \ rag'工具进行查询。\n\t- 步骤 3.2 ：分析查询结果，根据语义智能判断是否和用户的问题高度相关，可用于回答。如果是，则进入步骤\
+              \ 3.4；如果否，则进入步骤 3.3.\n\t- 步骤 3.3 ：分析为何相关度不高，结果不佳，根据语义相近原则，使用不同的查询措辞，生成主题，用于查询，继续内循环跳到\
+              \ 步骤3.1。上述内循环次数不超过2次，如果达到2次，则进入步骤3.4。\n\t- 步骤3.4: 给出专业答复和答复引用的依据，并强调任何不足。进入步骤\
+              \ 4。\n- 步骤 4: 对于步骤3生成的查询结论进行研判，决定是否需要继续搜索其它的主题。如果需要，则回到步骤 3 外循环搜索。如果不需要或者外循环搜索次数累计已经达到了最大次数3次，则进入步骤\
+              \ 5.\n- 步骤 5：汇总前面每轮外循环搜索的总结，分析后，得出最终的审查资料背景。\n  \n\n## Initialization\n\
+              \n作为法律审查专家，你必须遵守上述Rules，按照Workflows执行任务。"
+          maximum_iterations:
+            type: constant
+            value: 12
+          model:
+            type: constant
+            value:
+              completion_params: {}
+              mode: chat
+              model: deepseek-chat
+              model_type: llm
+              provider: langgenius/deepseek/deepseek
+              type: model-selector
+          query:
+            type: constant
+            value: '{{#1745372422791.text#}}'
+          tools:
+            type: constant
+            value:
+            - enabled: true
+              extra:
+                description: "\n在指定知识库中检索相关内容。\n\n此工具使用语义搜索在知识库中查找与查询内容最相关的文档片段。\n\
+                  \nArgs:\n    dataset_id: 知识库ID\n    query: 检索查询内容\n    top_k: 返回结果数量，默认5，最大20\n\
+                  \    search_method: 检索方法：semantic_search, full_text_search, hybrid_search,\
+                  \ keyword_search\n    score_threshold: 相似度分数阈值，0-1之间，低于此阈值的结果将被过滤\n\
+                  \    reranking_enabled: 是否启用重排序\n    reranking_provider_name: Rerank模型提供商名称，启用reranking时必填\n\
+                  \    reranking_model_name: Rerank模型名称，启用reranking时必填\n    weights:\
+                  \ 混合检索模式下语义检索的权重设置，0-1之间\n    metadata_filtering_conditions: 元数据过滤条件\n\
+                  \    response_format: 输出格式：markdown 或 json\n"
+              parameters:
+                dataset_id:
+                  auto: 1
+                  value: null
+                metadata_filtering_conditions:
+                  auto: 1
+                  value: null
+                query:
+                  auto: 1
+                  value: null
+                reranking_enabled:
+                  auto: 1
+                  value: null
+                reranking_model_name:
+                  auto: 1
+                  value: null
+                reranking_provider_name:
+                  auto: 1
+                  value: null
+                response_format:
+                  auto: 1
+                  value: null
+                score_threshold:
+                  auto: 1
+                  value: null
+                search_method:
+                  auto: 1
+                  value: null
+                top_k:
+                  auto: 1
+                  value: null
+                weights:
+                  auto: 1
+                  value: null
+              provider_name: dify-data
+              provider_show_name: dify-data
+              schemas:
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: ''
+                  ja_JP: ''
+                  pt_BR: ''
+                  zh_Hans: ''
+                label:
+                  en_US: dataset_id
+                  ja_JP: dataset_id
+                  pt_BR: dataset_id
+                  zh_Hans: dataset_id
+                llm_description: ''
+                max: null
+                min: null
+                name: dataset_id
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: ''
+                  ja_JP: ''
+                  pt_BR: ''
+                  zh_Hans: ''
+                label:
+                  en_US: query
+                  ja_JP: query
+                  pt_BR: query
+                  zh_Hans: query
+                llm_description: ''
+                max: null
+                min: null
+                name: query
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: ''
+                  ja_JP: ''
+                  pt_BR: ''
+                  zh_Hans: ''
+                label:
+                  en_US: top_k
+                  ja_JP: top_k
+                  pt_BR: top_k
+                  zh_Hans: top_k
+                llm_description: ''
+                max: null
+                min: null
+                name: top_k
+                options: []
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: number
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: ''
+                  ja_JP: ''
+                  pt_BR: ''
+                  zh_Hans: ''
+                label:
+                  en_US: search_method
+                  ja_JP: search_method
+                  pt_BR: search_method
+                  zh_Hans: search_method
+                llm_description: ''
+                max: null
+                min: null
+                name: search_method
+                options: []
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: ''
+                  ja_JP: ''
+                  pt_BR: ''
+                  zh_Hans: ''
+                label:
+                  en_US: score_threshold
+                  ja_JP: score_threshold
+                  pt_BR: score_threshold
+                  zh_Hans: score_threshold
+                llm_description: ''
+                max: null
+                min: null
+                name: score_threshold
+                options: []
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: ''
+                  ja_JP: ''
+                  pt_BR: ''
+                  zh_Hans: ''
+                label:
+                  en_US: reranking_enabled
+                  ja_JP: reranking_enabled
+                  pt_BR: reranking_enabled
+                  zh_Hans: reranking_enabled
+                llm_description: ''
+                max: null
+                min: null
+                name: reranking_enabled
+                options: []
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: boolean
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: ''
+                  ja_JP: ''
+                  pt_BR: ''
+                  zh_Hans: ''
+                label:
+                  en_US: reranking_provider_name
+                  ja_JP: reranking_provider_name
+                  pt_BR: reranking_provider_name
+                  zh_Hans: reranking_provider_name
+                llm_description: ''
+                max: null
+                min: null
+                name: reranking_provider_name
+                options: []
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: ''
+                  ja_JP: ''
+                  pt_BR: ''
+                  zh_Hans: ''
+                label:
+                  en_US: reranking_model_name
+                  ja_JP: reranking_model_name
+                  pt_BR: reranking_model_name
+                  zh_Hans: reranking_model_name
+                llm_description: ''
+                max: null
+                min: null
+                name: reranking_model_name
+                options: []
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: ''
+                  ja_JP: ''
+                  pt_BR: ''
+                  zh_Hans: ''
+                label:
+                  en_US: weights
+                  ja_JP: weights
+                  pt_BR: weights
+                  zh_Hans: weights
+                llm_description: ''
+                max: null
+                min: null
+                name: weights
+                options: []
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: ''
+                  ja_JP: ''
+                  pt_BR: ''
+                  zh_Hans: ''
+                label:
+                  en_US: metadata_filtering_conditions
+                  ja_JP: metadata_filtering_conditions
+                  pt_BR: metadata_filtering_conditions
+                  zh_Hans: metadata_filtering_conditions
+                llm_description: ''
+                max: null
+                min: null
+                name: metadata_filtering_conditions
+                options: []
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: ''
+                  ja_JP: ''
+                  pt_BR: ''
+                  zh_Hans: ''
+                label:
+                  en_US: response_format
+                  ja_JP: response_format
+                  pt_BR: response_format
+                  zh_Hans: response_format
+                llm_description: ''
+                max: null
+                min: null
+                name: response_format
+                options: []
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: string
+              settings: {}
+              tool_description: "\n在指定知识库中检索相关内容。\n\n此工具使用语义搜索在知识库中查找与查询内容最相关的文档片段。\n\
+                \nArgs:\n    dataset_id: 知识库ID\n    query: 检索查询内容\n    top_k: 返回结果数量，默认5，最大20\n\
+                \    search_method: 检索方法：semantic_search, full_text_search, hybrid_search,\
+                \ keyword_search\n    score_threshold: 相似度分数阈值，0-1之间，低于此阈值的结果将被过滤\n\
+                \    reranking_enabled: 是否启用重排序\n    reranking_provider_name: Rerank模型提供商名称，启用reranking时必填\n\
+                \    reranking_model_name: Rerank模型名称，启用reranking时必填\n    weights:\
+                \ 混合检索模式下语义检索的权重设置，0-1之间\n    metadata_filtering_conditions: 元数据过滤条件\n\
+                \    response_format: 输出格式：markdown 或 json\n"
+              tool_label: dify_search_knowledgebase
+              tool_name: dify_search_knowledgebase
+              type: mcp
+        agent_strategy_label: FunctionCalling
+        agent_strategy_name: function_calling
+        agent_strategy_provider_name: langgenius/agent/agent
+        meta:
+          minimum_dify_version: 1.7.0
+          version: 0.0.2
+        output_schema: {}
+        plugin_unique_identifier: langgenius/agent:0.0.30@8e6a5ed91535194ff84d1e6917f7fc81c3e063237245fc959fd6047991ce8e71
+        selected: false
+        title: Agent
+        tool_node_version: '2'
+        type: agent
+      height: 188
+      id: '1768552284217'
+      position:
+        x: 684
+        y: 0
+      positionAbsolute:
+        x: 684
+        y: 0
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    viewport:
+      x: -192.6617744549976
+      y: 276.0894679934554
+      zoom: 0.6659227934322597
+  rag_pipeline_variables: []
