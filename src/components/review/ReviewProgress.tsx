@@ -24,32 +24,43 @@ export const ReviewProgress: React.FC = () => {
 
   return (
     <Card>
-      <h2 className="text-lg font-semibold text-gray-900 mb-4">审查进度</h2>
+      <h2 className="text-xl font-heading font-semibold text-text-primary mb-6">审查进度</h2>
 
-      <div className="space-y-4">
+      <div className="space-y-6">
         {steps.map((step, index) => (
           <div key={step.key} className="flex items-center gap-4">
             <div
-              className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
+              className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-medium transition-colors duration-300 ${
                 status === 'completed'
                   ? 'bg-green-100 text-green-700'
                   : index < currentStepIndex
                     ? 'bg-green-100 text-green-700'
                     : index === currentStepIndex
-                      ? 'bg-blue-100 text-blue-700'
+                      ? 'bg-primary/10 text-primary ring-2 ring-primary/20'
                       : 'bg-gray-100 text-gray-400'
               }`}
             >
-              {status === 'completed' || index < currentStepIndex ? '✓' : index + 1}
+              {status === 'completed' || index < currentStepIndex ? (
+                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M5 13l4 4L19 7"
+                  />
+                </svg>
+              ) : (
+                index + 1
+              )}
             </div>
             <span
-              className={
+              className={`text-base transition-colors duration-300 ${
                 status === 'completed' || index < currentStepIndex
-                  ? 'text-gray-900 font-medium'
+                  ? 'text-text-primary font-medium'
                   : index === currentStepIndex
-                    ? 'text-blue-600 font-medium'
-                    : 'text-gray-400'
-              }
+                    ? 'text-primary font-bold'
+                    : 'text-text-muted'
+              }`}
             >
               {status === 'completed' || index < currentStepIndex
                 ? step.label.replace('中...', '已完成')
@@ -60,7 +71,7 @@ export const ReviewProgress: React.FC = () => {
       </div>
 
       {status !== 'idle' && status !== 'error' && (
-        <div className="mt-6">
+        <div className="mt-8">
           <Progress
             value={status === 'completed' ? 3 : currentStepIndex + 1}
             max={3}
@@ -71,8 +82,11 @@ export const ReviewProgress: React.FC = () => {
       )}
 
       {streamingContent && (
-        <div ref={contentRef} className="mt-6 p-4 bg-gray-50 rounded-lg max-h-64 overflow-y-auto">
-          <p className="text-sm text-gray-600 whitespace-pre-wrap font-mono leading-relaxed">
+        <div
+          ref={contentRef}
+          className="mt-8 p-6 bg-gray-900 rounded-xl max-h-80 overflow-y-auto shadow-inner custom-scrollbar"
+        >
+          <p className="text-sm text-gray-300 whitespace-pre-wrap font-mono leading-relaxed">
             {streamingContent}
           </p>
         </div>

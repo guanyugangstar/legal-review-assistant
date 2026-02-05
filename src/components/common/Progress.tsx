@@ -24,7 +24,7 @@ export const Progress: React.FC<ProgressProps> = ({
   };
 
   const colors = {
-    blue: 'bg-blue-600',
+    blue: 'bg-primary',
     green: 'bg-green-600',
     yellow: 'bg-yellow-500',
     red: 'bg-red-600',
@@ -34,12 +34,12 @@ export const Progress: React.FC<ProgressProps> = ({
     <div>
       {showValue && (
         <div className="flex justify-between mb-1">
-          <span className="text-sm text-gray-500">{Math.round(percentage)}%</span>
+          <span className="text-sm text-text-secondary">{Math.round(percentage)}%</span>
         </div>
       )}
-      <div className={`w-full bg-gray-200 rounded-full ${sizes[size]} overflow-hidden`}>
+      <div className={`w-full bg-gray-100 rounded-full ${sizes[size]} overflow-hidden`}>
         <div
-          className={`${colors[color]} ${sizes[size]} rounded-full transition-all duration-300`}
+          className={`${colors[color]} ${sizes[size]} rounded-full transition-all duration-300 shadow-sm`}
           style={{ width: `${percentage}%` }}
         />
       </div>

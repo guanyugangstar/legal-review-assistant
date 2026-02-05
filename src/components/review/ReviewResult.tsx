@@ -20,17 +20,37 @@ export const ReviewResult: React.FC = () => {
   if (!record) return null;
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
+    <div className="space-y-8">
+      <div className="flex items-center justify-between bg-white/50 backdrop-blur-sm p-6 rounded-xl border border-white/50 shadow-sm">
         <div>
-          <h2 className="text-xl font-bold text-gray-900">{record.fileName}</h2>
-          <p className="text-sm text-gray-500 mt-1">
-            {formatTime(record.createdAt)} ·{' '}
-            {record.reviewType === 'contract' ? '合同审查' : '政策审查'}
-          </p>
+          <h2 className="text-2xl font-heading font-bold text-text-primary flex items-center gap-3">
+            <span className="p-2 bg-primary/10 rounded-lg text-primary">
+              <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                />
+              </svg>
+            </span>
+            {record.fileName}
+          </h2>
+          <div className="flex items-center gap-4 mt-2 ml-14">
+            <span className="text-sm text-text-secondary">{formatTime(record.createdAt)}</span>
+            <span
+              className={`text-xs px-2 py-0.5 rounded-full ${
+                record.reviewType === 'contract'
+                  ? 'bg-blue-50 text-blue-600'
+                  : 'bg-amber-50 text-amber-600'
+              }`}
+            >
+              {record.reviewType === 'contract' ? '合同审查' : '政策审查'}
+            </span>
+          </div>
         </div>
         <div className="flex gap-3">
-          <Button variant="secondary" onClick={reset}>
+          <Button variant="secondary" onClick={reset} className="shadow-sm">
             重新审查
           </Button>
         </div>
@@ -80,10 +100,13 @@ const ReviewSection: React.FC<{ title: string; content: string }> = ({ title, co
   };
 
   return (
-    <Card>
-      <div className="flex items-center justify-between mb-4">
-        <h3 className="text-lg font-semibold text-gray-900">{title}</h3>
-        <div className="flex items-center gap-4">
+    <Card className="transition-all duration-300 hover:shadow-lg">
+      <div className="flex items-center justify-between mb-6 pb-4 border-b border-gray-100">
+        <h3 className="text-xl font-heading font-bold text-primary flex items-center gap-2">
+          <span className="w-1.5 h-6 bg-cta rounded-full"></span>
+          {title}
+        </h3>
+        <div className="flex items-center gap-3">
           <ReviewActions
             onShowThinking={() => setIsThinkingOpen(true)}
             onCopyReport={handleCopyReport}

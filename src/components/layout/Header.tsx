@@ -7,9 +7,9 @@ interface HeaderProps {
 
 export const Header: React.FC<HeaderProps> = ({ title, subtitle }) => {
   return (
-    <header className="mb-6">
-      <h1 className="text-2xl font-bold text-gray-900">{title}</h1>
-      {subtitle && <p className="text-gray-500 mt-1">{subtitle}</p>}
+    <header className="mb-8">
+      <h1 className="text-3xl font-heading font-bold text-primary">{title}</h1>
+      {subtitle && <p className="text-text-secondary mt-2 text-lg font-light">{subtitle}</p>}
     </header>
   );
 };

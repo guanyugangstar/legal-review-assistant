@@ -22,7 +22,7 @@ export const ReviewActions: React.FC<ReviewActionsProps> = ({
       {hasThinking && (
         <button
           onClick={onShowThinking}
-          className="p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors title-tip"
+          className="p-2 text-primary hover:bg-primary/5 rounded-lg transition-colors title-tip"
           title="查看深度思考过程"
         >
           <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -39,7 +39,9 @@ export const ReviewActions: React.FC<ReviewActionsProps> = ({
       <button
         onClick={onCopyReport}
         className={`p-2 rounded-lg transition-colors title-tip flex items-center gap-1 ${
-          isCopied ? 'text-green-600 bg-green-50' : 'text-gray-500 hover:bg-gray-100'
+          isCopied
+            ? 'text-green-600 bg-green-50'
+            : 'text-text-secondary hover:bg-gray-50 hover:text-text-primary'
         }`}
         title="复制审查报告"
       >
@@ -61,7 +63,7 @@ export const ReviewActions: React.FC<ReviewActionsProps> = ({
 
       <button
         onClick={onToggleView}
-        className="p-2 text-gray-500 hover:bg-gray-100 rounded-lg transition-colors title-tip"
+        className="p-2 text-text-secondary hover:bg-gray-50 hover:text-text-primary rounded-lg transition-colors title-tip"
         title={isStructuredMode ? '切换至源码视图' : '切换至结构化视图'}
       >
         {isStructuredMode ? (

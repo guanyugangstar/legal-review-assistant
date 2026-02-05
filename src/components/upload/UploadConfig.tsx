@@ -5,23 +5,14 @@ import { Select } from '@/components/common/Select';
 import { ParameterSlider } from '@/components/settings/ParameterSlider';
 import { useConfigStore } from '@/stores';
 import { PARAMETER_PRESETS, ParameterPresetType } from '@/constants';
-import type { ReviewType, UserRole, ModelProvider } from '@/types';
+import type { ModelProvider } from '@/types';
 
 interface UploadConfigProps {
-  reviewType: ReviewType;
-  userRole: UserRole | undefined;
-  onReviewTypeChange: (type: ReviewType) => void;
-  onUserRoleChange: (role: UserRole | undefined) => void;
+  onReset?: () => void;
 }
 
-export const UploadConfig: React.FC<UploadConfigProps> = ({
-  reviewType,
-  userRole,
-  onReviewTypeChange,
-  onUserRoleChange,
-}) => {
-  const { initialConfig, finalConfig, setInitialConfig, setFinalConfig, resetConfig } =
-    useConfigStore();
+export const UploadConfig: React.FC<UploadConfigProps> = ({ onReset }) => {
+  const { initialConfig, finalConfig, setInitialConfig, setFinalConfig } = useConfigStore();
 
   const modelOptions = [
     { value: 'deepseek', label: 'DeepSeek（推理能力强）' },
@@ -46,24 +37,16 @@ export const UploadConfig: React.FC<UploadConfigProps> = ({
     });
   };
 
-  const handleReset = () => {
-    // Reset store config
-    resetConfig();
-    // Reset local props
-    onReviewTypeChange('contract');
-    onUserRoleChange(undefined);
-  };
-
   const renderGlobalPresets = () => (
-    <div className="flex gap-2 mb-6">
-      <span className="text-sm font-medium text-gray-700 self-center mr-2">全局预设:</span>
+    <div className="flex gap-2 mb-4 bg-gray-50/50 p-3 rounded-lg border border-gray-100">
+      <span className="text-sm font-medium text-text-secondary self-center mr-2">全局预设:</span>
       {Object.entries(PARAMETER_PRESETS).map(([key, preset]) => (
         <Button
           key={key}
           variant="secondary"
           onClick={() => applyGlobalPreset(key as ParameterPresetType)}
           size="sm"
-          className="text-xs"
+          className="text-xs py-1 px-2 h-auto"
         >
           {preset.label}
         </Button>
@@ -72,107 +55,90 @@ export const UploadConfig: React.FC<UploadConfigProps> = ({
   );
 
   return (
-    <Card className="mb-6">
+    <Card className="h-full">
       <div className="flex items-center justify-between gap-4 mb-4">
-        <h2 className="text-lg font-semibold text-gray-900">审查配置</h2>
-        <Button variant="secondary" size="sm" onClick={handleReset}>
-          重置配置
-        </Button>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-        <Select
-          label="审查类型"
-          options={[
-            { value: 'contract', label: '合同审查' },
-            { value: 'policy', label: '政策审查' },
-          ]}
-          value={reviewType}
-          onChange={(v) => onReviewTypeChange(v as ReviewType)}
-        />
-
-        {reviewType === 'contract' && (
-          <Select
-            label="您的角色（可选）"
-            options={[
-              { value: '', label: '未指定' },
-              { value: 'party-a', label: '甲方' },
-              { value: 'party-b', label: '乙方' },
-              { value: 'party-c', label: '丙方' },
-            ]}
-            value={userRole || ''}
-            onChange={(v) => onUserRoleChange(v ? (v as UserRole) : undefined)}
-          />
+        <h2 className="text-lg font-heading font-semibold text-text-primary">模型配置</h2>
+        {onReset && (
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={onReset}
+            className="text-text-muted hover:text-red-500 h-8 text-xs"
+          >
+            重置配置
+          </Button>
         )}
       </div>
 
-      <div className="border-t border-gray-200 my-6"></div>
-
       {renderGlobalPresets()}
 
-      <h3 className="text-md font-semibold text-gray-800 mb-4">初审配置 (Initial Review)</h3>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-        <div>
-          <Select
-            label="初审模型"
-            options={modelOptions}
-            value={initialConfig.provider}
-            onChange={(v) => setInitialConfig({ ...initialConfig, provider: v as ModelProvider })}
-          />
+      <div className="grid grid-cols-1 gap-6">
+        {/* Initial Review Config */}
+        <div className="bg-white/50 p-4 rounded-lg border border-gray-100/50">
+          <h3 className="text-sm font-heading font-semibold text-primary mb-4 flex items-center gap-2">
+            <span className="w-1 h-3 bg-primary rounded-full"></span>
+            初审配置 (Initial)
+          </h3>
+          <div className="space-y-4">
+            <Select
+              label="模型选择"
+              options={modelOptions}
+              value={initialConfig.provider}
+              onChange={(v) => setInitialConfig({ ...initialConfig, provider: v as ModelProvider })}
+            />
+            <div className="grid grid-cols-2 gap-4">
+              <ParameterSlider
+                label="随机性"
+                value={initialConfig.temperature}
+                min={0}
+                max={2}
+                step={0.1}
+                onChange={(v) => setInitialConfig({ ...initialConfig, temperature: v })}
+              />
+              <ParameterSlider
+                label="核采样"
+                value={initialConfig.topP}
+                min={0}
+                max={1}
+                step={0.1}
+                onChange={(v) => setInitialConfig({ ...initialConfig, topP: v })}
+              />
+            </div>
+          </div>
         </div>
-        <div className="space-y-4">
-          <ParameterSlider
-            label="Temperature (随机性)"
-            description="控制输出随机性：低值更保守，高值更创新"
-            value={initialConfig.temperature}
-            min={0}
-            max={2}
-            step={0.1}
-            onChange={(v) => setInitialConfig({ ...initialConfig, temperature: v })}
-          />
-          <ParameterSlider
-            label="Top P (核采样)"
-            description="控制输出多样性：低值更专注，高值更发散"
-            value={initialConfig.topP}
-            min={0}
-            max={1}
-            step={0.1}
-            onChange={(v) => setInitialConfig({ ...initialConfig, topP: v })}
-          />
-        </div>
-      </div>
 
-      <div className="border-t border-gray-200 my-6"></div>
-
-      <h3 className="text-md font-semibold text-gray-800 mb-4">复审配置 (Final Review)</h3>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div>
-          <Select
-            label="复审模型"
-            options={modelOptions}
-            value={finalConfig.provider}
-            onChange={(v) => setFinalConfig({ ...finalConfig, provider: v as ModelProvider })}
-          />
-        </div>
-        <div className="space-y-4">
-          <ParameterSlider
-            label="Temperature (随机性)"
-            description="控制输出随机性：低值更保守，高值更创新"
-            value={finalConfig.temperature}
-            min={0}
-            max={2}
-            step={0.1}
-            onChange={(v) => setFinalConfig({ ...finalConfig, temperature: v })}
-          />
-          <ParameterSlider
-            label="Top P (核采样)"
-            description="控制输出多样性：低值更专注，高值更发散"
-            value={finalConfig.topP}
-            min={0}
-            max={1}
-            step={0.1}
-            onChange={(v) => setFinalConfig({ ...finalConfig, topP: v })}
-          />
+        {/* Final Review Config */}
+        <div className="bg-white/50 p-4 rounded-lg border border-gray-100/50">
+          <h3 className="text-sm font-heading font-semibold text-primary mb-4 flex items-center gap-2">
+            <span className="w-1 h-3 bg-primary rounded-full"></span>
+            复审配置 (Final)
+          </h3>
+          <div className="space-y-4">
+            <Select
+              label="模型选择"
+              options={modelOptions}
+              value={finalConfig.provider}
+              onChange={(v) => setFinalConfig({ ...finalConfig, provider: v as ModelProvider })}
+            />
+            <div className="grid grid-cols-2 gap-4">
+              <ParameterSlider
+                label="随机性"
+                value={finalConfig.temperature}
+                min={0}
+                max={2}
+                step={0.1}
+                onChange={(v) => setFinalConfig({ ...finalConfig, temperature: v })}
+              />
+              <ParameterSlider
+                label="核采样"
+                value={finalConfig.topP}
+                min={0}
+                max={1}
+                step={0.1}
+                onChange={(v) => setFinalConfig({ ...finalConfig, topP: v })}
+              />
+            </div>
+          </div>
         </div>
       </div>
     </Card>

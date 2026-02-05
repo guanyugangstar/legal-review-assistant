@@ -24,10 +24,12 @@ export const ParameterSlider: React.FC<ParameterSliderProps> = ({
   return (
     <div className={className}>
       <div className="flex justify-between mb-1">
-        <label className="block text-sm font-medium text-gray-700">{label}</label>
-        <span className="text-sm text-gray-500">{value}</span>
+        <label className="block text-sm font-medium text-text-secondary">{label}</label>
+        <span className="text-sm font-mono text-primary font-medium bg-primary/5 px-2 py-0.5 rounded">
+          {value}
+        </span>
       </div>
-      {description && <p className="text-xs text-gray-500 mb-2">{description}</p>}
+      {description && <p className="text-xs text-text-muted mb-3">{description}</p>}
       <input
         type="range"
         min={min}
@@ -35,7 +37,7 @@ export const ParameterSlider: React.FC<ParameterSliderProps> = ({
         step={step}
         value={value}
         onChange={(e) => onChange(parseFloat(e.target.value))}
-        className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-blue-600"
+        className="w-full h-2 bg-gray-100 rounded-lg appearance-none cursor-pointer accent-primary hover:accent-primary-light transition-colors"
       />
     </div>
   );

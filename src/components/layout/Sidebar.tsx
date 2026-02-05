@@ -10,49 +10,77 @@ export const Sidebar: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'history' | 'search'>('history');
 
   return (
-    <aside className="fixed left-0 top-0 w-64 h-screen bg-white border-r border-gray-200 overflow-y-auto">
-      <div className="p-4 border-b border-gray-200">
-        <h1 className="text-lg font-bold text-gray-900">法律审查助手</h1>
-        <p className="text-sm text-gray-500 mt-1">智能文档审查系统</p>
+    <aside className="fixed left-0 top-0 w-64 h-screen bg-white/80 backdrop-blur-md border-r border-white/20 shadow-glass overflow-y-auto z-50">
+      <div className="p-6 border-b border-gray-100/50">
+        <h1 className="text-xl font-heading font-bold text-primary flex items-center gap-2">
+          <span className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-white text-lg">
+            法
+          </span>
+          法律审查助手
+        </h1>
+        <p className="text-xs text-text-secondary mt-2 pl-10">智能文档风险审查系统</p>
       </div>
 
-      <div className="flex border-b border-gray-200">
+      <div className="flex border-b border-gray-100/50 bg-white/50">
         <button
-          className={`flex-1 py-3 text-sm font-medium ${
+          className={`flex-1 py-4 text-sm font-medium transition-colors relative ${
             activeTab === 'history'
-              ? 'text-blue-600 border-b-2 border-blue-600'
-              : 'text-gray-500 hover:text-gray-700'
+              ? 'text-primary'
+              : 'text-text-secondary hover:text-text-primary hover:bg-white/50'
           }`}
           onClick={() => setActiveTab('history')}
         >
           审查历史
+          {activeTab === 'history' && (
+            <div className="absolute bottom-0 left-0 w-full h-0.5 bg-primary rounded-t-full" />
+          )}
         </button>
         <button
-          className={`flex-1 py-3 text-sm font-medium ${
+          className={`flex-1 py-4 text-sm font-medium transition-colors relative ${
             activeTab === 'search'
-              ? 'text-blue-600 border-b-2 border-blue-600'
-              : 'text-gray-500 hover:text-gray-700'
+              ? 'text-primary'
+              : 'text-text-secondary hover:text-text-primary hover:bg-white/50'
           }`}
           onClick={() => setActiveTab('search')}
         >
           搜索结果
+          {activeTab === 'search' && (
+            <div className="absolute bottom-0 left-0 w-full h-0.5 bg-primary rounded-t-full" />
+          )}
         </button>
       </div>
 
       <div className="p-4">
         {activeTab === 'history' ? (
           <>
-            <h2 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">
-              审查历史
+            <h2 className="text-xs font-bold text-text-muted uppercase tracking-wider mb-4 px-2">
+              最近记录
             </h2>
             {records.length === 0 ? (
-              <p className="text-sm text-gray-400 text-center py-4">暂无历史记录</p>
+              <div className="text-center py-8">
+                <div className="w-12 h-12 bg-gray-50 rounded-full mx-auto flex items-center justify-center mb-3">
+                  <svg
+                    className="w-6 h-6 text-gray-300"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={1.5}
+                      d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+                    />
+                  </svg>
+                </div>
+                <p className="text-sm text-text-muted">暂无历史记录</p>
+              </div>
             ) : (
-              <div className="space-y-2">
+              <div className="space-y-3">
                 {records.slice(0, 10).map((record) => (
                   <div
                     key={record.id}
-                    className="cursor-pointer"
+                    className="cursor-pointer group"
                     onClick={() => {
                       setCurrentRecord(record);
                       setStatus('completed');
@@ -60,25 +88,40 @@ export const Sidebar: React.FC = () => {
                   >
                     <Card
                       padding="sm"
-                      className={`transition-colors hover:bg-gray-50 ${
-                        currentRecord?.id === record.id ? 'ring-2 ring-blue-500 bg-blue-50' : ''
+                      className={`transition-all duration-200 hover:shadow-md border-transparent ${
+                        currentRecord?.id === record.id
+                          ? 'ring-1 ring-primary/30 bg-primary/5 shadow-sm'
+                          : 'hover:bg-white hover:-translate-y-0.5'
                       }`}
                     >
                       <div className="flex items-start justify-between gap-2">
-                        <div className="min-w-0">
-                          <div className="text-sm font-medium text-gray-900 truncate">
+                        <div className="min-w-0 flex-1">
+                          <div
+                            className={`text-sm font-medium truncate ${
+                              currentRecord?.id === record.id ? 'text-primary' : 'text-text-primary'
+                            }`}
+                          >
                             {record.fileName}
                           </div>
-                          <div className="text-xs text-gray-500 mt-1">
-                            {record.reviewType === 'contract' ? '合同审查' : '政策审查'}
-                          </div>
-                          <div className="text-xs text-gray-400 mt-1">
-                            {formatTime(record.createdAt)}
+                          <div className="flex items-center gap-2 mt-1.5">
+                            <span
+                              className={`text-[10px] px-1.5 py-0.5 rounded-full ${
+                                record.reviewType === 'contract'
+                                  ? 'bg-blue-50 text-blue-600'
+                                  : 'bg-amber-50 text-amber-600'
+                              }`}
+                            >
+                              {record.reviewType === 'contract' ? '合同' : '政策'}
+                            </span>
+                            <span className="text-xs text-text-muted">
+                              {formatTime(record.createdAt)}
+                            </span>
                           </div>
                         </div>
                         <Button
                           variant="ghost"
                           size="sm"
+                          className="opacity-0 group-hover:opacity-100 transition-opacity text-red-500 hover:text-red-600 hover:bg-red-50 p-1 h-auto"
                           onClick={(event) => {
                             event.stopPropagation();
                             deleteRecord(record.id);
@@ -87,7 +130,19 @@ export const Sidebar: React.FC = () => {
                             }
                           }}
                         >
-                          删除
+                          <svg
+                            className="w-4 h-4"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth={1.5}
+                              d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+                            />
+                          </svg>
                         </Button>
                       </div>
                     </Card>
@@ -97,9 +152,24 @@ export const Sidebar: React.FC = () => {
             )}
           </>
         ) : (
-          <div className="text-center py-8 text-gray-500">
-            <p className="text-sm">本地资料搜索功能</p>
-            <p className="text-xs mt-1">(v2版本规划中)</p>
+          <div className="text-center py-12 text-text-muted">
+            <div className="w-16 h-16 bg-gray-50 rounded-full mx-auto flex items-center justify-center mb-4">
+              <svg
+                className="w-8 h-8 text-gray-300"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={1.5}
+                  d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                />
+              </svg>
+            </div>
+            <p className="text-sm font-medium">本地资料搜索</p>
+            <p className="text-xs mt-1 text-gray-400">即将上线 (v2)</p>
           </div>
         )}
       </div>
