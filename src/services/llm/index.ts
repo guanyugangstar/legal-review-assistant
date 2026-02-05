@@ -5,7 +5,7 @@ import type { Message, GenerationParameters, StreamChunkHandler } from '@/types/
 export const generateStream = async (
   messages: Message[],
   parameters: GenerationParameters,
-  onChunk?: StreamChunkHandler
+  onChunk?: StreamChunkHandler,
 ): Promise<AsyncIterable<string>> => {
   if (parameters.provider === 'qwen') {
     return qwenGenerateStream(messages, parameters, onChunk);

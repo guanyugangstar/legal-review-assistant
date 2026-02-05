@@ -12,7 +12,7 @@ export interface ParseResult {
 export class ParseError extends Error {
   constructor(
     message: string,
-    public code: 'FILE_TOO_LARGE' | 'UNSUPPORTED_FORMAT' | 'PARSE_FAILED'
+    public code: 'FILE_TOO_LARGE' | 'UNSUPPORTED_FORMAT' | 'PARSE_FAILED',
   ) {
     super(message);
     this.name = 'ParseError';

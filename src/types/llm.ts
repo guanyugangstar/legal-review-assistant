@@ -23,7 +23,7 @@ export type StreamChunkHandler = (chunk: string) => void;
 export class LLMServiceError extends Error {
   constructor(
     message: string,
-    public code: 'API_KEY_MISSING' | 'API_ERROR' | 'STREAM_ERROR' | 'INVALID_RESPONSE'
+    public code: 'API_KEY_MISSING' | 'API_ERROR' | 'STREAM_ERROR' | 'INVALID_RESPONSE',
   ) {
     super(message);
     this.name = 'LLMServiceError';

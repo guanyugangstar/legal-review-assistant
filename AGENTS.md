@@ -74,11 +74,11 @@ VITE_MOCK_LLM_RESPONSE=false
 ```
 src/
 ├── components/           # 可复用组件
-│   ├── common/          # 通用基础组件（Button、Card、Modal、Progress、Select）
+│   ├── common/          # 通用基础组件（Button、Card、Select、Progress）
 │   ├── layout/          # 布局组件（Sidebar、Header、MainLayout）
-│   ├── upload/          # 上传相关组件
-│   ├── review/          # 审查结果组件
-│   └── settings/        # 设置组件
+│   ├── upload/          # 上传相关组件（FileUploader、UploadConfig）
+│   ├── review/          # 审查结果组件（ReviewProgress、ReviewResult、MarkdownRenderer）
+│   └── settings/        # 设置组件（ModelSelector、ParameterSlider）
 ├── pages/               # 页面组件（Home、Review、Result）
 ├── query/               # React Query 配置
 ├── stores/              # Zustand 状态管理

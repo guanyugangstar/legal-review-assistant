@@ -10,12 +10,12 @@ const API_CONFIG = {
 export const generateStream = async function* (
   messages: Message[],
   parameters: GenerationParameters,
-  onChunk?: StreamChunkHandler
+  onChunk?: StreamChunkHandler,
 ): AsyncIterable<string> {
   if (!API_CONFIG.API_KEY) {
     throw new LLMServiceError(
       'DeepSeek API Key 未配置，请在 .env.local 中设置 VITE_DEEPSEEK_API_KEY',
-      'API_KEY_MISSING'
+      'API_KEY_MISSING',
     );
   }
 
@@ -41,7 +41,7 @@ export const generateStream = async function* (
     const errorText = await response.text();
     throw new LLMServiceError(
       `DeepSeek API 错误: ${response.status} ${response.statusText} - ${errorText}`,
-      'API_ERROR'
+      'API_ERROR',
     );
   }
 

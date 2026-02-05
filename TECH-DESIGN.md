@@ -166,7 +166,6 @@ censor-assistant/                 # 项目根目录
 │   │   ├── common/               # 通用基础组件
 │   │   │   ├── Button.tsx        # 按钮组件
 │   │   │   ├── Card.tsx          # 卡片容器
-│   │   │   ├── Modal.tsx         # 弹窗组件
 │   │   │   ├── Progress.tsx      # 进度条
 │   │   │   └── Select.tsx        # 下拉选择
 │   │   ├── layout/               # 布局组件
@@ -175,13 +174,10 @@ censor-assistant/                 # 项目根目录
 │   │   │   └── MainLayout.tsx    # 主布局容器
 │   │   ├── upload/               # 上传相关组件
 │   │   │   ├── FileUploader.tsx  # 文件上传区域
-│   │   │   ├── FilePreview.tsx   # 文件预览
 │   │   │   └── UploadConfig.tsx  # 上传配置（角色/类型/模型）
 │   │   ├── review/               # 审查结果组件
 │   │   │   ├── ReviewProgress.tsx    # 审查进度展示
 │   │   │   ├── ReviewResult.tsx      # 审查结果卡片
-│   │   │   ├── InitialReviewPanel.tsx    # 初审结果面板
-│   │   │   ├── FinalReviewPanel.tsx      # 复审结果面板
 │   │   │   └── MarkdownRenderer.tsx      # Markdown 渲染器
 │   │   └── settings/             # 设置组件
 │   │       ├── ModelSelector.tsx     # 模型选择器
@@ -953,9 +949,26 @@ idle → parsing → initial → final → completed
 // 提示词加载
 import contractInitial from './contract-initial.md?raw';
 
-// 变量替换
-function replaceVariables(template: string, vars: Record<string, string>): string {
-  return template.replace(/\{\{(\w+)\}\}/g, (match, key) => vars[key] ?? match);
+/**
+ * 构建消息数组
+ * @param template 提示词模板（作为 system message）
+ * @param userContent 用户内容（作为 user message）
+ * @param userRole 用户角色（可选，附加到 system message）
+ */
+export function buildMessages(
+  template: string,
+  userContent: string,
+  userRole?: string
+): Array<{ role: 'system' | 'user'; content: string }> {
+  // 如果有用户角色，在模板末尾附加说明
+  const systemContent = userRole 
+    ? `${template}\n\n## 用户角色信息\n${userRole}` 
+    : template;
+  
+  return [
+    { role: 'system', content: systemContent },
+    { role: 'user', content: userContent },
+  ];
 }
 ```
 
@@ -1044,7 +1057,7 @@ VITE_QWEN_API_KEY=your_qwen_api_key_here
 
 # API 基础 URL（可选，默认使用官方 API）
 VITE_DEEPSEEK_BASE_URL=https://api.deepseek.com
-VITE_QWEN_BASE_URL=https://dashscope.aliyuncs.com/api/v1
+VITE_QWEN_BASE_URL=https://dashscope.aliyuncs.com/compatible-mode/v1
 
 # 应用配置
 VITE_APP_NAME=法律审查智能助手

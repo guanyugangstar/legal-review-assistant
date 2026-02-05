@@ -2,7 +2,8 @@ import type { GenerationParameters, Message, StreamChunkHandler } from '@/types/
 import { LLMServiceError } from '@/types/llm';
 
 const API_CONFIG = {
-  BASE_URL: import.meta.env.VITE_QWEN_BASE_URL || 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+  BASE_URL:
+    import.meta.env.VITE_QWEN_BASE_URL || 'https://dashscope.aliyuncs.com/compatible-mode/v1',
   ENDPOINT: '/chat/completions',
   API_KEY: import.meta.env.VITE_QWEN_API_KEY,
 };
@@ -10,12 +11,12 @@ const API_CONFIG = {
 export const generateStream = async function* (
   messages: Message[],
   parameters: GenerationParameters,
-  onChunk?: StreamChunkHandler
+  onChunk?: StreamChunkHandler,
 ): AsyncIterable<string> {
   if (!API_CONFIG.API_KEY) {
     throw new LLMServiceError(
       'Qwen API Key 未配置，请在 .env.local 中设置 VITE_QWEN_API_KEY',
-      'API_KEY_MISSING'
+      'API_KEY_MISSING',
     );
   }
 
@@ -42,7 +43,7 @@ export const generateStream = async function* (
     const errorText = await response.text();
     throw new LLMServiceError(
       `Qwen API 错误: ${response.status} ${response.statusText} - ${errorText}`,
-      'API_ERROR'
+      'API_ERROR',
     );
   }
 

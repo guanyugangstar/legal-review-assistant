@@ -99,10 +99,10 @@ pnpm check                     # Run lint + typecheck + test
 ```
 src/
 ├── components/               # UI Components Layer
-│   ├── common/               # General base components (Button, Card, Modal, etc.)
+│   ├── common/               # General base components (Button, Card, Select, Progress, etc.)
 │   ├── layout/               # Layout components (Sidebar, Header, MainLayout)
-│   ├── upload/               # Upload-related components (FileUploader, FilePreview)
-│   ├── review/               # Review result components (ReviewProgress, ReviewResult)
+│   ├── upload/               # Upload-related components (FileUploader, UploadConfig)
+│   ├── review/               # Review result components (ReviewProgress, ReviewResult, MarkdownRenderer)
 │   └── settings/             # Settings components (ModelSelector, ParameterSlider)
 ├── pages/                    # Page components (Home, Review, Result)
 ├── query/                    # React Query Configuration Layer

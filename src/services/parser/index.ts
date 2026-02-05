@@ -11,7 +11,7 @@ export async function parseDocument(file: File): Promise<ParseResult> {
   if (file.size > FILE_LIMITS.maxSize) {
     throw new ParseError(
       `文件大小超过限制（最大 ${FILE_LIMITS.maxSize / 1024 / 1024}MB）`,
-      'FILE_TOO_LARGE'
+      'FILE_TOO_LARGE',
     );
   }
 
@@ -20,7 +20,7 @@ export async function parseDocument(file: File): Promise<ParseResult> {
   if (!FILE_LIMITS.allowedTypes.includes('.' + ext)) {
     throw new ParseError(
       `不支持的文件格式，仅支持: ${FILE_LIMITS.allowedTypes.join('、')}`,
-      'UNSUPPORTED_FORMAT'
+      'UNSUPPORTED_FORMAT',
     );
   }
 
@@ -45,7 +45,7 @@ export async function parseDocument(file: File): Promise<ParseResult> {
     if (error instanceof ParseError) throw error;
     throw new ParseError(
       `文档解析失败: ${error instanceof Error ? error.message : '未知错误'}`,
-      'PARSE_FAILED'
+      'PARSE_FAILED',
     );
   }
 
