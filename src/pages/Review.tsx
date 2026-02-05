@@ -9,10 +9,7 @@ export const Review: React.FC = () => {
 
   return (
     <div className="max-w-2xl mx-auto">
-      <Header
-        title="文档审查中"
-        subtitle="请稍候，AI 正在对您的文档进行专业审查"
-      />
+      <Header title="文档审查中" subtitle="请稍候，AI 正在对您的文档进行专业审查" />
       <ReviewProgress />
       {error && (
         <div className="mt-6 p-4 bg-red-50 border border-red-200 rounded-lg">

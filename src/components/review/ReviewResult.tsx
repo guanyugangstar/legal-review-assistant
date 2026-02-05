@@ -44,11 +44,7 @@ export const ReviewResult: React.FC = () => {
         <Card>
           <div className="flex items-center justify-between mb-4">
             <h3 className="text-lg font-semibold text-gray-900">初审意见</h3>
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => setShowInitial(!showInitial)}
-            >
+            <Button variant="ghost" size="sm" onClick={() => setShowInitial(!showInitial)}>
               {showInitial ? '收起' : '展开'}
             </Button>
           </div>
@@ -60,11 +56,7 @@ export const ReviewResult: React.FC = () => {
         <Card>
           <div className="flex items-center justify-between mb-4">
             <h3 className="text-lg font-semibold text-gray-900">复审意见</h3>
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => setShowFinal(!showFinal)}
-            >
+            <Button variant="ghost" size="sm" onClick={() => setShowFinal(!showFinal)}>
               {showFinal ? '收起' : '展开'}
             </Button>
           </div>

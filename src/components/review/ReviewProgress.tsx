@@ -34,18 +34,14 @@ export const ReviewProgress: React.FC = () => {
                 index < currentStepIndex || status === 'completed'
                   ? 'bg-green-100 text-green-700'
                   : index === currentStepIndex
-                  ? 'bg-blue-100 text-blue-700'
-                  : 'bg-gray-100 text-gray-400'
+                    ? 'bg-blue-100 text-blue-700'
+                    : 'bg-gray-100 text-gray-400'
               }`}
             >
               {index < currentStepIndex || status === 'completed' ? '✓' : index + 1}
             </div>
             <span
-              className={
-                index === currentStepIndex
-                  ? 'text-blue-600 font-medium'
-                  : 'text-gray-400'
-              }
+              className={index === currentStepIndex ? 'text-blue-600 font-medium' : 'text-gray-400'}
             >
               {step.label}
             </span>
@@ -65,10 +61,7 @@ export const ReviewProgress: React.FC = () => {
       )}
 
       {streamingContent && (
-        <div 
-          ref={contentRef}
-          className="mt-6 p-4 bg-gray-50 rounded-lg max-h-64 overflow-y-auto"
-        >
+        <div ref={contentRef} className="mt-6 p-4 bg-gray-50 rounded-lg max-h-64 overflow-y-auto">
           <p className="text-sm text-gray-600 whitespace-pre-wrap font-mono leading-relaxed">
             {streamingContent}
           </p>

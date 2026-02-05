@@ -18,8 +18,7 @@ export const UploadConfig: React.FC<UploadConfigProps> = ({
   onReviewTypeChange,
   onUserRoleChange,
 }) => {
-  const { initialConfig, finalConfig, setInitialConfig, setFinalConfig } =
-    useConfigStore();
+  const { initialConfig, finalConfig, setInitialConfig, setFinalConfig } = useConfigStore();
 
   const modelOptions = [
     { value: 'deepseek', label: 'DeepSeek（推理能力强）' },
@@ -64,9 +63,7 @@ export const UploadConfig: React.FC<UploadConfigProps> = ({
           label="初审模型"
           options={modelOptions}
           value={initialConfig.provider}
-          onChange={(v) =>
-            setInitialConfig({ ...initialConfig, provider: v as ModelProvider })
-          }
+          onChange={(v) => setInitialConfig({ ...initialConfig, provider: v as ModelProvider })}
         />
         <ParameterSlider
           label="Temperature (随机性)"
@@ -75,9 +72,7 @@ export const UploadConfig: React.FC<UploadConfigProps> = ({
           min={0}
           max={2}
           step={0.1}
-          onChange={(v) =>
-            setInitialConfig({ ...initialConfig, temperature: v })
-          }
+          onChange={(v) => setInitialConfig({ ...initialConfig, temperature: v })}
         />
       </div>
 
@@ -89,9 +84,7 @@ export const UploadConfig: React.FC<UploadConfigProps> = ({
           label="复审模型"
           options={modelOptions}
           value={finalConfig.provider}
-          onChange={(v) =>
-            setFinalConfig({ ...finalConfig, provider: v as ModelProvider })
-          }
+          onChange={(v) => setFinalConfig({ ...finalConfig, provider: v as ModelProvider })}
         />
         <ParameterSlider
           label="Temperature (随机性)"

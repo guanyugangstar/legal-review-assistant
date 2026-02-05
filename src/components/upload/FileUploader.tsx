@@ -5,15 +5,27 @@ import { Card } from '@/components/common/Card';
 import { Button } from '@/components/common/Button';
 
 interface FileUploaderProps {
-  onFileSelect: (file: File) => void;
+  onFileSelect: (file: File | null) => void;
   selectedFile: File | null;
 }
 
-export const FileUploader: React.FC<FileUploaderProps> = ({
-  onFileSelect,
-  selectedFile,
-}) => {
+export const FileUploader: React.FC<FileUploaderProps> = ({ onFileSelect, selectedFile }) => {
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const processFile = useCallback(
+    (file: File) => {
+      if (!isValidFileType(file.name)) {
+        alert(`不支持的文件格式，仅支持: ${FILE_LIMITS.allowedTypes.join('、')}`);
+        return;
+      }
+      if (file.size > FILE_LIMITS.maxSize) {
+        alert(`文件大小超过限制（最大 ${FILE_LIMITS.maxSize / 1024 / 1024}MB）`);
+        return;
+      }
+      onFileSelect(file);
+    },
+    [onFileSelect],
+  );
 
   const handleDrop = useCallback(
     (e: React.DragEvent) => {
@@ -21,7 +33,7 @@ export const FileUploader: React.FC<FileUploaderProps> = ({
       const file = e.dataTransfer.files[0];
       if (file) processFile(file);
     },
-    [onFileSelect]
+    [processFile],
   );
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -29,20 +41,8 @@ export const FileUploader: React.FC<FileUploaderProps> = ({
     if (file) processFile(file);
   };
 
-  const processFile = (file: File) => {
-    if (!isValidFileType(file.name)) {
-      alert(`不支持的文件格式，仅支持: ${FILE_LIMITS.allowedTypes.join('、')}`);
-      return;
-    }
-    if (file.size > FILE_LIMITS.maxSize) {
-      alert(`文件大小超过限制（最大 ${FILE_LIMITS.maxSize / 1024 / 1024}MB）`);
-      return;
-    }
-    onFileSelect(file);
-  };
-
   const handleClearFile = () => {
-    onFileSelect(null as any);
+    onFileSelect(null);
     if (fileInputRef.current) {
       fileInputRef.current.value = '';
     }
@@ -73,15 +73,8 @@ export const FileUploader: React.FC<FileUploaderProps> = ({
               </svg>
             </div>
             <p className="font-medium text-gray-900">{selectedFile.name}</p>
-            <p className="text-sm text-gray-500 mt-1">
-              {formatFileSize(selectedFile.size)}
-            </p>
-            <Button
-              variant="ghost"
-              size="sm"
-              className="mt-4"
-              onClick={handleClearFile}
-            >
+            <p className="text-sm text-gray-500 mt-1">{formatFileSize(selectedFile.size)}</p>
+            <Button variant="ghost" size="sm" className="mt-4" onClick={handleClearFile}>
               更换文件
             </Button>
           </div>
@@ -100,11 +93,10 @@ export const FileUploader: React.FC<FileUploaderProps> = ({
                 d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"
               />
             </svg>
-            <p className="mt-4 text-lg font-medium text-gray-900">
-              拖拽文件到此处，或点击选择
-            </p>
+            <p className="mt-4 text-lg font-medium text-gray-900">拖拽文件到此处，或点击选择</p>
             <p className="text-sm text-gray-500 mt-1">
-              支持 {FILE_LIMITS.allowedTypes.join('、')} 格式，最大 {FILE_LIMITS.maxSize / 1024 / 1024}MB
+              支持 {FILE_LIMITS.allowedTypes.join('、')} 格式，最大{' '}
+              {FILE_LIMITS.maxSize / 1024 / 1024}MB
             </p>
             <input
               ref={fileInputRef}

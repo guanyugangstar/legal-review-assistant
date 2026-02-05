@@ -11,13 +11,9 @@ export const Home: React.FC = () => {
   const [reviewType, setReviewType] = useState<ReviewType>('contract');
   const [userRole, setUserRole] = useState<UserRole | undefined>();
 
-  const { startReview, parseMutation, initialMutation, finalMutation } =
-    useReviewFlow();
+  const { startReview, parseMutation, initialMutation, finalMutation } = useReviewFlow();
 
-  const isLoading =
-    parseMutation.isPending ||
-    initialMutation.isPending ||
-    finalMutation.isPending;
+  const isLoading = parseMutation.isPending || initialMutation.isPending || finalMutation.isPending;
 
   const handleStartReview = () => {
     if (!file) {
@@ -33,10 +29,7 @@ export const Home: React.FC = () => {
 
   return (
     <div className="max-w-3xl mx-auto">
-      <Header
-        title="法律文档审查"
-        subtitle="上传文档，选择审查类型，开始智能审查"
-      />
+      <Header title="法律文档审查" subtitle="上传文档，选择审查类型，开始智能审查" />
 
       <FileUploader selectedFile={file} onFileSelect={setFile} />
 
@@ -49,12 +42,7 @@ export const Home: React.FC = () => {
             onUserRoleChange={setUserRole}
           />
           <div className="flex justify-end">
-            <Button
-              size="lg"
-              onClick={handleStartReview}
-              loading={isLoading}
-              disabled={isLoading}
-            >
+            <Button size="lg" onClick={handleStartReview} loading={isLoading} disabled={isLoading}>
               {isLoading ? '审查中...' : '开始审查'}
             </Button>
           </div>
