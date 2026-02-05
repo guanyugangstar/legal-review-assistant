@@ -1,3 +1,4 @@
+import { FileType } from './parser';
 // 导出其他模块的类型
 export type { Message, MessageRole, GenerationParameters, StreamChunkHandler } from './llm';
 export { LLMServiceError } from './llm';
