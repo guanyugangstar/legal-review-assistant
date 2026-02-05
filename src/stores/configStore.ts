@@ -16,11 +16,11 @@ export const useConfigStore = create<ConfigState>()(
     (set) => ({
       initialConfig: DEFAULT_INITIAL_CONFIG,
       finalConfig: DEFAULT_FINAL_CONFIG,
-      
+
       setInitialConfig: (config) => set({ initialConfig: config }),
-      
+
       setFinalConfig: (config) => set({ finalConfig: config }),
-      
+
       resetConfig: () =>
         set({
           initialConfig: DEFAULT_INITIAL_CONFIG,
@@ -29,6 +29,6 @@ export const useConfigStore = create<ConfigState>()(
     }),
     {
       name: 'app-config',
-    }
-  )
+    },
+  ),
 );

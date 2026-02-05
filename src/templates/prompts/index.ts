@@ -25,13 +25,11 @@ export const templates = {
 export function buildMessages(
   template: string,
   userContent: string,
-  userRole?: string
+  userRole?: string,
 ): Array<{ role: 'system' | 'user'; content: string }> {
   // 如果有用户角色，在模板末尾附加说明
-  const systemContent = userRole 
-    ? `${template}\n\n## 用户角色信息\n${userRole}` 
-    : template;
-  
+  const systemContent = userRole ? `${template}\n\n## 用户角色信息\n${userRole}` : template;
+
   return [
     { role: 'system', content: systemContent },
     { role: 'user', content: userContent },
