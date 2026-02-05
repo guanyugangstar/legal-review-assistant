@@ -31,19 +31,27 @@ export const ReviewProgress: React.FC = () => {
           <div key={step.key} className="flex items-center gap-4">
             <div
               className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
-                index < currentStepIndex || status === 'completed'
+                status === 'completed'
                   ? 'bg-green-100 text-green-700'
-                  : index === currentStepIndex
-                    ? 'bg-blue-100 text-blue-700'
-                    : 'bg-gray-100 text-gray-400'
+                  : index < currentStepIndex
+                    ? 'bg-green-100 text-green-700'
+                    : index === currentStepIndex
+                      ? 'bg-blue-100 text-blue-700'
+                      : 'bg-gray-100 text-gray-400'
               }`}
             >
-              {index < currentStepIndex || status === 'completed' ? '✓' : index + 1}
+              {status === 'completed' || index < currentStepIndex ? '✓' : index + 1}
             </div>
             <span
-              className={index === currentStepIndex ? 'text-blue-600 font-medium' : 'text-gray-400'}
+              className={
+                status === 'completed'
+                  ? 'text-gray-900 font-medium'
+                  : index === currentStepIndex
+                    ? 'text-blue-600 font-medium'
+                    : 'text-gray-400'
+              }
             >
-              {step.label}
+              {status === 'completed' ? step.label.replace('中...', '已完成') : step.label}
             </span>
           </div>
         ))}
