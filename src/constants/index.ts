@@ -44,3 +44,12 @@ export const API_BASE_URL = {
   deepseek: import.meta.env.VITE_DEEPSEEK_BASE_URL || 'https://api.deepseek.com',
   qwen: import.meta.env.VITE_QWEN_BASE_URL || 'https://dashscope.aliyuncs.com/compatible-mode/v1',
 };
+
+// 参数预设
+export const PARAMETER_PRESETS = {
+  strict: { temperature: 0.1, topP: 0.5, label: '严厉 (Strict)' },
+  standard: { temperature: 0.3, topP: 0.8, label: '标准 (Standard)' },
+  relaxed: { temperature: 0.7, topP: 0.9, label: '宽松 (Relaxed)' },
+} as const;
+
+export type ParameterPresetType = keyof typeof PARAMETER_PRESETS;

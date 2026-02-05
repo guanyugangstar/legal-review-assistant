@@ -33,21 +33,23 @@ export const Home: React.FC = () => {
 
       <FileUploader selectedFile={file} onFileSelect={setFile} />
 
-      {file && (
-        <>
-          <UploadConfig
-            reviewType={reviewType}
-            userRole={userRole}
-            onReviewTypeChange={setReviewType}
-            onUserRoleChange={setUserRole}
-          />
-          <div className="flex justify-end">
-            <Button size="lg" onClick={handleStartReview} loading={isLoading} disabled={isLoading}>
-              {isLoading ? '审查中...' : '开始审查'}
-            </Button>
-          </div>
-        </>
-      )}
+      <UploadConfig
+        reviewType={reviewType}
+        userRole={userRole}
+        onReviewTypeChange={setReviewType}
+        onUserRoleChange={setUserRole}
+      />
+      
+      <div className="flex justify-end">
+        <Button 
+          size="lg" 
+          onClick={handleStartReview} 
+          loading={isLoading} 
+          disabled={isLoading || !file}
+        >
+          {isLoading ? '审查中...' : '开始审查'}
+        </Button>
+      </div>
     </div>
   );
 };

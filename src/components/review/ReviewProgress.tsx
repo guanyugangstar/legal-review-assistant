@@ -44,14 +44,16 @@ export const ReviewProgress: React.FC = () => {
             </div>
             <span
               className={
-                status === 'completed'
+                status === 'completed' || index < currentStepIndex
                   ? 'text-gray-900 font-medium'
                   : index === currentStepIndex
                     ? 'text-blue-600 font-medium'
                     : 'text-gray-400'
               }
             >
-              {status === 'completed' ? step.label.replace('中...', '已完成') : step.label}
+              {(status === 'completed' || index < currentStepIndex) 
+                ? step.label.replace('中...', '已完成') 
+                : step.label}
             </span>
           </div>
         ))}
