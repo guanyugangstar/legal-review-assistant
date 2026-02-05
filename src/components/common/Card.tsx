@@ -7,12 +7,7 @@ interface CardProps {
   className?: string;
 }
 
-export const Card: React.FC<CardProps> = ({
-  children,
-  title,
-  padding = 'md',
-  className = '',
-}) => {
+export const Card: React.FC<CardProps> = ({ children, title, padding = 'md', className = '' }) => {
   const paddingStyles = {
     none: '',
     sm: 'p-3',

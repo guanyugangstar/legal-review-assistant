@@ -103,7 +103,7 @@ src/
 │   ├── layout/               # Layout components (Sidebar, Header, MainLayout)
 │   ├── upload/               # Upload-related components (FileUploader, UploadConfig)
 │   ├── review/               # Review result components (ReviewProgress, ReviewResult, MarkdownRenderer)
-│   └── settings/             # Settings components (ModelSelector, ParameterSlider)
+│   └── settings/             # Settings components (ParameterSlider)
 ├── pages/                    # Page components (Home, Review, Result)
 ├── query/                    # React Query Configuration Layer
 │   ├── client.ts             # QueryClient instance
@@ -435,7 +435,7 @@ The review opinions provided by this system are for reference only and do not co
 
 ## 文档版本 (Document Version)
 
-- **文档版本**: 2.2
+- **文档版本**: 2.3
 - **最后更新**: 2026-02-05
 - **基于 PRD**: 2.0
 - **基于技术设计**: 2.0

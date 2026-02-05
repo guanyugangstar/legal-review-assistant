@@ -24,11 +24,7 @@ export const Select: React.FC<SelectProps> = ({
 }) => {
   return (
     <div className={className}>
-      {label && (
-        <label className="block text-sm font-medium text-gray-700 mb-1">
-          {label}
-        </label>
-      )}
+      {label && <label className="block text-sm font-medium text-gray-700 mb-1">{label}</label>}
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}

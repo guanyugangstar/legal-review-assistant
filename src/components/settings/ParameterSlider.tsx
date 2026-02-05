@@ -24,14 +24,10 @@ export const ParameterSlider: React.FC<ParameterSliderProps> = ({
   return (
     <div className={className}>
       <div className="flex justify-between mb-1">
-        <label className="block text-sm font-medium text-gray-700">
-          {label}
-        </label>
+        <label className="block text-sm font-medium text-gray-700">{label}</label>
         <span className="text-sm text-gray-500">{value}</span>
       </div>
-      {description && (
-        <p className="text-xs text-gray-500 mb-2">{description}</p>
-      )}
+      {description && <p className="text-xs text-gray-500 mb-2">{description}</p>}
       <input
         type="range"
         min={min}

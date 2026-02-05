@@ -19,22 +19,20 @@ export const Sidebar: React.FC = () => {
         </h2>
 
         {records.length === 0 ? (
-          <p className="text-sm text-gray-400 text-center py-4">
-            暂无历史记录
-          </p>
+          <p className="text-sm text-gray-400 text-center py-4">暂无历史记录</p>
         ) : (
           <div className="space-y-2">
             {records.slice(0, 10).map((record) => (
-              <Card key={record.id} padding="sm" className="cursor-pointer hover:bg-gray-50 transition-colors">
-                <div className="text-sm font-medium text-gray-900 truncate">
-                  {record.fileName}
-                </div>
+              <Card
+                key={record.id}
+                padding="sm"
+                className="cursor-pointer hover:bg-gray-50 transition-colors"
+              >
+                <div className="text-sm font-medium text-gray-900 truncate">{record.fileName}</div>
                 <div className="text-xs text-gray-500 mt-1">
                   {record.reviewType === 'contract' ? '合同审查' : '政策审查'}
                 </div>
-                <div className="text-xs text-gray-400 mt-1">
-                  {formatTime(record.createdAt)}
-                </div>
+                <div className="text-xs text-gray-400 mt-1">{formatTime(record.createdAt)}</div>
               </Card>
             ))}
           </div>

@@ -34,9 +34,7 @@ export const Progress: React.FC<ProgressProps> = ({
     <div>
       {showValue && (
         <div className="flex justify-between mb-1">
-          <span className="text-sm text-gray-500">
-            {Math.round(percentage)}%
-          </span>
+          <span className="text-sm text-gray-500">{Math.round(percentage)}%</span>
         </div>
       )}
       <div className={`w-full bg-gray-200 rounded-full ${sizes[size]} overflow-hidden`}>
