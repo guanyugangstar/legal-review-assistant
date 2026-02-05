@@ -435,7 +435,7 @@ The review opinions provided by this system are for reference only and do not co
 
 ## 文档版本 (Document Version)
 
-- **文档版本**: 2.1
+- **文档版本**: 2.2
 - **最后更新**: 2026-02-05
 - **基于 PRD**: 2.0
 - **基于技术设计**: 2.0
