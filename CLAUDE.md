@@ -5,7 +5,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## 系统环境 (System Environment)
 
 - **操作系统**: Windows 11
-- **首选终端**: Git Bash
+- **首选终端**: PowerShell 7+ / Git Bash
 
 ## Git 用户信息
 ```
@@ -435,8 +435,8 @@ The review opinions provided by this system are for reference only and do not co
 
 ## 文档版本 (Document Version)
 
-- **文档版本**: 2.0
-- **最后更新**: 2026-02-03
+- **文档版本**: 2.1
+- **最后更新**: 2026-02-05
 - **基于 PRD**: 2.0
 - **基于技术设计**: 2.0
 - **分层架构版本**: 2.0
