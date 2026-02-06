@@ -1,30 +1,68 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useMemo, useRef } from 'react';
 import { Progress } from '@/components/common/Progress';
 import { Card } from '@/components/common/Card';
-import { useReviewStore } from '@/stores';
+import { useReviewStore, useConfigStore } from '@/stores';
 import { useAutoSearchStore } from '@/stores/autoSearchStore';
 
 export const ReviewProgress: React.FC = () => {
   const { status, streamingContent } = useReviewStore();
-  const { status: searchStatus, logs: searchLogs, currentTopic } = useAutoSearchStore();
+  const { status: searchStatus, currentTopic } = useAutoSearchStore();
+  const { enableAutoSearch } = useConfigStore();
   const contentRef = useRef<HTMLDivElement>(null);
-  const searchLogRef = useRef<HTMLDivElement>(null);
 
-  const steps = [
-    { key: 'parsing', label: '文档解析中...' },
-    { key: 'searching', label: '智能搜索补充资料...' },
-    { key: 'initial', label: '初审中...' },
-    { key: 'final', label: '复审中...' },
-  ];
+  // 根据是否开启自动搜索，动态生成步骤列表
+  const steps = useMemo(() => {
+    const baseSteps = [
+      { key: 'parsing', label: '文档解析中...' },
+      { key: 'initial', label: '初审中...' },
+      { key: 'final', label: '复审中...' },
+    ];
+
+    // 只有开启自动搜索时，才显示搜索步骤
+    if (enableAutoSearch) {
+      return [
+        baseSteps[0],
+        { key: 'searching', label: '智能搜索补充资料...' },
+        baseSteps[1],
+        baseSteps[2],
+      ];
+    }
+
+    return baseSteps;
+  }, [enableAutoSearch]);
 
   // 计算当前步骤索引
-  // searching 状态不在 reviewStore 的标准流程中，这里需要特殊处理
-  let currentStepIndex = -1;
-  if (status === 'parsing') currentStepIndex = 0;
-  else if (status === 'searching') currentStepIndex = 1;
-  else if (status === 'initial') currentStepIndex = 2;
-  else if (status === 'final') currentStepIndex = 3;
-  else if (status === 'completed') currentStepIndex = 4;
+  const currentStepIndex = useMemo(() => {
+    if (status === 'completed') return steps.length;
+
+    // 未开启自动搜索时，状态映射需要调整
+    if (!enableAutoSearch) {
+      switch (status) {
+        case 'parsing':
+          return 0;
+        case 'initial':
+          return 1;
+        case 'final':
+          return 2;
+        default:
+          return -1;
+      }
+    }
+
+    // 开启自动搜索时的状态映射
+    switch (status) {
+      case 'parsing':
+        return 0;
+      case 'searching':
+        return 1;
+      case 'initial':
+        return 2;
+      case 'final':
+        return 3;
+      default:
+        return -1;
+    }
+  }, [status, steps.length, enableAutoSearch]);
 
   // 自动滚动到底部
   useEffect(() => {
@@ -32,13 +70,6 @@ export const ReviewProgress: React.FC = () => {
       contentRef.current.scrollTop = contentRef.current.scrollHeight;
     }
   }, [streamingContent]);
-
-  // 搜索日志滚动
-  useEffect(() => {
-    if (searchLogRef.current) {
-      searchLogRef.current.scrollTop = searchLogRef.current.scrollHeight;
-    }
-  }, [searchLogs]);
 
   return (
     <Card>
@@ -82,16 +113,16 @@ export const ReviewProgress: React.FC = () => {
                 }`}
               >
                 {status === 'completed' || index < currentStepIndex
-                  ? step.label.replace('中...', '已完成')
+                  ? step.label.replace(/\.\.\.$/, '已完成')
                   : step.label}
               </span>
-              
-              {/* 搜索状态下的额外信息 */}
-              {index === 1 && status === 'searching' && (
+
+              {/* 搜索状态下的额外信息 - 只有开启自动搜索时才显示 */}
+              {enableAutoSearch && step.key === 'searching' && status === 'searching' && (
                 <div className="text-xs text-primary/80 mt-1 animate-pulse">
-                   {searchStatus === 'analyzing' && '正在分析文档知识空白...'}
-                   {searchStatus === 'searching' && `正在检索：${currentTopic || '相关法规'}...`}
-                   {searchStatus === 'synthesizing' && '正在生成补充报告...'}
+                  {searchStatus === 'analyzing' && '正在分析文档知识空白...'}
+                  {searchStatus === 'searching' && `正在检索：${currentTopic || '相关法规'}...`}
+                  {searchStatus === 'synthesizing' && '正在生成补充报告...'}
                 </div>
               )}
             </div>
@@ -102,39 +133,11 @@ export const ReviewProgress: React.FC = () => {
       {status !== 'idle' && status !== 'error' && (
         <div className="mt-8">
           <Progress
-            value={status === 'completed' ? 4 : currentStepIndex + 1}
-            max={4}
+            value={status === 'completed' ? steps.length : currentStepIndex + 1}
+            max={steps.length}
             color="blue"
             showValue={false}
           />
-        </div>
-      )}
-
-      {/* 搜索日志显示区域 */}
-      {status === 'searching' && searchLogs.length > 0 && (
-        <div
-          ref={searchLogRef}
-          className="mt-8 p-4 bg-gray-50 rounded-xl max-h-60 overflow-y-auto shadow-inner custom-scrollbar border border-gray-100"
-        >
-          <h3 className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-3">智能搜索日志</h3>
-          <div className="space-y-2">
-            {searchLogs.map((log, idx) => (
-              <div key={idx} className="text-xs flex gap-2">
-                <span className="text-gray-400 font-mono flex-shrink-0">
-                  [{new Date(log.timestamp).toLocaleTimeString([], { hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' })}]
-                </span>
-                <span className={`font-medium ${
-                  log.step === '错误' ? 'text-red-600' :
-                  log.step === '搜索' ? 'text-blue-600' :
-                  log.step === '评估' ? 'text-amber-600' :
-                  'text-gray-600'
-                }`}>
-                  [{log.step}]
-                </span>
-                <span className="text-gray-700">{log.content}</span>
-              </div>
-            ))}
-          </div>
         </div>
       )}
 

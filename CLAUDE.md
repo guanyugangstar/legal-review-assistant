@@ -19,6 +19,7 @@ This file provides guidance to Claude Code when working with code in this reposi
 - 📄 文档上传与解析（Word/PDF/TXT/MD）- 纯客户端解析
 - 🔍 智能合同审查（初审 + 复审）
 - 📋 政策文件审查（初审 + 复审）
+- 🤖 智能搜索（自动搜索补充资料）
 - ⚙️ 多模型支持（DeepSeek / Qwen 3-Max）
 - 📊 结构化风险展示 + 思考链查看
 - 📚 本地历史记录管理
@@ -32,6 +33,7 @@ This file provides guidance to Claude Code when working with code in this reposi
 | Styling          | Tailwind CSS 3.4            |
 | State Management | Zustand + React Query       |
 | Document Parsing | mammoth.js + pdf.js         |
+| Auto Search      | Custom Agent (LLM-based)    |
 | Markdown         | react-markdown + remark-gfm |
 | Package Manager  | pnpm                        |
 
@@ -92,21 +94,37 @@ src/
 | Stores     | UI state, flow state machine   | Zustand      |
 | Query      | Async operations, caching      | React Query  |
 | Services   | Pure technical capabilities    | Services     |
+| Agent      | Auto search orchestration      | AutoSearch   |
 
 ### Review Flow State Machine
 
 ```
-idle → parsing → initial → final → completed
-       ↓          ↓         ↓
-     error      error     error
+idle → parsing → [searching] → initial → final → completed
+       ↓           ↓            ↓         ↓
+     error       error        error     error
 ```
 
 - `idle`: 初始状态
 - `parsing`: 文档解析中
+- `searching`: 智能搜索补充资料（可选，仅在开启自动搜索时出现）
 - `initial`: 初审中
 - `final`: 复审中
 - `completed`: 完成
 - `error`: 错误状态
+
+### Auto Search State Machine
+
+```
+idle → analyzing → searching → synthesizing → completed
+              ↓        ↓            ↓
+            error    error        error
+```
+
+- `analyzing`: 分析文档知识空白
+- `searching`: 检索相关法规
+- `synthesizing`: 生成补充报告
+- `completed`: 搜索完成
+- `failed`: 搜索失败（不中断主流程）
 
 ---
 

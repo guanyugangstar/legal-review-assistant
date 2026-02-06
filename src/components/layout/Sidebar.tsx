@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Button } from '@/components/common/Button';
 import { Card } from '@/components/common/Card';
 import { useHistoryStore, useReviewStore, useConfigStore } from '@/stores';
+import { useAutoSearchStore } from '@/stores/autoSearchStore';
 import { formatTime } from '@/utils';
 import { retrieveKnowledge, getDifyErrorMessage } from '@/services/difyService';
 
@@ -30,6 +31,22 @@ export const Sidebar: React.FC = () => {
     setSearchKeywords,
   } = useConfigStore();
   const [activeTab, setActiveTab] = useState<'history' | 'search'>('search');
+
+  // 自动搜索状态和日志
+  const {
+    status: autoSearchStatus,
+    logs: autoSearchLogs,
+    report: autoSearchReport,
+    currentTopic: autoSearchCurrentTopic,
+  } = useAutoSearchStore();
+  const autoSearchLogRef = useRef<HTMLDivElement>(null);
+
+  // 自动搜索日志滚动
+  useEffect(() => {
+    if (autoSearchLogRef.current) {
+      autoSearchLogRef.current.scrollTop = autoSearchLogRef.current.scrollHeight;
+    }
+  }, [autoSearchLogs]);
 
   const handleSearch = async () => {
     if (!searchKeywords.trim()) return;
@@ -385,6 +402,91 @@ export const Sidebar: React.FC = () => {
                     </div>
                   ))}
                 </div>
+              </div>
+            ) : enableAutoSearch && autoSearchStatus !== 'idle' ? (
+              // 自动搜索过程和报告显示
+              <div className="space-y-4">
+                {/* 搜索状态指示 */}
+                <div className="flex items-center gap-2 text-sm text-text-primary">
+                  <span
+                    className={`w-2 h-2 rounded-full ${autoSearchStatus === 'completed' ? 'bg-green-500' : autoSearchStatus === 'failed' ? 'bg-red-500' : 'bg-blue-500 animate-pulse'}`}
+                  ></span>
+                  <span>
+                    {autoSearchStatus === 'analyzing' && '正在分析文档...'}
+                    {autoSearchStatus === 'searching' &&
+                      `正在检索: ${autoSearchCurrentTopic || '相关法规'}...`}
+                    {autoSearchStatus === 'synthesizing' && '正在生成报告...'}
+                    {autoSearchStatus === 'completed' && '智能搜索完成'}
+                    {autoSearchStatus === 'failed' && '搜索失败'}
+                  </span>
+                </div>
+
+                {/* 搜索日志 */}
+                {autoSearchLogs.length > 0 && (
+                  <div
+                    ref={autoSearchLogRef}
+                    className="p-3 bg-gray-50 rounded-lg max-h-48 overflow-y-auto shadow-inner custom-scrollbar border border-gray-100"
+                  >
+                    <h3 className="text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-2">
+                      搜索日志
+                    </h3>
+                    <div className="space-y-1.5">
+                      {autoSearchLogs.map((log, idx) => (
+                        <div key={idx} className="text-[10px] flex gap-1.5">
+                          <span className="text-gray-400 font-mono flex-shrink-0">
+                            [
+                            {new Date(log.timestamp).toLocaleTimeString([], {
+                              hour12: false,
+                              hour: '2-digit',
+                              minute: '2-digit',
+                              second: '2-digit',
+                            })}
+                            ]
+                          </span>
+                          <span
+                            className={`font-medium ${
+                              log.step === '错误'
+                                ? 'text-red-600'
+                                : log.step === '搜索'
+                                  ? 'text-blue-600'
+                                  : log.step === '评估'
+                                    ? 'text-amber-600'
+                                    : 'text-gray-600'
+                            }`}
+                          >
+                            [{log.step}]
+                          </span>
+                          <span className="text-gray-700">{log.content}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* 搜索报告 */}
+                {autoSearchReport && (
+                  <div className="p-3 bg-blue-50 rounded-lg border border-blue-100 animate-in fade-in slide-in-from-bottom-2 duration-300">
+                    <h3 className="text-xs font-semibold text-blue-800 mb-2 flex items-center gap-2">
+                      <svg
+                        className="w-4 h-4"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                        />
+                      </svg>
+                      智能搜索补充报告
+                    </h3>
+                    <div className="text-xs text-blue-900 leading-relaxed whitespace-pre-wrap">
+                      {autoSearchReport}
+                    </div>
+                  </div>
+                )}
               </div>
             ) : (
               <div className="text-center py-8 opacity-60">

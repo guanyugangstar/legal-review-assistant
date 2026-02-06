@@ -15,7 +15,7 @@
 | `pnpm format`    | Prettier formatting                 |
 | `pnpm typecheck` | TypeScript check (tsc --noEmit)     |
 
-**Note**: No test runner configured. Add vitest/jest to enable tests.
+**Testing**: No test runner configured. To add tests, install vitest or jest and update this section with `pnpm test` and `pnpm test:watch` commands.
 
 ## Project Structure
 
@@ -25,7 +25,7 @@ src/
 ├── pages/          # Page components (Home, Review, Result)
 ├── hooks/          # Custom React hooks
 ├── stores/         # Zustand state management
-├── services/       # LLM integration, document parsing
+├── services/       # LLM integration, document parsing, agent
 ├── query/          # React Query config
 ├── types/          # TypeScript definitions
 ├── utils/          # Utility functions
@@ -37,10 +37,11 @@ src/
 
 ### TypeScript
 
-- Strict mode enabled
+- Strict mode enabled (tsconfig.json)
 - Prefer `interface` for objects, `type` for unions
 - Avoid `any`; use `unknown` when unsure
 - Explicit return types on functions
+- No unused locals/parameters (compiler enforced)
 
 ### Naming
 
@@ -59,14 +60,11 @@ src/
 // 1. React/Third-party
 import React from 'react';
 import { useQuery } from '@tanstack/react-query';
-
 // 2. Absolute imports (@/)
 import { Button } from '@/components/common';
 import { useReviewStore } from '@/stores';
-
 // 3. Relative imports
 import { ReviewPanel } from './ReviewPanel';
-
 // 4. Types
 import type { ReviewRecord } from '@/types';
 ```
@@ -130,31 +128,30 @@ export const Button: React.FC<ButtonProps> = ({
 
 ## Key Notes
 
-### Path Aliases
+**Path Aliases**: Use `@/` for all `src/` imports: `import { Button } from '@/components/common';`
 
-Use `@/` for all `src/` imports:
+**Document Parsing**: Word: `mammoth.js`, PDF: `pdfjs-dist`, Text: FileReader. Client-side only for privacy.
 
-```typescript
-import { Button } from '@/components/common';
-import type { ReviewRecord } from '@/types';
-```
+**LLM Integration**: Entry: `services/llm/index.ts`. Supports DeepSeek + Qwen via SSE streaming.
 
-### Document Parsing
+**Auto Search Agent**: Entry: `services/agent/autoSearchAgent.ts`. Analyzes documents and retrieves regulations from knowledge base.
 
-- Word: `mammoth.js`, PDF: `pdfjs-dist`, Text: FileReader
-- Client-side only for privacy
-
-### LLM Integration
-
-- Entry: `services/llm/index.ts`
-- Supports DeepSeek + Qwen via SSE streaming
-
-### State Machine
+**Review State Machine**:
 
 ```
-idle → parsing → searching → initial → final → completed
-       ↓           ↓          ↓         ↓
-     error       error      error     error
+idle → parsing → [searching] → initial → final → completed
+       ↓           ↓            ↓         ↓
+     error       error        error     error
+```
+
+- `searching` state only appears when `enableAutoSearch` is true
+
+**Auto Search State Machine**:
+
+```
+analyzing → searching → synthesizing → completed
+    ↓           ↓            ↓
+  error       error        failed
 ```
 
 ## Environment Variables

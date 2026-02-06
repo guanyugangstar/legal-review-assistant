@@ -7,6 +7,7 @@
 - 📄 **文档上传与解析**（Word/PDF/TXT/MD）- 纯客户端解析，保护隐私
 - 🔍 **智能合同审查** - 初审识别风险 + 复审优化建议
 - 📋 **政策文件审查** - 合规性分析与条款建议
+- 🤖 **智能搜索补充资料** - 自动分析文档并从本地知识库检索相关法规
 - ⚙️ **多模型支持** - DeepSeek / Qwen 3-Max 双模型可选
 - 📊 **结构化展示** - 分类风险等级与改进建议
 - 💭 **思考链展示** - 查看 AI 推理过程
@@ -73,14 +74,23 @@ src/
 │   ├── common/         # 通用组件 (Button, Card, Select)
 │   ├── layout/         # 布局组件 (Sidebar, Header, MainLayout)
 │   ├── upload/         # 文件上传 (FileUploader, UploadConfig)
-│   ├── review/         # 审查组件 (ReviewResult, StructuredReview)
+│   ├── review/         # 审查组件 (ReviewProgress, ReviewResult)
 │   └── settings/       # 设置面板 (ModelSelector, ParameterSlider)
 ├── pages/              # 页面组件 (Home, Review, Result)
-├── hooks/              # 自定义 Hooks (useReviewFlow, useParseDocument)
+├── hooks/              # 自定义 Hooks
+│   ├── useReviewFlow.ts      # 主审查流程
+│   ├── useAutoSearch.ts      # 智能搜索流程
+│   ├── useParseDocument.ts   # 文档解析
+│   └── useInitialReview.ts   # 初审
 ├── stores/             # Zustand 状态管理
+│   ├── reviewStore.ts        # 审查状态
+│   ├── autoSearchStore.ts    # 智能搜索状态
+│   ├── configStore.ts        # 配置状态
+│   └── historyStore.ts       # 历史记录
 ├── services/
 │   ├── llm/           # LLM 服务封装
-│   └── parser/        # 文档解析服务
+│   ├── parser/        # 文档解析服务
+│   └── agent/         # 智能搜索 Agent
 ├── templates/          # 提示词模板 (.md 文件)
 ├── types/              # TypeScript 类型定义
 ├── utils/              # 工具函数
@@ -113,16 +123,17 @@ pnpm preview
 ## 审查流程
 
 ```
-文档上传 → 解析内容 → 初审分析 → 复审优化 → 结果展示
-              ↓           ↓           ↓
-            错误处理    错误处理    错误处理
+文档上传 → 解析内容 → [智能搜索] → 初审分析 → 复审优化 → 结果展示
+              ↓           ↓            ↓           ↓
+            错误处理    错误处理      错误处理    错误处理
 ```
 
 1. **上传文档** - 支持 Word、PDF、TXT、Markdown
 2. **解析内容** - 客户端解析，不上传服务器
-3. **初审** - AI 识别法律风险点和问题
-4. **复审** - 基于初审结果给出改进建议
-5. **查看结果** - 结构化展示，支持思考链查看
+3. **智能搜索**（可选）- 自动分析文档并从本地知识库检索相关法规政策
+4. **初审** - AI 识别法律风险点和问题（结合搜索结果）
+5. **复审** - 基于初审结果给出改进建议
+6. **查看结果** - 结构化展示，支持思考链查看
 
 ## ⚠️ 重要说明
 
