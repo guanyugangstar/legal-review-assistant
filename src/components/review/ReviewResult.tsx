@@ -58,13 +58,19 @@ export const ReviewResult: React.FC = () => {
 
       {record.initialResult && <ReviewSection title="初审意见" content={record.initialResult} />}
 
-      {record.finalResult && <ReviewSection title="复审意见" content={record.finalResult} />}
+      {record.finalResult && (
+        <ReviewSection title="复审意见" content={record.finalResult} defaultExpanded={false} />
+      )}
     </div>
   );
 };
 
-const ReviewSection: React.FC<{ title: string; content: string }> = ({ title, content }) => {
-  const [isExpanded, setIsExpanded] = useState(true);
+const ReviewSection: React.FC<{
+  title: string;
+  content: string;
+  defaultExpanded?: boolean;
+}> = ({ title, content, defaultExpanded = true }) => {
+  const [isExpanded, setIsExpanded] = useState(defaultExpanded);
   const [viewMode, setViewMode] = useState<'structured' | 'markdown'>('structured');
   const [isThinkingOpen, setIsThinkingOpen] = useState(false);
   const [isCopied, setIsCopied] = useState(false);

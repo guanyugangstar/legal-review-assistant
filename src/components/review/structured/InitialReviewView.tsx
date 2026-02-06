@@ -7,6 +7,8 @@ interface InitialReviewViewProps {
 }
 
 export const InitialReviewView: React.FC<InitialReviewViewProps> = ({ data }) => {
+  const [isRisksExpanded, setIsRisksExpanded] = useState(false);
+
   return (
     <div className="space-y-6">
       {/* Summary Card */}
@@ -14,21 +16,43 @@ export const InitialReviewView: React.FC<InitialReviewViewProps> = ({ data }) =>
         <p className="text-gray-700 leading-relaxed whitespace-pre-wrap">{data.summary}</p>
       </Card>
 
-      {/* Issues List */}
-      <div className="space-y-4">
-        <div className="flex items-center justify-between">
-          <h3 className="text-lg font-bold text-gray-900 flex items-center gap-2">
+      {/* Issues List - Collapsible Card */}
+      <div className="bg-surface/80 backdrop-blur-sm rounded-xl shadow-glass border border-white/50">
+        <div
+          className="px-6 py-4 border-b border-gray-100 flex items-center justify-between cursor-pointer hover:bg-gray-50/50 transition-colors rounded-t-xl"
+          onClick={() => setIsRisksExpanded(!isRisksExpanded)}
+        >
+          <h3 className="text-lg font-heading font-semibold text-text-primary flex items-center gap-2">
             <span>🚨</span> 关键风险点 ({data.issues.length})
           </h3>
+          <button className="text-gray-400 hover:text-gray-600 transition-colors">
+            <svg
+              className={`w-5 h-5 transition-transform duration-200 ${isRisksExpanded ? 'rotate-180' : ''}`}
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M19 9l-7 7-7-7"
+              />
+            </svg>
+          </button>
         </div>
 
-        {data.issues.map((issue) => (
-          <IssueItem key={issue.id} issue={issue} suggestions={data.suggestions} />
-        ))}
+        {isRisksExpanded && (
+          <div className="p-4 space-y-4 animate-fadeIn">
+            {data.issues.map((issue) => (
+              <IssueItem key={issue.id} issue={issue} suggestions={data.suggestions} />
+            ))}
 
-        {data.issues.length === 0 && (
-          <div className="text-center py-8 text-gray-500 bg-gray-50 rounded-lg border border-dashed border-gray-300">
-            未发现明显的高风险问题
+            {data.issues.length === 0 && (
+              <div className="text-center py-8 text-gray-500 bg-gray-50 rounded-lg border border-dashed border-gray-300">
+                未发现明显的高风险问题
+              </div>
+            )}
           </div>
         )}
       </div>
