@@ -1,72 +1,57 @@
 # AI Agent Instructions
 
-**Project**: Legal Review Assistant - AI-powered legal document review system
-**Stack**: React 18 + TypeScript + Vite + Tailwind CSS + pnpm
-**Last Updated**: 2026-02-06
-
----
+**Project**: Legal Review Assistant - React 18 + TypeScript + Vite + Tailwind + pnpm
 
 ## Commands
 
-| Command          | Description              |
-| ---------------- | ------------------------ |
-| `pnpm install`   | Install dependencies     |
-| `pnpm dev`       | Start dev server         |
-| `pnpm build`     | Production build         |
-| `pnpm preview`   | Preview production build |
-| `pnpm lint`      | Run ESLint               |
-| `pnpm lint:fix`  | Auto-fix ESLint issues   |
-| `pnpm format`    | Run Prettier formatting  |
-| `pnpm typecheck` | TypeScript type check    |
+| Command          | Description                         |
+| ---------------- | ----------------------------------- |
+| `pnpm install`   | Install dependencies                |
+| `pnpm dev`       | Start dev server (port 3000)        |
+| `pnpm build`     | Production build (tsc + vite build) |
+| `pnpm preview`   | Preview production build            |
+| `pnpm lint`      | Run ESLint                          |
+| `pnpm lint:fix`  | Auto-fix ESLint issues              |
+| `pnpm format`    | Prettier formatting                 |
+| `pnpm typecheck` | TypeScript check (tsc --noEmit)     |
 
-**Note**: No test runner configured yet. Add `vitest` or `jest` to enable testing.
-
----
+**Note**: No test runner configured. Add vitest/jest to enable tests.
 
 ## Project Structure
 
 ```
 src/
-├── components/          # React components
-│   ├── common/         # Button, Card, Select, etc.
-│   ├── layout/         # Sidebar, Header, MainLayout
-│   ├── review/         # ReviewProgress, ReviewResult
-│   ├── settings/       # ModelSelector, ParameterSlider
-│   └── upload/         # FileUploader, UploadConfig
-├── pages/              # Page components (Home, Review, Result)
-├── hooks/              # Custom React hooks (useReviewFlow, etc.)
-├── stores/             # Zustand state management
-├── services/           # Pure technical services
-│   ├── llm/           # LLM API integration
-│   └── parser/        # Document parsing
-├── query/              # React Query configuration
-├── types/              # TypeScript type definitions
-├── utils/              # Utility functions
-├── constants/          # Constants
-└── templates/          # Prompt templates (.md files)
+├── components/     # React components (common, layout, review, settings, upload)
+├── pages/          # Page components (Home, Review, Result)
+├── hooks/          # Custom React hooks
+├── stores/         # Zustand state management
+├── services/       # LLM integration, document parsing
+├── query/          # React Query config
+├── types/          # TypeScript definitions
+├── utils/          # Utility functions
+├── constants/      # Constants
+└── templates/      # Prompt templates (.md)
 ```
-
----
 
 ## Code Style
 
 ### TypeScript
 
-- Use strict mode
-- Prefer `interface` over `type` for objects
+- Strict mode enabled
+- Prefer `interface` for objects, `type` for unions
 - Avoid `any`; use `unknown` when unsure
 - Explicit return types on functions
 
 ### Naming
 
-| Type             | Convention      | Example            |
-| ---------------- | --------------- | ------------------ |
-| Components       | PascalCase      | `ReviewResult.tsx` |
-| Hooks            | use + camelCase | `useReviewFlow.ts` |
-| Services         | camelCase       | `llmService.ts`    |
-| Types/Interfaces | PascalCase      | `ReviewRecord`     |
-| Utils            | camelCase       | `formatDate.ts`    |
-| Constants        | SCREAMING_SNAKE | `MAX_FILE_SIZE`    |
+| Type          | Convention        | Example            |
+| ------------- | ----------------- | ------------------ |
+| Components    | PascalCase        | `ReviewResult.tsx` |
+| Hooks         | use + camelCase   | `useReviewFlow.ts` |
+| Services      | camelCase         | `llmService.ts`    |
+| Types         | PascalCase        | `ReviewRecord`     |
+| Constants     | SCREAMING_SNAKE   | `MAX_FILE_SIZE`    |
+| Boolean props | is/has/can prefix | `isLoading`        |
 
 ### Import Order
 
@@ -75,9 +60,9 @@ src/
 import React from 'react';
 import { useQuery } from '@tanstack/react-query';
 
-// 2. Absolute imports
+// 2. Absolute imports (@/)
 import { Button } from '@/components/common';
-import { formatDate } from '@/utils';
+import { useReviewStore } from '@/stores';
 
 // 3. Relative imports
 import { ReviewPanel } from './ReviewPanel';
@@ -86,102 +71,95 @@ import { ReviewPanel } from './ReviewPanel';
 import type { ReviewRecord } from '@/types';
 ```
 
-### Formatting (Prettier)
+### Prettier Config
 
-- Semi: true
-- Single quotes: true
-- Tab width: 2
-- Print width: 100
-- Trailing commas: all
+```json
+{
+  "semi": true,
+  "tabWidth": 2,
+  "printWidth": 100,
+  "singleQuote": true,
+  "trailingComma": "all",
+  "jsxSingleQuote": false,
+  "bracketSpacing": true
+}
+```
 
----
-
-## Architecture Principles
+## Architecture
 
 ### State Management
 
-| Type         | Solution            | Location  |
-| ------------ | ------------------- | --------- |
-| Local state  | useState/useReducer | Component |
-| Server state | React Query         | `query/`  |
-| Global state | Zustand             | `stores/` |
-
-### Layer Responsibilities
-
-- **Components**: UI rendering, user interaction
-- **Hooks**: Business logic composition
-- **Stores**: UI state, process state machines
-- **Services**: Pure technical capabilities, external APIs
+| Type   | Solution            | Location  |
+| ------ | ------------------- | --------- |
+| Local  | useState/useReducer | Component |
+| Server | React Query         | `query/`  |
+| Global | Zustand             | `stores/` |
 
 ### Error Handling
 
 - Use `try/catch` for async operations
 - Early returns to avoid deep nesting
-- User-friendly error messages (no sensitive details)
+- User-friendly messages (no sensitive details)
 - Log errors with context
-
----
 
 ## Component Guidelines
 
 - Function components + Hooks only
 - Keep under 150 lines (split if larger)
-- Props destructuring in function parameters
+- Props destructuring in parameters
 - Co-locate tests: `Component.tsx` + `Component.test.tsx`
 - Use `React.memo` for expensive renders
-- Debounce user input (≥300ms)
+- Debounce input (≥300ms)
 
----
+```typescript
+export const Button: React.FC<ButtonProps> = ({
+  children,
+  variant = 'primary',
+  loading = false,
+  ...props
+}) => {
+  /* ... */
+};
+```
 
 ## Git Workflow
 
 - **Platform**: Windows 11 + Git Bash
 - **User**: guanyugangstar@outlook.com
-- **Commits**: Conventional Commits (`feat:`, `fix:`, `chore:`, `docs:`, `style:`)
-- **Approach**: Small, incremental commits; keep code working
+- **Commits**: Conventional (`feat:`, `fix:`, `chore:`, `docs:`, `style:`, `refactor:`)
 
----
+## Key Notes
 
-## Key Implementation Notes
+### Path Aliases
+
+Use `@/` for all `src/` imports:
+
+```typescript
+import { Button } from '@/components/common';
+import type { ReviewRecord } from '@/types';
+```
 
 ### Document Parsing
 
-- Word: `mammoth.js`
-- PDF: `pdf.js`
-- Client-side only (privacy)
+- Word: `mammoth.js`, PDF: `pdfjs-dist`, Text: FileReader
+- Client-side only for privacy
 
 ### LLM Integration
 
 - Entry: `services/llm/index.ts`
-- Supports DeepSeek + Qwen
-- SSE streaming responses
+- Supports DeepSeek + Qwen via SSE streaming
 
-### Templates
-
-- Stored as `.md` files
-- Load with Vite `?raw`
-- Variables: `{{variableName}}`
-
-### Review Flow State Machine
+### State Machine
 
 ```
-idle → parsing → initial → final → completed
-       ↓          ↓         ↓
-     error      error     error
+idle → parsing → searching → initial → final → completed
+       ↓           ↓          ↓         ↓
+     error       error      error     error
 ```
-
----
-
-## Security Notes
-
-- Pure frontend app - API keys visible to users
-- Environment variables prevent keys in repo only
-- Position as "user-provided key tool"
-- Add backend proxy if unified key management needed
-
----
 
 ## Environment Variables
+
+Create `.env.local`:
 
 ```bash
 VITE_DEEPSEEK_API_KEY=your_key
@@ -190,4 +168,4 @@ VITE_DEEPSEEK_BASE_URL=https://api.deepseek.com
 VITE_QWEN_BASE_URL=https://dashscope.aliyuncs.com/compatible-mode/v1
 ```
 
-**Always use** `.env.local` (not committed to git)
+**Security**: Pure frontend app - API keys are visible to users.

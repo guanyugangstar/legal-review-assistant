@@ -12,6 +12,7 @@ function AppContent() {
   const getPage = () => {
     switch (status) {
       case 'parsing':
+      case 'searching':
       case 'initial':
       case 'final':
         return <Review />;

@@ -24,6 +24,8 @@ export const Sidebar: React.FC = () => {
     setEnableLocalSearch,
     enableManualSearch,
     setEnableManualSearch,
+    enableAutoSearch,
+    setEnableAutoSearch,
     searchKeywords,
     setSearchKeywords,
   } = useConfigStore();
@@ -67,6 +69,7 @@ export const Sidebar: React.FC = () => {
     setSearchResults(null);
     setKnowledgeContext(null);
     setEnableManualSearch(false);
+    setEnableAutoSearch(false);
     setEnableLocalSearch(false);
   };
 
@@ -235,6 +238,7 @@ export const Sidebar: React.FC = () => {
 
               {enableLocalSearch && (
                 <div className="pl-6 space-y-3 animate-in fade-in slide-in-from-top-2 duration-200">
+                  {/* 手动搜索复选框 */}
                   <div className="flex items-center justify-start">
                     <input
                       id="manual-search-sidebar"
@@ -251,6 +255,24 @@ export const Sidebar: React.FC = () => {
                     </label>
                   </div>
 
+                  {/* 自动搜索复选框 */}
+                  <div className="flex items-center justify-start">
+                    <input
+                      id="auto-search-sidebar"
+                      type="checkbox"
+                      checked={enableAutoSearch}
+                      onChange={(e) => setEnableAutoSearch(e.target.checked)}
+                      className="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded cursor-pointer"
+                    />
+                    <label
+                      htmlFor="auto-search-sidebar"
+                      className="ml-2 block text-sm text-text-secondary cursor-pointer select-none"
+                    >
+                      自动搜索
+                    </label>
+                  </div>
+
+                  {/* 手动搜索输入框 */}
                   {enableManualSearch && (
                     <div className="space-y-3 animate-in fade-in slide-in-from-top-2 duration-200">
                       <input
@@ -294,6 +316,13 @@ export const Sidebar: React.FC = () => {
                           </Button>
                         )}
                       </div>
+                    </div>
+                  )}
+
+                  {/* 自动搜索提示 */}
+                  {enableAutoSearch && (
+                    <div className="p-3 bg-blue-50 rounded-lg text-xs text-blue-700 leading-relaxed animate-in fade-in slide-in-from-top-2 duration-200">
+                      启用后，系统将作为“法律审查补充资料专家”，自动分析文档并从本地资料库中检索相关法规政策，生成补充报告辅助审查。
                     </div>
                   )}
                 </div>

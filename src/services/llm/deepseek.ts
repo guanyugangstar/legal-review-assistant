@@ -7,6 +7,51 @@ const API_CONFIG = {
   API_KEY: import.meta.env.VITE_DEEPSEEK_API_KEY,
 };
 
+export const generate = async (
+  prompt: string,
+  options?: {
+    temperature?: number;
+    maxTokens?: number;
+    enableThinking?: boolean;
+    response_format?: { type: 'json_object' | 'text' };
+  }
+): Promise<string> => {
+  if (!API_CONFIG.API_KEY) {
+    throw new LLMServiceError(
+      'DeepSeek API Key 未配置',
+      'API_KEY_MISSING'
+    );
+  }
+
+  const requestBody = {
+    model: options?.enableThinking ? 'deepseek-reasoner' : 'deepseek-chat',
+    messages: [{ role: 'user', content: prompt }],
+    stream: false,
+    temperature: options?.temperature ?? 0.7,
+    max_tokens: options?.maxTokens,
+    response_format: options?.response_format,
+  };
+
+  const response = await fetch(`${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINT}`, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${API_CONFIG.API_KEY}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(requestBody),
+  });
+
+  if (!response.ok) {
+    throw new LLMServiceError(
+      `DeepSeek API 错误: ${response.status}`,
+      'API_ERROR'
+    );
+  }
+
+  const data = await response.json();
+  return data.choices[0]?.message?.content || '';
+};
+
 export const generateStream = async function* (
   messages: Message[],
   parameters: GenerationParameters,
@@ -123,4 +168,9 @@ export const generateStream = async function* (
   } finally {
     reader.releaseLock();
   }
+};
+
+export const deepseekService = {
+  generateStream,
+  generate,
 };

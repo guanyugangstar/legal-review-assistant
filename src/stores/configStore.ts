@@ -8,11 +8,13 @@ interface ConfigState {
   finalConfig: ModelConfig;
   enableLocalSearch: boolean;
   enableManualSearch: boolean;
+  enableAutoSearch: boolean;
   searchKeywords: string;
   setInitialConfig: (config: ModelConfig) => void;
   setFinalConfig: (config: ModelConfig) => void;
   setEnableLocalSearch: (enable: boolean) => void;
   setEnableManualSearch: (enable: boolean) => void;
+  setEnableAutoSearch: (enable: boolean) => void;
   setSearchKeywords: (keywords: string) => void;
   resetConfig: () => void;
 }
@@ -24,15 +26,34 @@ export const useConfigStore = create<ConfigState>()(
       finalConfig: DEFAULT_FINAL_CONFIG,
       enableLocalSearch: false,
       enableManualSearch: false,
+      enableAutoSearch: false,
       searchKeywords: '',
 
       setInitialConfig: (config) => set({ initialConfig: config }),
 
       setFinalConfig: (config) => set({ finalConfig: config }),
 
-      setEnableLocalSearch: (enable) => set({ enableLocalSearch: enable }),
+      setEnableLocalSearch: (enable) =>
+        set((state) => ({
+          enableLocalSearch: enable,
+          // 如果禁用了本地搜索，则同时禁用手动和自动搜索
+          enableManualSearch: enable ? state.enableManualSearch : false,
+          enableAutoSearch: enable ? state.enableAutoSearch : false,
+        })),
 
-      setEnableManualSearch: (enable) => set({ enableManualSearch: enable }),
+      setEnableManualSearch: (enable) =>
+        set((state) => ({
+          enableManualSearch: enable,
+          // 互斥：如果开启手动，则关闭自动
+          enableAutoSearch: enable ? false : state.enableAutoSearch,
+        })),
+
+      setEnableAutoSearch: (enable) =>
+        set((state) => ({
+          enableAutoSearch: enable,
+          // 互斥：如果开启自动，则关闭手动
+          enableManualSearch: enable ? false : state.enableManualSearch,
+        })),
 
       setSearchKeywords: (keywords) => set({ searchKeywords: keywords }),
 
@@ -42,6 +63,7 @@ export const useConfigStore = create<ConfigState>()(
           finalConfig: DEFAULT_FINAL_CONFIG,
           enableLocalSearch: false,
           enableManualSearch: false,
+          enableAutoSearch: false,
           searchKeywords: '',
         }),
     }),
@@ -54,6 +76,7 @@ export const useConfigStore = create<ConfigState>()(
           ...persisted,
           enableLocalSearch: persisted?.enableLocalSearch ?? currentState.enableLocalSearch,
           enableManualSearch: persisted?.enableManualSearch ?? currentState.enableManualSearch,
+          enableAutoSearch: persisted?.enableAutoSearch ?? currentState.enableAutoSearch,
           searchKeywords: persisted?.searchKeywords ?? currentState.searchKeywords,
           initialConfig: {
             ...currentState.initialConfig,
