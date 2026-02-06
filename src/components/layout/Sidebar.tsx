@@ -209,9 +209,14 @@ export const Sidebar: React.FC = () => {
                           className="opacity-0 group-hover:opacity-100 transition-opacity text-red-500 hover:text-red-600 hover:bg-red-50 p-1 h-auto"
                           onClick={(event) => {
                             event.stopPropagation();
-                            deleteRecord(record.id);
-                            if (currentRecord?.id === record.id) {
-                              reset();
+                            const confirmed = confirm(
+                              `确定要删除审查记录 "${record.fileName}" 吗？`,
+                            );
+                            if (confirmed) {
+                              deleteRecord(record.id);
+                              if (currentRecord?.id === record.id) {
+                                reset();
+                              }
                             }
                           }}
                         >
