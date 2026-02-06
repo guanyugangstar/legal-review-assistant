@@ -17,11 +17,13 @@ export const Card: React.FC<CardProps> = ({ children, title, padding = 'md', cla
 
   return (
     <div
-      className={`bg-surface/80 backdrop-blur-sm rounded-xl shadow-glass border border-white/50 ${className}`}
+      className={`bg-surface/80 backdrop-blur-sm rounded-xl shadow-glass border border-white/50 transition-all duration-200 hover:shadow-lg hover:-translate-y-[2px] ${className}`}
     >
       {title && (
-        <div className="px-6 py-4 border-b border-gray-100">
-          <h3 className="text-lg font-heading font-semibold text-text-primary">{title}</h3>
+        <div className="px-6 py-4 border-b border-gray-100/50">
+          <h3 className="text-lg font-heading font-semibold text-primary flex items-center gap-2">
+            {title}
+          </h3>
         </div>
       )}
       <div className={paddingStyles[padding]}>{children}</div>

@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -17,9 +19,27 @@
   }
 }
 
+@layer components {
+  .btn-primary {
+    @apply bg-cta text-white px-6 py-3 rounded-lg font-semibold transition-all duration-200 hover:bg-cta-hover hover:-translate-y-[1px] shadow-md hover:shadow-lg active:translate-y-0 active:shadow-md cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none disabled:shadow-none;
+  }
+
+  .btn-secondary {
+    @apply bg-transparent text-primary border-2 border-primary px-6 py-3 rounded-lg font-semibold transition-all duration-200 hover:bg-primary/5 hover:-translate-y-[1px] active:translate-y-0 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none;
+  }
+
+  .card {
+    @apply bg-surface rounded-xl p-6 shadow-md border border-gray-100 transition-all duration-200 hover:shadow-lg hover:-translate-y-[2px];
+  }
+
+  .input {
+    @apply w-full px-4 py-3 rounded-lg border border-border bg-white text-text-primary transition-colors duration-200 focus:outline-none focus:border-primary focus:ring-4 focus:ring-primary/10 disabled:bg-gray-50 disabled:text-text-muted;
+  }
+}
+
 @layer utilities {
   .glass {
-    @apply bg-white/70 backdrop-blur-md border border-white/20 shadow-glass;
+    @apply bg-surface/80 backdrop-blur-md border border-white/50 shadow-glass;
   }
 
   .glass-dark {

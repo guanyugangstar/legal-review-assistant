@@ -16,14 +16,14 @@ export const Button: React.FC<ButtonProps> = ({
   ...props
 }) => {
   const baseStyles =
-    'inline-flex items-center justify-center font-medium rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed';
+    'inline-flex items-center justify-center font-heading font-semibold rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none disabled:shadow-none cursor-pointer';
 
   const variantStyles = {
     primary:
-      'bg-primary text-white hover:bg-primary-light focus:ring-primary shadow-sm hover:shadow-md',
+      'bg-cta text-white hover:bg-cta-hover focus:ring-cta shadow-md hover:shadow-lg hover:-translate-y-[1px] active:translate-y-0 active:shadow-md',
     secondary:
-      'bg-white text-text-primary border border-gray-200 hover:bg-gray-50 focus:ring-gray-200 shadow-sm',
-    danger: 'bg-red-600 text-white hover:bg-red-700 focus:ring-red-500 shadow-sm',
+      'bg-transparent text-primary border-2 border-primary hover:bg-primary/5 focus:ring-primary hover:-translate-y-[1px] active:translate-y-0',
+    danger: 'bg-error text-white hover:bg-red-700 focus:ring-red-500 shadow-sm hover:shadow-md',
     ghost:
       'bg-transparent text-text-secondary hover:bg-gray-100/50 hover:text-text-primary focus:ring-gray-200',
   };

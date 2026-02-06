@@ -13,7 +13,6 @@ export const Home: React.FC = () => {
   const [file, setFile] = useState<File | null>(null);
   const [reviewType, setReviewType] = useState<ReviewType>('contract');
   const [userRole, setUserRole] = useState<UserRole | undefined>();
-  const [enableLocalSearch, setEnableLocalSearch] = useState(false);
 
   const { resetConfig } = useConfigStore();
   const { startReview, parseMutation, initialMutation, finalMutation } = useReviewFlow();
@@ -82,30 +81,13 @@ export const Home: React.FC = () => {
                 </div>
               )}
 
-              <div className="pt-4 mt-2 flex items-center justify-between border-t border-gray-100">
-                <div className="flex items-center">
-                  <input
-                    id="local-search"
-                    type="checkbox"
-                    checked={enableLocalSearch}
-                    onChange={(e) => setEnableLocalSearch(e.target.checked)}
-                    className="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded cursor-pointer"
-                  />
-                  <label
-                    htmlFor="local-search"
-                    className="ml-2 block text-sm text-text-primary cursor-pointer select-none"
-                  >
-                    启用本地资料库
-                    <span className="text-xs text-text-muted ml-1">(v2)</span>
-                  </label>
-                </div>
-
+              <div className="pt-4 mt-2 flex items-center justify-center border-t border-gray-100">
                 <Button
                   size="md"
                   onClick={handleStartReview}
                   loading={isLoading}
                   disabled={isLoading || !file}
-                  className="px-8 shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all"
+                  className="px-8 w-1/4 min-w-[200px] shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all"
                 >
                   {isLoading ? '智能审查中...' : '开始审查'}
                 </Button>

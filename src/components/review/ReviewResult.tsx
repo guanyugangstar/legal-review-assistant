@@ -21,10 +21,10 @@ export const ReviewResult: React.FC = () => {
 
   return (
     <div className="space-y-8">
-      <div className="flex items-center justify-between bg-white/50 backdrop-blur-sm p-6 rounded-xl border border-white/50 shadow-sm">
+      <div className="flex items-center justify-between bg-surface/90 backdrop-blur-xl p-6 rounded-xl border border-white/50 shadow-md">
         <div>
-          <h2 className="text-2xl font-heading font-bold text-text-primary flex items-center gap-3">
-            <span className="p-2 bg-primary/10 rounded-lg text-primary">
+          <h2 className="text-2xl font-heading font-bold text-primary flex items-center gap-3">
+            <span className="p-2.5 bg-primary/10 rounded-xl text-primary shadow-sm border border-primary/10">
               <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path
                   strokeLinecap="round"
@@ -34,15 +34,17 @@ export const ReviewResult: React.FC = () => {
                 />
               </svg>
             </span>
-            {record.fileName}
+            <span className="tracking-tight">{record.fileName}</span>
           </h2>
-          <div className="flex items-center gap-4 mt-2 ml-14">
-            <span className="text-sm text-text-secondary">{formatTime(record.createdAt)}</span>
+          <div className="flex items-center gap-4 mt-3 ml-14">
+            <span className="text-sm text-text-secondary font-medium">
+              {formatTime(record.createdAt)}
+            </span>
             <span
-              className={`text-xs px-2 py-0.5 rounded-full ${
+              className={`text-xs px-2.5 py-1 rounded-md font-semibold tracking-wide uppercase ${
                 record.reviewType === 'contract'
-                  ? 'bg-blue-50 text-blue-600'
-                  : 'bg-amber-50 text-amber-600'
+                  ? 'bg-blue-50 text-blue-700 border border-blue-100'
+                  : 'bg-amber-50 text-amber-700 border border-amber-100'
               }`}
             >
               {record.reviewType === 'contract' ? '合同审查' : '政策审查'}
@@ -106,10 +108,10 @@ const ReviewSection: React.FC<{
   };
 
   return (
-    <Card className="transition-all duration-300 hover:shadow-lg">
-      <div className="flex items-center justify-between mb-6 pb-4 border-b border-gray-100">
-        <h3 className="text-xl font-heading font-bold text-primary flex items-center gap-2">
-          <span className="w-1.5 h-6 bg-cta rounded-full"></span>
+    <Card className="transition-all duration-300 hover:shadow-xl border-t-4 border-t-transparent hover:border-t-primary/20">
+      <div className="flex items-center justify-between mb-6 pb-4 border-b border-gray-100/50">
+        <h3 className="text-xl font-heading font-bold text-primary flex items-center gap-3">
+          <span className="w-1.5 h-6 bg-cta rounded-full shadow-sm"></span>
           {title}
         </h3>
         <div className="flex items-center gap-3">

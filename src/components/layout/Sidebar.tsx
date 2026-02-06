@@ -1,51 +1,54 @@
 import React, { useState } from 'react';
 import { Button } from '@/components/common/Button';
 import { Card } from '@/components/common/Card';
-import { useHistoryStore, useReviewStore } from '@/stores';
+import { useHistoryStore, useReviewStore, useConfigStore } from '@/stores';
 import { formatTime } from '@/utils';
 
 export const Sidebar: React.FC = () => {
   const { records, deleteRecord } = useHistoryStore();
   const { currentRecord, setCurrentRecord, setStatus, reset } = useReviewStore();
-  const [activeTab, setActiveTab] = useState<'history' | 'search'>('history');
+  const { enableLocalSearch, setEnableLocalSearch } = useConfigStore();
+  const [activeTab, setActiveTab] = useState<'history' | 'search'>('search');
 
   return (
-    <aside className="fixed left-0 top-0 w-64 h-screen bg-white/80 backdrop-blur-md border-r border-white/20 shadow-glass overflow-y-auto z-50">
-      <div className="p-6 border-b border-gray-100/50">
-        <h1 className="text-xl font-heading font-bold text-primary flex items-center gap-2">
-          <span className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-white text-lg">
+    <aside className="fixed left-0 top-0 w-64 h-screen bg-surface/90 backdrop-blur-xl border-r border-white/20 shadow-xl overflow-y-auto z-50">
+      <div className="p-6 border-b border-gray-100/50 bg-gradient-to-r from-white/50 to-transparent">
+        <h1 className="text-xl font-heading font-bold text-primary flex items-center gap-3">
+          <span className="w-8 h-8 bg-primary rounded-lg shadow-md flex items-center justify-center text-white text-lg font-serif">
             法
           </span>
-          法律审查助手
+          <span className="tracking-tight">法律审查助手</span>
         </h1>
-        <p className="text-xs text-text-secondary mt-2 pl-10">智能文档风险审查系统</p>
+        <p className="text-xs text-text-secondary mt-2 pl-11 font-medium tracking-wide opacity-80">
+          智能文档风险审查系统
+        </p>
       </div>
 
-      <div className="flex border-b border-gray-100/50 bg-white/50">
+      <div className="flex border-b border-gray-100/50 bg-white/30">
         <button
-          className={`flex-1 py-4 text-sm font-medium transition-colors relative ${
-            activeTab === 'history'
-              ? 'text-primary'
-              : 'text-text-secondary hover:text-text-primary hover:bg-white/50'
-          }`}
-          onClick={() => setActiveTab('history')}
-        >
-          审查历史
-          {activeTab === 'history' && (
-            <div className="absolute bottom-0 left-0 w-full h-0.5 bg-primary rounded-t-full" />
-          )}
-        </button>
-        <button
-          className={`flex-1 py-4 text-sm font-medium transition-colors relative ${
+          className={`flex-1 py-4 text-sm font-semibold transition-all duration-200 relative ${
             activeTab === 'search'
-              ? 'text-primary'
-              : 'text-text-secondary hover:text-text-primary hover:bg-white/50'
+              ? 'text-primary bg-white/40'
+              : 'text-text-secondary hover:text-text-primary hover:bg-white/60'
           }`}
           onClick={() => setActiveTab('search')}
         >
           搜索结果
           {activeTab === 'search' && (
-            <div className="absolute bottom-0 left-0 w-full h-0.5 bg-primary rounded-t-full" />
+            <div className="absolute bottom-0 left-0 w-full h-0.5 bg-primary shadow-[0_-1px_4px_rgba(30,58,138,0.5)]" />
+          )}
+        </button>
+        <button
+          className={`flex-1 py-4 text-sm font-semibold transition-all duration-200 relative ${
+            activeTab === 'history'
+              ? 'text-primary bg-white/40'
+              : 'text-text-secondary hover:text-text-primary hover:bg-white/60'
+          }`}
+          onClick={() => setActiveTab('history')}
+        >
+          审查历史
+          {activeTab === 'history' && (
+            <div className="absolute bottom-0 left-0 w-full h-0.5 bg-primary shadow-[0_-1px_4px_rgba(30,58,138,0.5)]" />
           )}
         </button>
       </div>
@@ -152,7 +155,25 @@ export const Sidebar: React.FC = () => {
             )}
           </>
         ) : (
-          <div className="text-center py-12 text-text-muted">
+          <div className="text-center py-8 text-text-muted">
+            <div className="mb-8 pb-6 border-b border-gray-100">
+              <div className="flex items-center justify-start px-2">
+                <input
+                  id="local-search-sidebar"
+                  type="checkbox"
+                  checked={enableLocalSearch}
+                  onChange={(e) => setEnableLocalSearch(e.target.checked)}
+                  className="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded cursor-pointer"
+                />
+                <label
+                  htmlFor="local-search-sidebar"
+                  className="ml-2 block text-sm text-text-primary cursor-pointer select-none"
+                >
+                  启用本地资料库
+                </label>
+              </div>
+            </div>
+
             <div className="w-16 h-16 bg-gray-50 rounded-full mx-auto flex items-center justify-center mb-4">
               <svg
                 className="w-8 h-8 text-gray-300"
