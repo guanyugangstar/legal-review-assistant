@@ -58,8 +58,60 @@ export interface FinalReviewData {
 export type ReviewData = InitialReviewData | FinalReviewData;
 
 /**
+ * Check if content appears to be in streaming state (incomplete JSON).
+ * Returns true if content looks like it's still being streamed.
+ */
+function isStreamingContent(content: string): boolean {
+  const trimmed = content.trim();
+
+  // 1. 如果不以 } 或 ] 结尾，很可能还在流式传输中
+  if (!trimmed.endsWith('}') && !trimmed.endsWith(']')) {
+    return true;
+  }
+
+  // 2. 检查是否有未闭合的字符串（奇数个未转义的引号）
+  let inString = false;
+  let escaped = false;
+  for (let i = 0; i < trimmed.length; i++) {
+    const char = trimmed[i];
+    if (escaped) {
+      escaped = false;
+      continue;
+    }
+    if (char === '\\') {
+      escaped = true;
+      continue;
+    }
+    if (char === '"' && !inString) {
+      inString = true;
+    } else if (char === '"' && inString) {
+      inString = false;
+    }
+  }
+  if (inString) {
+    return true;
+  }
+
+  // 3. 检查 JSON 结构是否完整（括号匹配）
+  let braceCount = 0;
+  let bracketCount = 0;
+  for (const char of trimmed) {
+    if (char === '{') braceCount++;
+    else if (char === '}') braceCount--;
+    else if (char === '[') bracketCount++;
+    else if (char === ']') bracketCount--;
+  }
+  if (braceCount !== 0 || bracketCount !== 0) {
+    return true;
+  }
+
+  return false;
+}
+
+/**
  * Extracts JSON from a markdown string.
  * Handles markdown code blocks (```json ... ```) and raw JSON strings.
+ * Returns null for incomplete/streaming content without warning.
  */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function extractJsonFromMarkdown(content: string): any {
@@ -85,48 +137,24 @@ export function extractJsonFromMarkdown(content: string): any {
   if (firstBrace !== -1 && lastBrace !== -1) {
     jsonString = jsonString.substring(firstBrace, lastBrace + 1);
   } else if (firstBrace !== -1) {
-    // If we have a start brace but no end brace (streaming), try to parse what we have
-    // or just take everything from the first brace
+    // If we have a start brace but no end brace (streaming), take everything from the first brace
     jsonString = jsonString.substring(firstBrace);
   }
 
-  // Attempt to fix common JSON issues in streaming content (unclosed strings, unclosed objects)
-  // This is a basic heuristic approach
-  if (firstBrace !== -1 && lastBrace === -1) {
-     // Try to close the JSON string if it looks like it ended abruptly
-     try {
-        // Just checking if we can parse it as is first
-        return JSON.parse(jsonString);
-     } catch (e) {
-        // If it fails, it might be incomplete. 
-        // We generally return null for incomplete JSON during streaming to avoid flashing partial UI
-        // or errors. The component handles null by showing the raw markdown or a loading state.
-        // So actually, explicitly returning null here for incomplete JSON is safer than trying to auto-close
-        // which might produce valid but semantically wrong data.
-        
-        // However, the user reported a case where "Raw string snippet" was logged.
-        // This means it reached the catch block below.
-     }
+  // 检查是否处于流式传输状态
+  if (isStreamingContent(jsonString)) {
+    // 流式传输中，静默返回 null，不触发错误
+    return null;
   }
 
   try {
     return JSON.parse(jsonString);
   } catch (error) {
-    // Only warn if we have a significant amount of content, to avoid noise during early streaming
-    // AND if we are sure it's meant to be the final content (which we can't easily know here without a flag)
-    // BUT we can reduce noise by checking if it *looks* like a truncated JSON
-    
-    // If the string doesn't end with '}' or ']', it's likely truncated.
-    // In this case, it's expected behavior during streaming, so we shouldn't warn.
-    const trimmed = jsonString.trim();
-    const isLikelyTruncated = !trimmed.endsWith('}') && !trimmed.endsWith(']');
-    
-    if (jsonString.length > 50 && !isLikelyTruncated) {
-      console.warn(
-        'Failed to parse JSON from content. Raw string snippet:',
-        jsonString.substring(0, 100) + '...',
-      );
-    }
+    // 只有在内容看起来完整但解析失败时才打印警告
+    console.warn(
+      'Failed to parse JSON from content. Raw string snippet:',
+      jsonString.substring(0, 200) + (jsonString.length > 200 ? '...' : ''),
+    );
     return null;
   }
 }
