@@ -13,6 +13,7 @@ export function useReviewFlow() {
     appendStreamingContent,
     clearStreamingContent,
     reset,
+    knowledgeContext,
   } = useReviewStore();
 
   const { addRecord, updateRecord } = useHistoryStore();
@@ -51,6 +52,7 @@ export function useReviewFlow() {
 
         const initialResult = await initialMutation.mutateAsync({
           content: parseResult.content,
+          knowledgeContext: knowledgeContext || undefined,
           options: {
             config: initialConfig,
             reviewType,
@@ -71,6 +73,7 @@ export function useReviewFlow() {
         const finalResult = await finalMutation.mutateAsync({
           parsedContent: parseResult.content,
           initialResult,
+          knowledgeContext: knowledgeContext || undefined,
           options: {
             config: finalConfig,
             reviewType,
@@ -110,6 +113,7 @@ export function useReviewFlow() {
       parseMutation,
       initialMutation,
       finalMutation,
+      knowledgeContext,
     ],
   );
 

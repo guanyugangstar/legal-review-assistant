@@ -14,11 +14,13 @@ export function useFinalReview() {
     mutationFn: async ({
       parsedContent,
       initialResult,
+      knowledgeContext,
       options,
       onChunk,
     }: {
       parsedContent: string;
       initialResult: string;
+      knowledgeContext?: string;
       options: UseFinalReviewOptions;
       onChunk?: (chunk: string) => void;
     }): Promise<string> => {
@@ -36,7 +38,11 @@ export function useFinalReview() {
           }`
         : undefined;
 
-      const userContent = `## 被审查文档（解析文本）\n\n${parsedContent}\n\n## 初审意见\n\n${initialResult}`;
+      let userContent = `## 被审查文档（解析文本）\n\n${parsedContent}\n\n## 初审意见\n\n${initialResult}`;
+
+      if (knowledgeContext) {
+        userContent += `\n\n## 相关补充的当地或者本行业法律依据/参考资料\n\n${knowledgeContext}`;
+      }
 
       // 构建消息：模板 → system，文档 + 初审意见 → user
       const messages = buildMessages(template, userContent, userRoleInfo);

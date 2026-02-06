@@ -13,10 +13,12 @@ export function useInitialReview() {
   return useMutation({
     mutationFn: async ({
       content,
+      knowledgeContext,
       options,
       onChunk,
     }: {
       content: string;
+      knowledgeContext?: string;
       options: UseInitialReviewOptions;
       onChunk?: (chunk: string) => void;
     }): Promise<string> => {
@@ -35,8 +37,14 @@ export function useInitialReview() {
           }`
         : undefined;
 
+      // 如果有知识库上下文，附加到 content
+      let finalContent = content;
+      if (knowledgeContext) {
+        finalContent += `\n\n## 相关补充的当地或者本行业法律依据/参考资料\n\n${knowledgeContext}`;
+      }
+
       // 构建消息：模板 → system，用户内容 → user
-      const messages = buildMessages(template, content, userRoleInfo);
+      const messages = buildMessages(template, finalContent, userRoleInfo);
 
       let result = '';
       const stream = await generateStream(messages, options.config, onChunk);

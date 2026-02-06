@@ -3,12 +3,72 @@ import { Button } from '@/components/common/Button';
 import { Card } from '@/components/common/Card';
 import { useHistoryStore, useReviewStore, useConfigStore } from '@/stores';
 import { formatTime } from '@/utils';
+import { retrieveKnowledge, getDifyErrorMessage } from '@/services/difyService';
 
 export const Sidebar: React.FC = () => {
   const { records, deleteRecord } = useHistoryStore();
-  const { currentRecord, setCurrentRecord, setStatus, reset } = useReviewStore();
-  const { enableLocalSearch, setEnableLocalSearch } = useConfigStore();
+  const {
+    currentRecord,
+    setCurrentRecord,
+    setStatus,
+    reset,
+    setKnowledgeContext,
+    setIsSearching,
+    isSearching,
+    setError,
+    searchResults,
+    setSearchResults,
+  } = useReviewStore();
+  const {
+    enableLocalSearch,
+    setEnableLocalSearch,
+    enableManualSearch,
+    setEnableManualSearch,
+    searchKeywords,
+    setSearchKeywords,
+  } = useConfigStore();
   const [activeTab, setActiveTab] = useState<'history' | 'search'>('search');
+
+  const handleSearch = async () => {
+    if (!searchKeywords.trim()) return;
+
+    setIsSearching(true);
+    setSearchResults(null);
+    setKnowledgeContext(null);
+
+    try {
+      const datasetId = import.meta.env.VITE_DIFY_DATASET_ID;
+      if (!datasetId) {
+        throw new Error('未配置知识库 ID (VITE_DIFY_DATASET_ID)');
+      }
+
+      const response = await retrieveKnowledge(searchKeywords, datasetId);
+
+      const context = response.records
+        .map((r) => `[相关条目] (匹配度: ${(r.score * 100).toFixed(1)}%)\n${r.segment.content}`)
+        .join('\n\n');
+
+      setKnowledgeContext(context);
+      setSearchResults(response.records);
+    } catch (err) {
+      console.error('Search failed:', err);
+      setError({
+        type: 'network',
+        message: getDifyErrorMessage(err),
+        recoverable: true,
+      });
+    } finally {
+      setIsSearching(false);
+    }
+  };
+
+  const handleClearSearch = () => {
+    setSearchKeywords('');
+    setSearchResults(null);
+    setKnowledgeContext(null);
+    setEnableManualSearch(false);
+    setEnableLocalSearch(false);
+  };
 
   return (
     <aside className="fixed left-0 top-0 w-64 h-screen bg-surface/90 backdrop-blur-xl border-r border-white/20 shadow-xl overflow-y-auto z-50">
@@ -155,9 +215,9 @@ export const Sidebar: React.FC = () => {
             )}
           </>
         ) : (
-          <div className="text-center py-8 text-text-muted">
-            <div className="mb-8 pb-6 border-b border-gray-100">
-              <div className="flex items-center justify-start px-2">
+          <div className="text-text-muted">
+            <div className="mb-6 pb-6 border-b border-gray-100 space-y-4">
+              <div className="flex items-center justify-start px-1">
                 <input
                   id="local-search-sidebar"
                   type="checkbox"
@@ -167,30 +227,143 @@ export const Sidebar: React.FC = () => {
                 />
                 <label
                   htmlFor="local-search-sidebar"
-                  className="ml-2 block text-sm text-text-primary cursor-pointer select-none"
+                  className="ml-2 block text-sm font-medium text-text-primary cursor-pointer select-none"
                 >
                   启用本地资料库
                 </label>
               </div>
+
+              {enableLocalSearch && (
+                <div className="pl-6 space-y-3 animate-in fade-in slide-in-from-top-2 duration-200">
+                  <div className="flex items-center justify-start">
+                    <input
+                      id="manual-search-sidebar"
+                      type="checkbox"
+                      checked={enableManualSearch}
+                      onChange={(e) => setEnableManualSearch(e.target.checked)}
+                      className="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded cursor-pointer"
+                    />
+                    <label
+                      htmlFor="manual-search-sidebar"
+                      className="ml-2 block text-sm text-text-secondary cursor-pointer select-none"
+                    >
+                      手动搜索
+                    </label>
+                  </div>
+
+                  {enableManualSearch && (
+                    <div className="space-y-3 animate-in fade-in slide-in-from-top-2 duration-200">
+                      <input
+                        type="text"
+                        value={searchKeywords}
+                        onChange={(e) => setSearchKeywords(e.target.value)}
+                        placeholder="输入搜索关键词..."
+                        className="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
+                      />
+                      <div className="flex gap-2">
+                        <Button
+                          variant="primary"
+                          size="sm"
+                          className="flex-1"
+                          disabled={!searchKeywords.trim() || isSearching}
+                          onClick={handleSearch}
+                        >
+                          {isSearching ? '搜索中...' : '开始搜索'}
+                        </Button>
+                        {(searchResults !== null || searchKeywords.trim()) && (
+                          <Button
+                            variant="secondary"
+                            size="sm"
+                            className="px-3"
+                            onClick={handleClearSearch}
+                            title="清空搜索"
+                          >
+                            <svg
+                              className="w-4 h-4"
+                              fill="none"
+                              viewBox="0 0 24 24"
+                              stroke="currentColor"
+                            >
+                              <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                strokeWidth={2}
+                                d="M6 18L18 6M6 6l12 12"
+                              />
+                            </svg>
+                          </Button>
+                        )}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
             </div>
 
-            <div className="w-16 h-16 bg-gray-50 rounded-full mx-auto flex items-center justify-center mb-4">
-              <svg
-                className="w-8 h-8 text-gray-300"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={1.5}
-                  d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-                />
-              </svg>
-            </div>
-            <p className="text-sm font-medium">本地资料搜索</p>
-            <p className="text-xs mt-1 text-gray-400">即将上线 (v2)</p>
+            {!enableLocalSearch ? (
+              <div className="text-center py-8">
+                <div className="w-16 h-16 bg-gray-50 rounded-full mx-auto flex items-center justify-center mb-4">
+                  <svg
+                    className="w-8 h-8 text-gray-300"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={1.5}
+                      d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                    />
+                  </svg>
+                </div>
+                <p className="text-sm font-medium">请先启用本地资料库</p>
+              </div>
+            ) : searchResults !== null ? (
+              <div className="animate-in fade-in zoom-in-95 duration-200">
+                <div className="flex items-center gap-2 mb-3 text-sm text-text-primary">
+                  <span className="w-2 h-2 rounded-full bg-green-500"></span>
+                  搜索完成，共找到 {searchResults.length} 条相关内容
+                </div>
+                <p className="text-xs text-text-secondary leading-relaxed mb-4">
+                  相关资料已注入上下文，将在审查时自动参考。
+                </p>
+                <div className="space-y-3">
+                  {searchResults.map((result) => (
+                    <div
+                      key={result.segment.id}
+                      className="p-3 bg-gray-50 rounded-lg border border-gray-100 hover:border-primary/20 hover:bg-white hover:shadow-sm transition-all duration-200"
+                    >
+                      <div className="flex justify-between items-center mb-1.5">
+                        <span className="text-[10px] font-medium text-primary bg-primary/5 px-1.5 py-0.5 rounded">
+                          匹配度: {(result.score * 100).toFixed(0)}%
+                        </span>
+                        {result.segment.document?.name && (
+                          <span
+                            className="text-[10px] text-text-muted truncate max-w-[120px]"
+                            title={result.segment.document.name}
+                          >
+                            {result.segment.document.name}
+                          </span>
+                        )}
+                      </div>
+                      <p
+                        className="text-xs text-text-secondary leading-relaxed line-clamp-3"
+                        title={result.segment.content}
+                      >
+                        {result.segment.content}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ) : (
+              <div className="text-center py-8 opacity-60">
+                <p className="text-xs">
+                  {enableManualSearch ? '请输入关键词开始搜索' : '自动搜索功能开发中...'}
+                </p>
+              </div>
+            )}
           </div>
         )}
       </div>
