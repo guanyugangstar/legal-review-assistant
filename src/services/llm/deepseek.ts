@@ -14,13 +14,10 @@ export const generate = async (
     maxTokens?: number;
     enableThinking?: boolean;
     response_format?: { type: 'json_object' | 'text' };
-  }
+  },
 ): Promise<string> => {
   if (!API_CONFIG.API_KEY) {
-    throw new LLMServiceError(
-      'DeepSeek API Key 未配置',
-      'API_KEY_MISSING'
-    );
+    throw new LLMServiceError('DeepSeek API Key 未配置', 'API_KEY_MISSING');
   }
 
   const requestBody = {
@@ -42,10 +39,7 @@ export const generate = async (
   });
 
   if (!response.ok) {
-    throw new LLMServiceError(
-      `DeepSeek API 错误: ${response.status}`,
-      'API_ERROR'
-    );
+    throw new LLMServiceError(`DeepSeek API 错误: ${response.status}`, 'API_ERROR');
   }
 
   const data = await response.json();

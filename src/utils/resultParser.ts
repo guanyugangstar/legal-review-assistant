@@ -93,20 +93,19 @@ export function extractJsonFromMarkdown(content: string): any {
   // Attempt to fix common JSON issues in streaming content (unclosed strings, unclosed objects)
   // This is a basic heuristic approach
   if (firstBrace !== -1 && lastBrace === -1) {
-     // Try to close the JSON string if it looks like it ended abruptly
-     try {
-        // Just checking if we can parse it as is first
-        return JSON.parse(jsonString);
-     } catch (e) {
-        // If it fails, it might be incomplete. 
-        // We generally return null for incomplete JSON during streaming to avoid flashing partial UI
-        // or errors. The component handles null by showing the raw markdown or a loading state.
-        // So actually, explicitly returning null here for incomplete JSON is safer than trying to auto-close
-        // which might produce valid but semantically wrong data.
-        
-        // However, the user reported a case where "Raw string snippet" was logged.
-        // This means it reached the catch block below.
-     }
+    // Try to close the JSON string if it looks like it ended abruptly
+    try {
+      // Just checking if we can parse it as is first
+      return JSON.parse(jsonString);
+    } catch (e) {
+      // If it fails, it might be incomplete.
+      // We generally return null for incomplete JSON during streaming to avoid flashing partial UI
+      // or errors. The component handles null by showing the raw markdown or a loading state.
+      // So actually, explicitly returning null here for incomplete JSON is safer than trying to auto-close
+      // which might produce valid but semantically wrong data.
+      // However, the user reported a case where "Raw string snippet" was logged.
+      // This means it reached the catch block below.
+    }
   }
 
   try {
@@ -115,12 +114,12 @@ export function extractJsonFromMarkdown(content: string): any {
     // Only warn if we have a significant amount of content, to avoid noise during early streaming
     // AND if we are sure it's meant to be the final content (which we can't easily know here without a flag)
     // BUT we can reduce noise by checking if it *looks* like a truncated JSON
-    
+
     // If the string doesn't end with '}' or ']', it's likely truncated.
     // In this case, it's expected behavior during streaming, so we shouldn't warn.
     const trimmed = jsonString.trim();
     const isLikelyTruncated = !trimmed.endsWith('}') && !trimmed.endsWith(']');
-    
+
     if (jsonString.length > 50 && !isLikelyTruncated) {
       console.warn(
         'Failed to parse JSON from content. Raw string snippet:',

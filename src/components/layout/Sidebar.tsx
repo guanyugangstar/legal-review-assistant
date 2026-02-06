@@ -38,6 +38,7 @@ export const Sidebar: React.FC = () => {
     logs: autoSearchLogs,
     report: autoSearchReport,
     currentTopic: autoSearchCurrentTopic,
+    reset: resetAutoSearch,
   } = useAutoSearchStore();
   const autoSearchLogRef = useRef<HTMLDivElement>(null);
 
@@ -88,6 +89,7 @@ export const Sidebar: React.FC = () => {
     setEnableManualSearch(false);
     setEnableAutoSearch(false);
     setEnableLocalSearch(false);
+    resetAutoSearch();
   };
 
   return (
@@ -237,20 +239,39 @@ export const Sidebar: React.FC = () => {
         ) : (
           <div className="text-text-muted">
             <div className="mb-6 pb-6 border-b border-gray-100 space-y-4">
-              <div className="flex items-center justify-start px-1">
-                <input
-                  id="local-search-sidebar"
-                  type="checkbox"
-                  checked={enableLocalSearch}
-                  onChange={(e) => setEnableLocalSearch(e.target.checked)}
-                  className="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded cursor-pointer"
-                />
-                <label
-                  htmlFor="local-search-sidebar"
-                  className="ml-2 block text-sm font-medium text-text-primary cursor-pointer select-none"
+              <div className="flex items-center justify-between px-1">
+                <div className="flex items-center">
+                  <input
+                    id="local-search-sidebar"
+                    type="checkbox"
+                    checked={enableLocalSearch}
+                    onChange={(e) => setEnableLocalSearch(e.target.checked)}
+                    className="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded cursor-pointer"
+                  />
+                  <label
+                    htmlFor="local-search-sidebar"
+                    className="ml-2 block text-sm font-medium text-text-primary cursor-pointer select-none"
+                  >
+                    启用本地资料库
+                  </label>
+                </div>
+                {/* 清空搜索按钮 - 始终可见 */}
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="px-2 py-1 h-auto text-gray-400 hover:text-red-500 hover:bg-red-50"
+                  onClick={handleClearSearch}
+                  title="清空所有搜索设置"
                 >
-                  启用本地资料库
-                </label>
+                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M6 18L18 6M6 6l12 12"
+                    />
+                  </svg>
+                </Button>
               </div>
 
               {enableLocalSearch && (
@@ -309,29 +330,6 @@ export const Sidebar: React.FC = () => {
                         >
                           {isSearching ? '搜索中...' : '开始搜索'}
                         </Button>
-                        {(searchResults !== null || searchKeywords.trim()) && (
-                          <Button
-                            variant="secondary"
-                            size="sm"
-                            className="px-3"
-                            onClick={handleClearSearch}
-                            title="清空搜索"
-                          >
-                            <svg
-                              className="w-4 h-4"
-                              fill="none"
-                              viewBox="0 0 24 24"
-                              stroke="currentColor"
-                            >
-                              <path
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                strokeWidth={2}
-                                d="M6 18L18 6M6 6l12 12"
-                              />
-                            </svg>
-                          </Button>
-                        )}
                       </div>
                     </div>
                   )}
@@ -339,7 +337,7 @@ export const Sidebar: React.FC = () => {
                   {/* 自动搜索提示 */}
                   {enableAutoSearch && (
                     <div className="p-3 bg-blue-50 rounded-lg text-xs text-blue-700 leading-relaxed animate-in fade-in slide-in-from-top-2 duration-200">
-                      启用后，系统将作为“法律审查补充资料专家”，自动分析文档并从本地资料库中检索相关法规政策，生成补充报告辅助审查。
+                      启用后，系统将智能自动分析检索本地知识库，生成搜索报告。
                     </div>
                   )}
                 </div>
@@ -488,13 +486,11 @@ export const Sidebar: React.FC = () => {
                   </div>
                 )}
               </div>
-            ) : (
+            ) : enableManualSearch ? (
               <div className="text-center py-8 opacity-60">
-                <p className="text-xs">
-                  {enableManualSearch ? '请输入关键词开始搜索' : '自动搜索功能开发中...'}
-                </p>
+                <p className="text-xs">请输入关键词开始搜索</p>
               </div>
-            )}
+            ) : null}
           </div>
         )}
       </div>

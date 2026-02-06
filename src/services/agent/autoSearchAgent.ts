@@ -61,7 +61,7 @@ ${docContent.slice(0, 8000)}... (截取前8000字符)
     const response = await deepseekService.generate(prompt, {
       temperature: 0.3,
       enableThinking: false, // 强制关闭思考模式
-      response_format: { type: 'json_object' }
+      response_format: { type: 'json_object' },
     });
     return JSON.parse(response);
   } catch (error) {
@@ -98,7 +98,7 @@ export async function generateSearchKeywords(topic: string): Promise<SearchKeywo
     const response = await deepseekService.generate(prompt, {
       temperature: 0.3,
       enableThinking: false,
-      response_format: { type: 'json_object' }
+      response_format: { type: 'json_object' },
     });
     return JSON.parse(response);
   } catch (error) {
@@ -109,7 +109,10 @@ export async function generateSearchKeywords(topic: string): Promise<SearchKeywo
 /**
  * 步骤 3.2: 评估搜索结果相关性
  */
-export async function evaluateRelevance(topic: string, searchResults: string): Promise<EvaluationResult> {
+export async function evaluateRelevance(
+  topic: string,
+  searchResults: string,
+): Promise<EvaluationResult> {
   const prompt = `
 # Role: 信息评估专家
 
@@ -138,7 +141,7 @@ ${searchResults.slice(0, 3000)}
     const response = await deepseekService.generate(prompt, {
       temperature: 0.3,
       enableThinking: false,
-      response_format: { type: 'json_object' }
+      response_format: { type: 'json_object' },
     });
     return JSON.parse(response);
   } catch (error) {
@@ -149,7 +152,10 @@ ${searchResults.slice(0, 3000)}
 /**
  * 步骤 3.3: 优化查询主题
  */
-export async function refineSearchTopic(topic: string, failureReason: string): Promise<RefinementResult> {
+export async function refineSearchTopic(
+  topic: string,
+  failureReason: string,
+): Promise<RefinementResult> {
   const prompt = `
 # Role: 搜索优化专家
 
@@ -175,7 +181,7 @@ export async function refineSearchTopic(topic: string, failureReason: string): P
     const response = await deepseekService.generate(prompt, {
       temperature: 0.5,
       enableThinking: false,
-      response_format: { type: 'json_object' }
+      response_format: { type: 'json_object' },
     });
     return JSON.parse(response);
   } catch (error) {
@@ -211,7 +217,7 @@ ${validResults}
   try {
     const response = await deepseekService.generate(prompt, {
       temperature: 0.3,
-      enableThinking: false
+      enableThinking: false,
     });
     return response;
   } catch (error) {
@@ -226,7 +232,7 @@ export async function decideNextStep(
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   _completedTopics: string[],
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  _currentFindings: string
+  _currentFindings: string,
 ): Promise<{ continueSearch: boolean; nextTopic?: string }> {
   // 简化逻辑：目前我们由初始分析生成所有主题，这里可以简单地返回 false
   // 或者让 LLM 基于当前发现决定是否需要追加新主题。
@@ -264,7 +270,7 @@ Markdown 格式的报告。
   try {
     const response = await deepseekService.generate(prompt, {
       temperature: 0.3,
-      enableThinking: false
+      enableThinking: false,
     });
     return response;
   } catch (error) {

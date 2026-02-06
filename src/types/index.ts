@@ -7,7 +7,14 @@ export type { FileType, ParseResult } from './parser';
 export { ParseError } from './parser';
 
 // 审查状态
-export type ReviewStatus = 'idle' | 'parsing' | 'searching' | 'initial' | 'final' | 'completed' | 'error';
+export type ReviewStatus =
+  | 'idle'
+  | 'parsing'
+  | 'searching'
+  | 'initial'
+  | 'final'
+  | 'completed'
+  | 'error';
 
 // 审查类型
 export type ReviewType = 'contract' | 'policy';
