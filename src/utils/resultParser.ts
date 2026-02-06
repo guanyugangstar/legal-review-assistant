@@ -66,7 +66,8 @@ export function extractJsonFromMarkdown(content: string): any {
   if (!content) return null;
 
   // Try to find JSON within markdown code blocks
-  const jsonBlockRegex = /```json\s*([\s\S]*?)\s*```/;
+  // Relaxed regex to handle unclosed code blocks (common in streaming)
+  const jsonBlockRegex = /```json\s*([\s\S]*?)(?:```|$)/;
   const match = content.match(jsonBlockRegex);
 
   let jsonString = content;
@@ -75,21 +76,30 @@ export function extractJsonFromMarkdown(content: string): any {
   }
 
   // Clean up any potential leading/trailing non-JSON characters if not in a block
-  // This is a simple heuristic; might need more robust parsing for complex cases
   jsonString = jsonString.trim();
 
-  // Sometimes LLMs put text before the JSON block even without markdown tags
+  // Find the outermost JSON object
   const firstBrace = jsonString.indexOf('{');
   const lastBrace = jsonString.lastIndexOf('}');
 
   if (firstBrace !== -1 && lastBrace !== -1) {
     jsonString = jsonString.substring(firstBrace, lastBrace + 1);
+  } else if (firstBrace !== -1) {
+    // If we have a start brace but no end brace (streaming), try to parse what we have
+    // or just take everything from the first brace
+    jsonString = jsonString.substring(firstBrace);
   }
 
   try {
     return JSON.parse(jsonString);
   } catch (error) {
-    console.warn('Failed to parse JSON from content:', error);
+    // Only warn if we have a significant amount of content, to avoid noise during early streaming
+    if (jsonString.length > 20) {
+      console.warn(
+        'Failed to parse JSON from content. Raw string snippet:',
+        jsonString.substring(0, 100) + '...',
+      );
+    }
     return null;
   }
 }

@@ -74,8 +74,14 @@ const ReviewSection: React.FC<{
 }> = ({ title, content, defaultExpanded = true }) => {
   const [isExpanded, setIsExpanded] = useState(defaultExpanded);
   const [viewMode, setViewMode] = useState<'structured' | 'markdown'>('structured');
+  const [hasParseError, setHasParseError] = useState(false);
   const [isThinkingOpen, setIsThinkingOpen] = useState(false);
   const [isCopied, setIsCopied] = useState(false);
+
+  // Reset parse error when content changes (e.g. during streaming or regeneration)
+  React.useEffect(() => {
+    setHasParseError(false);
+  }, [content]);
 
   // Extract thinking content and clean content
   const { thinkingContent, cleanContent } = useMemo(() => {
@@ -118,10 +124,12 @@ const ReviewSection: React.FC<{
           <ReviewActions
             onShowThinking={() => setIsThinkingOpen(true)}
             onCopyReport={handleCopyReport}
-            onToggleView={() =>
-              setViewMode((prev) => (prev === 'structured' ? 'markdown' : 'structured'))
-            }
-            isStructuredMode={viewMode === 'structured'}
+            onToggleView={() => {
+              setViewMode((prev) => (prev === 'structured' ? 'markdown' : 'structured'));
+              // If user manually toggles, we should reset error state to allow trying structured view again
+              setHasParseError(false);
+            }}
+            isStructuredMode={viewMode === 'structured' && !hasParseError}
             hasThinking={!!thinkingContent}
             isCopied={isCopied}
           />
@@ -133,8 +141,8 @@ const ReviewSection: React.FC<{
 
       {isExpanded && (
         <div className="animate-fadeIn">
-          {viewMode === 'structured' ? (
-            <StructuredReview content={cleanContent} onError={() => setViewMode('markdown')} />
+          {viewMode === 'structured' && !hasParseError ? (
+            <StructuredReview content={cleanContent} onError={() => setHasParseError(true)} />
           ) : (
             <MarkdownRenderer content={cleanContent} />
           )}
