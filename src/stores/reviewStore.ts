@@ -1,5 +1,4 @@
 import { create } from 'zustand';
-import { persist } from 'zustand/middleware';
 import type { ReviewRecord, ReviewStatus, ReviewError } from '@/types';
 
 interface ReviewState {
@@ -28,36 +27,25 @@ const initialState = {
   error: null,
 };
 
-export const useReviewStore = create<ReviewState>()(
-  persist(
-    (set) => ({
-      ...initialState,
+export const useReviewStore = create<ReviewState>()((set) => ({
+  ...initialState,
 
-      setCurrentRecord: (record) => set({ currentRecord: record }),
+  setCurrentRecord: (record) => set({ currentRecord: record }),
 
-      setStatus: (status) => set({ status }),
+  setStatus: (status) => set({ status }),
 
-      setStreamingContent: (content) => set({ streamingContent: content }),
+  setStreamingContent: (content) => set({ streamingContent: content }),
 
-      appendStreamingContent: (chunk) =>
-        set((state) => ({
-          streamingContent: state.streamingContent + chunk,
-        })),
+  appendStreamingContent: (chunk) =>
+    set((state) => ({
+      streamingContent: state.streamingContent + chunk,
+    })),
 
-      clearStreamingContent: () => set({ streamingContent: '' }),
+  clearStreamingContent: () => set({ streamingContent: '' }),
 
-      setError: (error) => set({ error }),
+  setError: (error) => set({ error }),
 
-      clearError: () => set({ error: null }),
+  clearError: () => set({ error: null }),
 
-      reset: () => set(initialState),
-    }),
-    {
-      name: 'review-state',
-      partialize: (state) => ({
-        status: state.status,
-        currentRecord: state.currentRecord,
-      }),
-    },
-  ),
-);
+  reset: () => set(initialState),
+}));
