@@ -5,10 +5,13 @@ import { useReviewStore, useConfigStore } from '@/stores';
 import { useAutoSearchStore } from '@/stores/autoSearchStore';
 
 export const ReviewProgress: React.FC = () => {
-  const { status, streamingContent } = useReviewStore();
+  const { status, getStreamingContent } = useReviewStore();
   const { status: searchStatus, currentTopic } = useAutoSearchStore();
   const { enableAutoSearch } = useConfigStore();
   const contentRef = useRef<HTMLDivElement>(null);
+
+  // 获取流式内容
+  const streamingContent = getStreamingContent();
 
   // 根据是否开启自动搜索，动态生成步骤列表
   const steps = useMemo(() => {
@@ -133,7 +136,7 @@ export const ReviewProgress: React.FC = () => {
       {status !== 'idle' && status !== 'error' && (
         <div className="mt-8">
           <Progress
-            value={status === 'completed' ? steps.length : currentStepIndex + 1}
+            value={status === 'completed' ? steps.length : currentStepIndex}
             max={steps.length}
             color="blue"
             showValue={false}

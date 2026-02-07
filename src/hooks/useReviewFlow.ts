@@ -4,7 +4,7 @@ import { useParseDocument } from './useParseDocument';
 import { useInitialReview } from './useInitialReview';
 import { useFinalReview } from './useFinalReview';
 import { useAutoSearch } from './useAutoSearch';
-import type { ReviewType, UserRole } from '@/types';
+import type { ReviewType, UserRole, ReviewError } from '@/types';
 
 export function useReviewFlow() {
   const {
@@ -16,6 +16,8 @@ export function useReviewFlow() {
     reset,
     knowledgeContext,
     setKnowledgeContext,
+    setAbortController,
+    abortController,
   } = useReviewStore();
 
   const { addRecord, updateRecord } = useHistoryStore();
@@ -28,12 +30,21 @@ export function useReviewFlow() {
 
   const startReview = useCallback(
     async (file: File, reviewType: ReviewType, userRole?: UserRole) => {
+      // 创建新的 AbortController
+      const controller = new AbortController();
+      setAbortController(controller);
+
       try {
         // 1. 解析文档
         setStatus('parsing');
         clearStreamingContent();
 
         const parseResult = await parseMutation.mutateAsync(file);
+
+        // 检查是否已取消
+        if (controller.signal.aborted) {
+          throw new Error('用户取消了审查');
+        }
 
         // 创建审查记录
         const record = addRecord({
@@ -58,6 +69,11 @@ export function useReviewFlow() {
           setKnowledgeContext(null);
 
           try {
+            // 检查是否已取消
+            if (controller.signal.aborted) {
+              throw new Error('用户取消了审查');
+            }
+
             const searchReport = await startAutoSearch(parseResult.content);
             if (searchReport) {
               setKnowledgeContext(searchReport);
@@ -66,10 +82,19 @@ export function useReviewFlow() {
               currentKnowledgeContext = null;
             }
           } catch (searchErr) {
+            // 如果是取消操作，直接抛出
+            if (searchErr instanceof Error && searchErr.message === '用户取消了审查') {
+              throw searchErr;
+            }
             console.error('智能搜索失败，继续审查流程:', searchErr);
             // 搜索失败不应该中断主流程，记录错误但继续
             currentKnowledgeContext = null;
           }
+        }
+
+        // 检查是否已取消
+        if (controller.signal.aborted) {
+          throw new Error('用户取消了审查');
         }
 
         // 2. 初审
@@ -85,6 +110,11 @@ export function useReviewFlow() {
           },
           onChunk: appendStreamingContent,
         });
+
+        // 检查是否已取消
+        if (controller.signal.aborted) {
+          throw new Error('用户取消了审查');
+        }
 
         updateRecord(record.id, {
           status: 'initial',
@@ -107,6 +137,11 @@ export function useReviewFlow() {
           onChunk: appendStreamingContent,
         });
 
+        // 检查是否已取消
+        if (controller.signal.aborted) {
+          throw new Error('用户取消了审查');
+        }
+
         // 4. 完成
         updateRecord(record.id, {
           status: 'completed',
@@ -114,15 +149,19 @@ export function useReviewFlow() {
         });
 
         setStatus('completed');
+        setAbortController(null);
       } catch (error) {
-        const reviewError = {
-          type: 'unknown' as const,
-          message: error instanceof Error ? error.message : '未知错误',
-          recoverable: false,
-        };
+        // 如果是用户取消，不显示错误
+        if (error instanceof Error && error.message === '用户取消了审查') {
+          console.log('审查已被用户取消');
+          return;
+        }
 
+        // 处理其他错误
+        const reviewError = handleReviewError(error);
         setError(reviewError);
         setStatus('error');
+        setAbortController(null);
       }
     },
     [
@@ -142,14 +181,63 @@ export function useReviewFlow() {
       enableAutoSearch,
       startAutoSearch,
       setKnowledgeContext,
+      setAbortController,
     ],
   );
 
+  const cancelReview = useCallback(() => {
+    if (abortController) {
+      abortController.abort();
+      setAbortController(null);
+      reset();
+    }
+  }, [abortController, setAbortController, reset]);
+
   return {
     startReview,
+    cancelReview,
     parseMutation,
     initialMutation,
     finalMutation,
     reset,
+  };
+}
+
+/**
+ * 统一错误处理函数
+ */
+function handleReviewError(error: unknown): ReviewError {
+  // 解析错误
+  if (error instanceof Error && error.message.includes('解析')) {
+    return {
+      type: 'parse',
+      message: error.message,
+      recoverable: true,
+    };
+  }
+
+  // LLM 服务错误
+  if (error instanceof Error && (error.message.includes('API') || error.message.includes('Key'))) {
+    return {
+      type: 'llm',
+      message: `AI 服务调用失败：${error.message}`,
+      recoverable: true,
+    };
+  }
+
+  // 网络错误
+  if (error instanceof Error && error.message.includes('fetch')) {
+    return {
+      type: 'network',
+      message: '网络连接失败，请检查网络后重试',
+      recoverable: true,
+    };
+  }
+
+  // 未知错误
+  return {
+    type: 'unknown',
+    message: error instanceof Error ? error.message : '发生未知错误，请重试',
+    recoverable: false,
   };
 }

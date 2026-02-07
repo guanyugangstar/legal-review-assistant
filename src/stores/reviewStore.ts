@@ -8,10 +8,11 @@ interface ReviewState {
   status: ReviewStatus;
   setStatus: (status: ReviewStatus) => void;
 
-  streamingContent: string;
+  streamingChunks: string[];
   setStreamingContent: (content: string) => void;
   appendStreamingContent: (chunk: string) => void;
   clearStreamingContent: () => void;
+  getStreamingContent: () => string;
 
   error: ReviewError | null;
   setError: (error: ReviewError | null) => void;
@@ -26,34 +27,40 @@ interface ReviewState {
   isSearching: boolean;
   setIsSearching: (isSearching: boolean) => void;
 
+  abortController: AbortController | null;
+  setAbortController: (controller: AbortController | null) => void;
+
   reset: () => void;
 }
 
 const initialState = {
   currentRecord: null,
   status: 'idle' as ReviewStatus,
-  streamingContent: '',
+  streamingChunks: [] as string[],
   error: null,
   knowledgeContext: null,
   searchResults: null,
   isSearching: false,
+  abortController: null,
 };
 
-export const useReviewStore = create<ReviewState>()((set) => ({
+export const useReviewStore = create<ReviewState>()((set, get) => ({
   ...initialState,
 
   setCurrentRecord: (record) => set({ currentRecord: record }),
 
   setStatus: (status) => set({ status }),
 
-  setStreamingContent: (content) => set({ streamingContent: content }),
+  setStreamingContent: (content) => set({ streamingChunks: [content] }),
 
   appendStreamingContent: (chunk) =>
     set((state) => ({
-      streamingContent: state.streamingContent + chunk,
+      streamingChunks: [...state.streamingChunks, chunk],
     })),
 
-  clearStreamingContent: () => set({ streamingContent: '' }),
+  clearStreamingContent: () => set({ streamingChunks: [] }),
+
+  getStreamingContent: () => get().streamingChunks.join(''),
 
   setError: (error) => set({ error }),
 
@@ -65,5 +72,13 @@ export const useReviewStore = create<ReviewState>()((set) => ({
 
   setIsSearching: (isSearching) => set({ isSearching }),
 
-  reset: () => set(initialState),
+  setAbortController: (controller) => set({ abortController: controller }),
+
+  reset: () => {
+    const controller = get().abortController;
+    if (controller) {
+      controller.abort();
+    }
+    set(initialState);
+  },
 }));

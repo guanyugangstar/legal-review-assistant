@@ -21,14 +21,29 @@ export const Home: React.FC = () => {
 
   const handleStartReview = () => {
     if (!file) {
-      alert('请先上传文件');
+      showErrorToast('请先上传文件');
       return;
     }
     if (reviewType === 'contract' && !userRole) {
       const confirmed = confirm('未选择角色，是否继续？');
       if (!confirmed) return;
     }
+    
+    // 检查 API Key 配置
+    const deepseekKey = import.meta.env.VITE_DEEPSEEK_API_KEY;
+    const qwenKey = import.meta.env.VITE_QWEN_API_KEY;
+    
+    if (!deepseekKey && !qwenKey) {
+      showErrorToast('未配置 API Key，请在 .env.local 中配置 VITE_DEEPSEEK_API_KEY 或 VITE_QWEN_API_KEY');
+      return;
+    }
+    
     startReview(file, reviewType, userRole);
+  };
+
+  const showErrorToast = (message: string) => {
+    // 简单的错误提示实现
+    alert(message);
   };
 
   const handleReset = () => {
