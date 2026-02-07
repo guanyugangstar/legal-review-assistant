@@ -74,7 +74,7 @@ export function useReviewFlow() {
               throw new Error('用户取消了审查');
             }
 
-            const searchReport = await startAutoSearch(parseResult.content);
+            const searchReport = await startAutoSearch(parseResult.content, controller.signal);
             if (searchReport) {
               setKnowledgeContext(searchReport);
               currentKnowledgeContext = searchReport;
