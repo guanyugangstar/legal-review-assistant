@@ -40,8 +40,8 @@ export const useAutoSearch = () => {
           store.setCurrentTopic(currentTopic);
           store.addLog('搜索', `开始检索主题: ${currentTopic}`);
 
-          // 内循环：尝试优化搜索（最多 2 次重试，共 3 次尝试）
-          for (let i = 0; i < 3; i++) {
+          // 内循环：尝试优化搜索（最多 1 次重试，共 2 次尝试）
+          for (let i = 0; i < 2; i++) {
             // 3.1 提取关键词
             const { keywords } = await agent.generateSearchKeywords(currentTopic);
 
@@ -60,7 +60,7 @@ export const useAutoSearch = () => {
             if (!rawResults) {
               store.addLog('搜索', `第 ${i + 1} 次尝试未找到结果，准备重试...`);
               // 如果没结果，尝试改写主题
-              if (i < 2) {
+              if (i < 1) {
                 const refined = await agent.refineSearchTopic(currentTopic, '未找到任何匹配结果');
                 currentTopic = refined.newTopic;
                 store.addLog('搜索', `优化搜索词为: ${currentTopic}`);
@@ -87,7 +87,7 @@ export const useAutoSearch = () => {
             }
 
             // 3.3 如果不是 High，且还有机会，则优化主题
-            if (i < 2) {
+            if (i < 1) {
               const refined = await agent.refineSearchTopic(currentTopic, evaluation.reason);
               currentTopic = refined.newTopic;
               store.addLog('搜索', `优化搜索词为: ${currentTopic}`);
